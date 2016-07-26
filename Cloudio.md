@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#8A3572">[[Cloudio|Cloudio]]</span> component provides support for visualizing tag clouds within a dedicated SWT Canvas or JFace viewer. It is internally decomposed into the single **[[Cloudio.UI|Cloudio#cloudioui]]** module. There are also a couple of undeployed [Cloudio UI Examples](GEF/GEF/Cloudio/Examples#Examples.UI_(undeployed) "wikilink") that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[Cloudio User Guide|Cloudio-User-Guide]].
+The <span style="color:#8A3572">[[Cloudio|Cloudio]]</span> component provides support for visualizing tag clouds within a dedicated SWT Canvas or JFace viewer. It is internally decomposed into the single **[[Cloudio.UI|Cloudio#cloudioui]]** module. There are also a couple of undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]] that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[Cloudio User Guide|Cloudio-User-Guide]].
 
 [[images/cloudio/components.cloudio.jpeg]]
 

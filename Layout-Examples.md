@@ -4,7 +4,7 @@ Examples (undeployed)
 
 -   **bundle: org.eclipse.gef.layout.examples**
 
-The examples provided by [Examples](#Examples_(undeployed) "wikilink") demonstrate how to use the API provided by [[Layout|Layout]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.layout.examples`) from our [GEF Git repository](http://git.eclipse.org/c/gef/org.eclipse.gef.git/). In order to have the example plug-in compile properly, all other required GEF bundles will either have to be installed (in a matching version) into your running eclipse platform (if this is used as target), added to a target definition (the target definitions contained in `org.eclipse.gef.target` may be augmented for this purpose), or checked out in source as well. You will also have to install e(fx)clipse in your running eclipse instance and target platform (see [[ GEF Project Contributor Guide|GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.layout.examples` via the context menu ('Run As' -\> 'Java Application').
+The examples provided by [[Examples|Layout-Examples#examples-undeployed]] demonstrate how to use the API provided by [[Layout|Layout]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.layout.examples`) from our [GEF Git repository](https://github.com/eclipse/gef/). In order to have the example plug-in compile properly, all other required GEF bundles will either have to be installed (in a matching version) into your running eclipse platform (if this is used as target), added to a target definition (the target definitions contained in `org.eclipse.gef.target` may be augmented for this purpose), or checked out in source as well. You will also have to install e(fx)clipse in your running eclipse instance and target platform (see [[ GEF Project Contributor Guide|GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.layout.examples` via the context menu ('Run As' -\> 'Java Application').
 
 #### CustomLayoutExample
 
@@ -12,7 +12,7 @@ The examples provided by [Examples](#Examples_(undeployed) "wikilink") demonstra
 
 The `CustomLayoutExample` demonstrates how a custom [[ILayoutAlgorithm|Layout#ilayoutalgorithm]] can be realized.
 
-![](GEF-Layout-Examples-CustomLayoutExample.png "GEF-Layout-Examples-CustomLayoutExample.png")
+![](GEF4-Layout-Examples-CustomLayoutExample.png "GEF4-Layout-Examples-CustomLayoutExample.png")
 
 #### FilterLayoutExample
 
@@ -20,7 +20,7 @@ The `CustomLayoutExample` demonstrates how a custom [[ILayoutAlgorithm|Layout#il
 
 The `FilterLayoutExample` demonstrates usage of an [[ILayoutFilter|Layout#ilayoutfilter]].
 
-![](GEF-Layout-Examples-FilterLayoutExample.png "GEF-Layout-Examples-FilterLayoutExample.png")
+![](GEF4-Layout-Examples-FilterLayoutExample.png "GEF4-Layout-Examples-FilterLayoutExample.png")
 
 #### FullyMeshedLayoutExample
 
@@ -28,7 +28,7 @@ The `FilterLayoutExample` demonstrates usage of an [[ILayoutFilter|Layout#ilayou
 
 The `FullyMeshedLayoutExample` demonstrates how the [[RadialLayoutAlgorithm|Layout#radiallayoutalgorithm]] re-layouts when adding nodes.
 
-![](GEF-Layout-Examples-FullyMeshedLayoutExample.png "GEF-Layout-Examples-FullyMeshedLayoutExample.png")
+![](GEF4-Layout-Examples-FullyMeshedLayoutExample.png "GEF4-Layout-Examples-FullyMeshedLayoutExample.png")
 
 #### RadialLayoutExample
 
@@ -36,7 +36,7 @@ The `FullyMeshedLayoutExample` demonstrates how the [[RadialLayoutAlgorithm|Layo
 
 The `RadialLayoutExample` demonstrates the [[RadialLayoutAlgorithm|Layout#radiallayoutalgorithm]].
 
-![](GEF-Layout-Examples-RadialLayoutExample.png "GEF-Layout-Examples-RadialLayoutExample.png")
+![](GEF4-Layout-Examples-RadialLayoutExample.png "GEF4-Layout-Examples-RadialLayoutExample.png")
 
 #### SpringLayoutExample
 
@@ -44,7 +44,7 @@ The `RadialLayoutExample` demonstrates the [[RadialLayoutAlgorithm|Layout#radial
 
 The `SpringLayoutProgressExample` demonstrates the [[SpringLayoutAlgorithm|Layout#springlayoutalgorithm]].
 
-![](GEF-Layout-Examples-SpringLayoutExample.png "GEF-Layout-Examples-SpringLayoutExample.png")
+![](GEF4-Layout-Examples-SpringLayoutExample.png "GEF4-Layout-Examples-SpringLayoutExample.png")
 
 #### SpringLayoutProgressExample
 
@@ -52,7 +52,7 @@ The `SpringLayoutProgressExample` demonstrates the [[SpringLayoutAlgorithm|Layou
 
 The `SpringLayoutProgressExample` demonstrates how the [[SpringLayoutAlgorithm|Layout#springlayoutalgorithm]] internally computes its layout in succeeding steps.
 
-![](GEF-Layout-Examples-SpringLayoutProgressExample.png "GEF-Layout-Examples-SpringLayoutProgressExample.png")
+![](GEF4-Layout-Examples-SpringLayoutProgressExample.png "GEF4-Layout-Examples-SpringLayoutProgressExample.png")
 
 #### SugiyamaLayoutExample
 
@@ -60,4 +60,4 @@ The `SpringLayoutProgressExample` demonstrates how the [[SpringLayoutAlgorithm|L
 
 The `SugiyamaLayoutExample` demonstrates the [[SugiyamaLayoutAlgorithm|Layout#sugiyamalayoutalgorithm]].
 
-![](GEF-Layout-Examples-SugiyamaLayoutExample.png "GEF-Layout-Examples-SugiyamaLayoutExample.png")
+![](GEF4-Layout-Examples-SugiyamaLayoutExample.png "GEF4-Layout-Examples-SugiyamaLayoutExample.png")

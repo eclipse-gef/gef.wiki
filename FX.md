@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#4C6084">[[FX|FX]]</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[[FX|FX#fx]]**, **[[FX.SWT|FX#fxswt]]**, and **[[FX.JFace|FX#fxjface]]**. There are also a couple of undeployed [FX Examples](GEF/GEF/FX/Examples#Examples_(undeployed) "wikilink") and [FX SWT Examples](GEF/GEF/FX/Examples#Examples.SWT_(undeployed) "wikilink").
+The <span style="color:#4C6084">[[FX|FX]]</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[[FX|FX#fx]]**, **[[FX.SWT|FX#fxswt]]**, and **[[FX.JFace|FX#fxjface]]**. There are also a couple of undeployed [[FX Examples|FX-Examples#examples-undeployed]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
 
 [[images/fx/components.fx.jpeg]]
 
@@ -22,7 +22,7 @@ The **[[FX|FX#fx]]** module of [[FX|FX]] provides enhancements for JavaFX, which
 
 The [[{Root}|FX#fx:root]] package only provides the bundle activator, [[FxBundle|FX#fxbundle]].
 
-![](GEF-FX-root.png "GEF-FX-root.png")
+![](GEF4-FX-root.png "GEF4-FX-root.png")
 
 #### FxBundle
 
@@ -36,7 +36,7 @@ The `FxBundle` is the bundle activator.
 
 The [[Anchors|FX#anchors]] package provides a visual anchor abstraction ([[IAnchor|FX#ianchor-abstractanchor-anchorkey]]), a related abstract base implementation ([[AbstractAnchor|FX#ianchor-abstractanchor-anchorkey]]), as well as concrete anchor implementations ([[StaticAnchor|FX#staticanchor]], [[DynamicAnchor|FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy]]) to manage dynamic positioning of visuals in dependence of others.
 
-![](GEF-FX-anchors.png "GEF-FX-anchors.png")
+![](GEF4-FX-anchors.png "GEF4-FX-anchors.png")
 
 #### IAnchor, AbstractAnchor, AnchorKey
 
@@ -54,7 +54,7 @@ The `StaticAnchor` is, conceivably, the most simple anchor implementation. It pr
 
 The `DynamicAnchor` support calculation of 'dynamic' positions for anchored visuals, delegating the calculation to a respective `IComputationStrategy`, which can be exchanged.
 
-![](GEF-FX-anchors-chopbox.png "GEF-FX-anchors-chopbox.png")
+![](GEF4-FX-anchors-chopbox.png "GEF4-FX-anchors-chopbox.png")
 
 The `IComputationStrategy`'s position computation can be based on an arbitrary number of `Parameter`s, which may either depend on the anchorage visual (static) or on the anchored visual (dynamic). These parameters are maintained by the `DynamicAnchor` and need to be provided by clients. As they are implemented as object properties, their values may simply by provided through JavaFX bindings:
 
@@ -81,7 +81,7 @@ There are three concrete computation strategies, which may be used in different 
 
 The [[Gestures|FX#gestures]] package provides abstractions to compose related atomic JavaFX events into gestures, i.e. [[AbstractMouseDragGesture|FX#abstractmousedraggesture]], [[AbstractPinchSpreadGesture|FX#abstractpinchspreadgesture]], [[AbstractRotateGesture|FX#abstractrotategesture]], and [[AbstractScrollGesture|FX#abstractscrollgesture]]. A gesture is implemented as an abstract class, with different abstract methods for the various parts of the gesture, i.e. `press()`, `drag()`, and `release()` in the case of an [[AbstractMouseDragGesture|FX#abstractmousedraggesture]]. Besides, every gesture provides a `setScene()` method to register/unregister JavaFX event listeners.
 
-![](GEF-FX-gestures.png "GEF-FX-gestures.png")
+![](GEF4-FX-gestures.png "GEF4-FX-gestures.png")
 
 #### AbstractMouseDragGesture
 
@@ -107,7 +107,7 @@ This `AbstractScrollGesture` reports scroll events.
 
 The [[Listeners|FX#listeners]] package provides a [[VisualChangeListener|FX#visualchangelistener]], which can be used to recognize visual changes of one observed [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) visual relative to an observer visual.
 
-![](GEF-FX-listeners.png "GEF-FX-listeners.png")
+![](GEF4-FX-listeners.png "GEF4-FX-listeners.png")
 
 #### VisualChangeListener
 
@@ -129,9 +129,9 @@ The [[Nodes|FX#nodes]] package provides
 -   a custom infinite canvas implementation: [[InfiniteCanvas|FX#infinitecanvas]].
 -   utilities (picking nodes, querying the pointer location, transformations): [[NodeUtils|FX#nodeutils]], [[CursorUtils|FX#cursorutils]], [[ Geometry2Shape, Shape2Geometry|FX#geometry2shape-shape2geometry]].
 
-![](GEF-FX-nodes.png "GEF-FX-nodes.png")
+![](GEF4-FX-nodes.png "GEF4-FX-nodes.png")
 
-![](GEF-FX-nodes-connection.png "GEF-FX-nodes-connection.png")
+![](GEF4-FX-nodes-connection.png "GEF4-FX-nodes-connection.png")
 
 #### GeometryNode
 
@@ -165,9 +165,9 @@ The `InfiniteCanvas` determines <i>scrollable bounds</i> and <i>content bounds</
 
 The `HoverOverlayImageView` displays a <i>base image</i>, for which a mouse hover effect is realized that displays an <i>overlay image</i> instead of the base image during hovering. Transitioning from one image to the other is done by gradually changing the opacities of both images. In the given example, the base image is the grey X and the overlay image is the red X.
 
-![Base image (grey X)|104px](GEF-FX-imageviewhoveroverlay-001.png "Base image (grey X)|104px")
+![Base image (grey X)|104px](GEF4-FX-imageviewhoveroverlay-001.png "Base image (grey X)|104px")
 
-![Overlayed image (red X)|104px](GEF-FX-imageviewhoveroverlay-002.png "Overlayed image (red X)|104px")
+![Overlayed image (red X)|104px](GEF4-FX-imageviewhoveroverlay-002.png "Overlayed image (red X)|104px")
 
 #### Connection
 
@@ -185,7 +185,7 @@ A `Connection` manages a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api
 
 #### NodeUtils
 
-The `NodeUtils` class contains utility functionality, such as picking nodes at a current position on the scene graph, and performing local-to-parent, local-to-scene, parent-to-local, and scene-to-local transformations of geometries (GEF Geometry).
+The `NodeUtils` class contains utility functionality, such as picking nodes at a current position on the scene graph, and performing local-to-parent, local-to-scene, parent-to-local, and scene-to-local transformations of geometries (GEF4 Geometry).
 
 #### CursorUtils
 
@@ -210,7 +210,7 @@ The **[[FX.SWT|FX#fxswt]]** module of [[FX|FX]] provides enhanced support for in
 
 The [[Canvas|FX#canvas]] package provides a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), adding support for various JavaFX/SWT integration functionality.
 
-![](GEF-FX-SWT-canvas.png "GEF-FX-SWT-canvas.png")
+![](GEF4-FX-SWT-canvas.png "GEF4-FX-SWT-canvas.png")
 
 #### FXCanvasEx
 
@@ -228,7 +228,7 @@ The `IFXCanvasFactory` handles the construction of an [javafx.embed.swt.FXCanvas
 
 The [[Controls|FX#controls]] package provides a counterpart to the JavaFX/SWT integration, i.e. embedding SWT Controls into a JavaFX scene graph.
 
-![](GEF-FX-SWT-controls.png "GEF-FX-SWT-controls.png")
+![](GEF4-FX-SWT-controls.png "GEF4-FX-SWT-controls.png")
 
 #### FXControlAdapter
 
@@ -242,15 +242,15 @@ An `IControlFactory` is responsible for creating an SWT Control (for an [[FXCont
 
 The `FXColorPicker` provides an SWT control which uses the system's [org.eclipse.swt.widgets.ColorDialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.swt.widgets.ColorDialog.html) to pick a new JavaFX color.
 
-![](GEF-MVC-FX-UI-FXColorPicker-control.jpg "GEF-MVC-FX-UI-FXColorPicker-control.jpg")
+![](GEF4-MVC-FX-UI-FXColorPicker-control.jpg "GEF4-MVC-FX-UI-FXColorPicker-control.jpg")
 
 The `FXSimpleLinearGradientPicker` provides an SWT control which displays two `FXColorPicker` to specify a simple JavaFX linear gradient.
 
-![](GEF-MVC-FX-UI-FXSimpleGradientPicker-control.jpg "GEF-MVC-FX-UI-FXSimpleGradientPicker-control.jpg")
+![](GEF4-MVC-FX-UI-FXSimpleGradientPicker-control.jpg "GEF4-MVC-FX-UI-FXSimpleGradientPicker-control.jpg")
 
 The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allows the manipulation of an advanced linear gradient (i.e. more than 2 stops).
 
-![](GEF-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg "GEF-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg")
+![](GEF4-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg "GEF4-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg")
 
 * * * * *
 
@@ -262,7 +262,7 @@ The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allo
 
 The [[Gestures|FX#fxswt:gestures]] package provides support for the conversion of SWT GestureEvent (touch events) to corresponding JavaFX events when embedding a JavaFX scene graph into an SWT application (via [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html)).
 
-![](GEF-FX-SWT-gestures.png "GEF-FX-SWT-gestures.png")
+![](GEF4-FX-SWT-gestures.png "GEF4-FX-SWT-gestures.png")
 
 #### SWTToFXGestureConverter
 
@@ -281,24 +281,24 @@ The **[[FX.JFace|FX#fxjface]]** module of [[FX|FX]] provides enhanced support fo
 
 The [[{Root}|FX#fxjface:root]] package provides cell editors and corresponding dialogs to specify JavaFX properties.
 
-![](GEF-FX-JFace-root.png "GEF-FX-JFace-root.png")
+![](GEF4-FX-JFace-root.png "GEF4-FX-JFace-root.png")
 
 #### FXPaintCellEditor
 
 The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [[FXPaintSelectionDialog|FX#fxpaintselectiondialog]].
 
-![](GEF-MVC-FX-UI-FXFillCellEditor-control.jpg "GEF-MVC-FX-UI-FXFillCellEditor-control.jpg")
+![](GEF4-MVC-FX-UI-FXFillCellEditor-control.jpg "GEF4-MVC-FX-UI-FXFillCellEditor-control.jpg")
 
 #### FXPaintLabelProvider
 
 The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [[ FXPaintPropertyDescriptor|MVC#fxpaintpropertydescriptor]].
 
-![](GEF-FX-JFace-FXPaintLabelProvider-control.jpg "GEF-FX-JFace-FXPaintLabelProvider-control.jpg")
+![](GEF4-FX-JFace-FXPaintLabelProvider-control.jpg "GEF4-FX-JFace-FXPaintLabelProvider-control.jpg")
 
 #### FXPaintSelectionDialog
 
 The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
-![](GEF-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
+![](GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
 
 * * * * *

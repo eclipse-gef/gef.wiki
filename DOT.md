@@ -9,7 +9,7 @@ The <span style="color:#561D8E">[[DOT|DOT]]</span> component provides support fo
 -   support for Graphviz-based generation of PDF-output for .dot files
 -   a [[Zest|Zest]]-based DOT Graph Viewer
 
-It is internally decomposed into two modules, namely [[DOT|DOT#dot]] and [[DOT.UI|DOT#dotui]]. There are also a couple of undeployed [DOT Examples](GEF/GEF/DOT/Examples#Examples_(undeployed) "wikilink") that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[DOT User Guide|DOT-User-Guide]].
+It is internally decomposed into two modules, namely [[DOT|DOT#dot]] and [[DOT.UI|DOT#dotui]]. There are also a couple of undeployed [[DOT Examples|DOT-Examples#examples-undeployed]] that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[DOT User Guide|DOT-User-Guide]].
 
 [[images/dot/components.dot.jpeg]]
 

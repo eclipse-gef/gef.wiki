@@ -4,7 +4,7 @@ Examples (undeployed)
 
 -   **bundle: org.eclipse.gef.geometry.examples**
 
-The examples provided by [Examples](#Examples_(undeployed) "wikilink") demonstrate how to use the API provided by the [[Geometry|Geometry#geometry]] module of [[Geometry|Geometry]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.geometry.examples`) from our [GEF Git repository](http://git.eclipse.org/c/gef/org.eclipse.gef.git/). In order to have the example plug-in compile properly, all other required GEF bundles will either have to be installed (in a matching version) into your running eclipse platform (if this is used as target), added to a target definition (the target definitions contained in `org.eclipse.gef.target` may be augmented for this purpose), or checked out in source as well (see [[ GEF Project Contributor Guide|GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.geometry.examples` via the context menu ('Run As' -\> 'Java Application').
+The examples provided by [[Examples|Geometry-Examples#examples-undeployed]] demonstrate how to use the API provided by the [[Geometry|Geometry#geometry]] module of [[Geometry|Geometry]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.geometry.examples`) from our [GEF Git repository](https://github.com/eclipse/gef/). In order to have the example plug-in compile properly, all other required GEF bundles will either have to be installed (in a matching version) into your running eclipse platform (if this is used as target), added to a target definition (the target definitions contained in `org.eclipse.gef.target` may be augmented for this purpose), or checked out in source as well (see [[ GEF Project Contributor Guide|GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.geometry.examples` via the context menu ('Run As' -\> 'Java Application').
 
 * * * * *
 
@@ -20,7 +20,7 @@ The [[Touch/Containment|Geometry-Examples#touch-containment]] examples demonstra
 
 The `EllipseLineContainment` demonstrates touch/containment tests between [[Ellipse|Geometry#ellipse]] and [[Line|Geometry#line]].
 
-![](GEF-Geometry-Examples-EllipseLineContainment.png "GEF-Geometry-Examples-EllipseLineContainment.png")
+![](GEF4-Geometry-Examples-EllipseLineContainment.png "GEF4-Geometry-Examples-EllipseLineContainment.png")
 
 #### EllipsePolygonContainment
 
@@ -28,7 +28,7 @@ The `EllipseLineContainment` demonstrates touch/containment tests between [[Elli
 
 The `EllipsePolygonContainment` demonstrates touch/containment tests between [[Ellipse|Geometry#ellipse]] and [[Polygon|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-EllipsePolygonContainment.png "GEF-Geometry-Examples-EllipsePolygonContainment.png")
+![](GEF4-Geometry-Examples-EllipsePolygonContainment.png "GEF4-Geometry-Examples-EllipsePolygonContainment.png")
 
 #### EllipseRectangleContainment
 
@@ -36,7 +36,7 @@ The `EllipsePolygonContainment` demonstrates touch/containment tests between [[E
 
 The `EllipseRectangleContainment` demonstrates touch/containment tests between [[Ellipse|Geometry#ellipse]] and [[Rectangle|Geometry#rectangle]].
 
-![](GEF-Geometry-Examples-EllipseRectangleContainment.png "GEF-Geometry-Examples-EllipseRectangleContainment.png")
+![](GEF4-Geometry-Examples-EllipseRectangleContainment.png "GEF4-Geometry-Examples-EllipseRectangleContainment.png")
 
 #### PolygonCubicCurveContainment
 
@@ -44,7 +44,7 @@ The `EllipseRectangleContainment` demonstrates touch/containment tests between [
 
 The `PolygonCubicCurveContainment` demonstrates touch/containment tests between [[Polygon|Geometry#polygon]] and [[CubicCurve|Geometry#cubiccurve]].
 
-![](GEF-Geometry-Examples-PolygonCubicCurveContainment.png "GEF-Geometry-Examples-PolygonCubicCurveContainment.png")
+![](GEF4-Geometry-Examples-PolygonCubicCurveContainment.png "GEF4-Geometry-Examples-PolygonCubicCurveContainment.png")
 
 #### PolygonEllipseContainment
 
@@ -52,7 +52,7 @@ The `PolygonCubicCurveContainment` demonstrates touch/containment tests between 
 
 The `PolygonEllipseContainment` demonstrates touch/containment tests between [[Polygon|Geometry#polygon]] and [[Ellipse|Geometry#ellipse]].
 
-![](GEF-Geometry-Examples-PolygonEllipseContainment.png "GEF-Geometry-Examples-PolygonEllipseContainment.png")
+![](GEF4-Geometry-Examples-PolygonEllipseContainment.png "GEF4-Geometry-Examples-PolygonEllipseContainment.png")
 
 #### PolygonLineContainment
 
@@ -60,7 +60,7 @@ The `PolygonEllipseContainment` demonstrates touch/containment tests between [[P
 
 The `PolygonLineContainment` demonstrates touch/containment tests between [[Polygon|Geometry#polygon]] and [[Line|Geometry#line]].
 
-![](GEF-Geometry-Examples-PolygonLineContainment.png "GEF-Geometry-Examples-PolygonLineContainment.png")
+![](GEF4-Geometry-Examples-PolygonLineContainment.png "GEF4-Geometry-Examples-PolygonLineContainment.png")
 
 #### PolygonPolygonContainment
 
@@ -68,7 +68,7 @@ The `PolygonLineContainment` demonstrates touch/containment tests between [[Poly
 
 The `PolygonPolygonContainment` demonstrates touch/containment tests between [[Polygons|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-PolygonPolygonContainment.png "GEF-Geometry-Examples-PolygonPolygonContainment.png")
+![](GEF4-Geometry-Examples-PolygonPolygonContainment.png "GEF4-Geometry-Examples-PolygonPolygonContainment.png")
 
 #### PolygonPolylineContainment
 
@@ -76,7 +76,7 @@ The `PolygonPolygonContainment` demonstrates touch/containment tests between [[P
 
 The `PolygonPolylineContainment` demonstrates touch/containment tests between [[Polygon|Geometry#polygon]] and [[Polyline|Geometry#polyline]].
 
-![](GEF-Geometry-Examples-PolygonPolylineContainment.png "GEF-Geometry-Examples-PolygonPolylineContainment.png")
+![](GEF4-Geometry-Examples-PolygonPolylineContainment.png "GEF4-Geometry-Examples-PolygonPolylineContainment.png")
 
 #### PolygonRectangleContainment
 
@@ -84,7 +84,7 @@ The `PolygonPolylineContainment` demonstrates touch/containment tests between [[
 
 The `PolygonRectangleContainment` demonstrates touch/containment tests between [[Polygon|Geometry#polygon]] and [[Rectangle|Geometry#rectangle]].
 
-![](GEF-Geometry-Examples-PolygonRectangleContainment.png "GEF-Geometry-Examples-PolygonRectangleContainment.png")
+![](GEF4-Geometry-Examples-PolygonRectangleContainment.png "GEF4-Geometry-Examples-PolygonRectangleContainment.png")
 
 * * * * *
 
@@ -98,7 +98,7 @@ The [[Demos|Geometry-Examples#demos]] demonstrate some advanced features of [[Ge
 
 The `BezierApproximationExample` demonstrates how a [[BezierCurve|Geometry#beziercurve]] can be approximated from a list of [[Points|Geometry#point]].
 
-![](GEF-Geometry-Examples-BezierApproximationExample.png "GEF-Geometry-Examples-BezierApproximationExample.png")
+![](GEF4-Geometry-Examples-BezierApproximationExample.png "GEF4-Geometry-Examples-BezierApproximationExample.png")
 
 #### CAGExample
 
@@ -106,7 +106,7 @@ The `BezierApproximationExample` demonstrates how a [[BezierCurve|Geometry#bezie
 
 The `CAGExample` demonstrates how constructive-area-geometry (CAG) can be applied through [[Path|Geometry#path]] representations.
 
-![](GEF-Geometry-Examples-CAGExample.png "GEF-Geometry-Examples-CAGExample.png")
+![](GEF4-Geometry-Examples-CAGExample.png "GEF4-Geometry-Examples-CAGExample.png")
 
 #### ConvexHullExample
 
@@ -114,7 +114,7 @@ The `CAGExample` demonstrates how constructive-area-geometry (CAG) can be applie
 
 The `ConvexHullExample` demonstrates how a convex hull [[Polygon|Geometry#polygon]] can be computed from a set of [[Points|Geometry#point]].
 
-![](GEF-Geometry-Examples-ConvexHullExample.png "GEF-Geometry-Examples-ConvexHullExample.png")
+![](GEF4-Geometry-Examples-ConvexHullExample.png "GEF4-Geometry-Examples-ConvexHullExample.png")
 
 #### CubicCurveDeCasteljauExample
 
@@ -122,7 +122,7 @@ The `ConvexHullExample` demonstrates how a convex hull [[Polygon|Geometry#polygo
 
 The `CubicCurveDeCasteljauExample` demonstrates how a [[CubicCurve|Geometry#cubiccurve]] gets constructed using the *De Casteljau* algorithm.
 
-![](GEF-Geometry-Examples-CubicCurveDeCasteljauExample.png "GEF-Geometry-Examples-CubicCurveDeCasteljauExample.png")
+![](GEF4-Geometry-Examples-CubicCurveDeCasteljauExample.png "GEF4-Geometry-Examples-CubicCurveDeCasteljauExample.png")
 
 #### CubicInterpolationExample
 
@@ -130,7 +130,7 @@ The `CubicCurveDeCasteljauExample` demonstrates how a [[CubicCurve|Geometry#cubi
 
 The `CubicInterpolationExample` demonstrates how a [[CubicCurve|Geometry#cubiccurve]] can be interpolated from a set of [[Points|Geometry#point]] using different *width coefficients*.
 
-![](GEF-Geometry-Examples-CubicInterpolationExample.png "GEF-Geometry-Examples-CubicInterpolationExample.png")
+![](GEF4-Geometry-Examples-CubicInterpolationExample.png "GEF4-Geometry-Examples-CubicInterpolationExample.png")
 
 #### CurvedPolygonExample
 
@@ -138,7 +138,7 @@ The `CubicInterpolationExample` demonstrates how a [[CubicCurve|Geometry#cubiccu
 
 The `CurvedPolygonExample` demonstrates usage of a [[ CurvedPolygon|Geometry#curvedpolygon]], including containment tests for [[Point|Geometry#point]].
 
-![](GEF-Geometry-Examples-CurvedPolygonExample.png "GEF-Geometry-Examples-CurvedPolygonExample.png")
+![](GEF4-Geometry-Examples-CurvedPolygonExample.png "GEF4-Geometry-Examples-CurvedPolygonExample.png")
 
 #### RegionClippingExample
 
@@ -146,7 +146,7 @@ The `CurvedPolygonExample` demonstrates usage of a [[ CurvedPolygon|Geometry#cur
 
 The `RegionClippingExample` demonstrates how a [[Region|Geometry#region]] can be used to compute clipping areas.
 
-![](GEF-Geometry-Examples-RegionClippingExample.png "GEF-Geometry-Examples-RegionClippingExample.png")
+![](GEF4-Geometry-Examples-RegionClippingExample.png "GEF4-Geometry-Examples-RegionClippingExample.png")
 
 #### RegionOutlineExample
 
@@ -154,7 +154,7 @@ The `RegionClippingExample` demonstrates how a [[Region|Geometry#region]] can be
 
 The `RegionOutlineExample` demonstrates how a [[Line|Geometry#line]]-based outline can be computed from a [[Region|Geometry#region]].
 
-![](GEF-Geometry-Examples-RegionOutlineExample.png "GEF-Geometry-Examples-RegionOutlineExample.png")
+![](GEF4-Geometry-Examples-RegionOutlineExample.png "GEF4-Geometry-Examples-RegionOutlineExample.png")
 
 #### RingClippingExample
 
@@ -162,7 +162,7 @@ The `RegionOutlineExample` demonstrates how a [[Line|Geometry#line]]-based outli
 
 The `RingClippingExample` demonstrates how demonstrates how a [[Ring|Geometry#ring]] can be used to compute clipping areas.
 
-![](GEF-Geometry-Examples-RingClippingExample.png "GEF-Geometry-Examples-RingClippingExample.png")
+![](GEF4-Geometry-Examples-RingClippingExample.png "GEF4-Geometry-Examples-RingClippingExample.png")
 
 #### RingOutlineExample
 
@@ -170,7 +170,7 @@ The `RingClippingExample` demonstrates how demonstrates how a [[Ring|Geometry#ri
 
 The `RingOutlineExample` demonstrates how a [[Line|Geometry#line]]-based outline can be computed from a [[Ring|Geometry#ring]].
 
-![](GEF-Geometry-Examples-RingOutlineExample.png "GEF-Geometry-Examples-RingOutlineExample.png")
+![](GEF4-Geometry-Examples-RingOutlineExample.png "GEF4-Geometry-Examples-RingOutlineExample.png")
 
 #### TriangulationExample
 
@@ -178,7 +178,7 @@ The `RingOutlineExample` demonstrates how a [[Line|Geometry#line]]-based outline
 
 The `TriangulationExample` demonstrates how a [[Polygon|Geometry#polygon]] can be triangulated into further triangular [[Polygons|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-TriangulationExample.png "GEF-Geometry-Examples-TriangulationExample.png")
+![](GEF4-Geometry-Examples-TriangulationExample.png "GEF4-Geometry-Examples-TriangulationExample.png")
 
 * * * * *
 
@@ -194,7 +194,7 @@ The [[Intersection|Geometry-Examples#intersection]] examples demonstrate how int
 
 The `CubicCurvesIntersection` demonstrates intersection calculation for [[CubicCurves|Geometry#cubiccurve]].
 
-![](GEF-Geometry-Examples-CubicCurvesIntersection.png "GEF-Geometry-Examples-CubicCurvesIntersection.png")
+![](GEF4-Geometry-Examples-CubicCurvesIntersection.png "GEF4-Geometry-Examples-CubicCurvesIntersection.png")
 
 #### EllipseCubicCurveIntersection
 
@@ -202,7 +202,7 @@ The `CubicCurvesIntersection` demonstrates intersection calculation for [[CubicC
 
 The `EllipseCubicCurveIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[CubicCurve|Geometry#cubiccurve]].
 
-![](GEF-Geometry-Examples-EllipseCubicCurveIntersection.png "GEF-Geometry-Examples-EllipseCubicCurveIntersection.png")
+![](GEF4-Geometry-Examples-EllipseCubicCurveIntersection.png "GEF4-Geometry-Examples-EllipseCubicCurveIntersection.png")
 
 #### EllipseEllipseIntersection
 
@@ -210,7 +210,7 @@ The `EllipseCubicCurveIntersection` demonstrates intersection calculation betwee
 
 The `EllipseEllipseIntersection` demonstrates intersection calculation between [[Ellipses|Geometry#ellipse]].
 
-![](GEF-Geometry-Examples-EllipseEllipseIntersection.png "GEF-Geometry-Examples-EllipseEllipseIntersection.png")
+![](GEF4-Geometry-Examples-EllipseEllipseIntersection.png "GEF4-Geometry-Examples-EllipseEllipseIntersection.png")
 
 #### EllipseLineIntersection
 
@@ -218,7 +218,7 @@ The `EllipseEllipseIntersection` demonstrates intersection calculation between [
 
 The `EllipseLineIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[Line|Geometry#line]].
 
-![](GEF-Geometry-Examples-EllipseLineIntersection.png "GEF-Geometry-Examples-EllipseLineIntersection.png")
+![](GEF4-Geometry-Examples-EllipseLineIntersection.png "GEF4-Geometry-Examples-EllipseLineIntersection.png")
 
 #### EllipsePolygonIntersection
 
@@ -226,7 +226,7 @@ The `EllipseLineIntersection` demonstrates intersection calculation between [[El
 
 The `EllipsePolygonIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[Polygon|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-EllipsePolygonIntersection.png "GEF-Geometry-Examples-EllipsePolygonIntersection.png")
+![](GEF4-Geometry-Examples-EllipsePolygonIntersection.png "GEF4-Geometry-Examples-EllipsePolygonIntersection.png")
 
 #### EllipsePolylineIntersection
 
@@ -234,7 +234,7 @@ The `EllipsePolygonIntersection` demonstrates intersection calculation between [
 
 The `EllipsePolylineIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[Polyline|Geometry#polyline]].
 
-![](GEF-Geometry-Examples-EllipsePolylineIntersection.png "GEF-Geometry-Examples-EllipsePolylineIntersection.png")
+![](GEF4-Geometry-Examples-EllipsePolylineIntersection.png "GEF4-Geometry-Examples-EllipsePolylineIntersection.png")
 
 #### EllipseQuadraticCurveIntersection
 
@@ -242,7 +242,7 @@ The `EllipsePolylineIntersection` demonstrates intersection calculation between 
 
 The `EllipseQuadraticCurveIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[QuadraticCurve|Geometry#quadraticcurve]].
 
-![](GEF-Geometry-Examples-EllipseQuadraticCurveIntersection.png "GEF-Geometry-Examples-EllipseQuadraticCurveIntersection.png")
+![](GEF4-Geometry-Examples-EllipseQuadraticCurveIntersection.png "GEF4-Geometry-Examples-EllipseQuadraticCurveIntersection.png")
 
 #### EllipseRectangleIntersection
 
@@ -250,7 +250,7 @@ The `EllipseQuadraticCurveIntersection` demonstrates intersection calculation be
 
 The `EllipseRectangleIntersection` demonstrates intersection calculation between [[Ellipse|Geometry#ellipse]] and [[Rectangle|Geometry#rectangle]].
 
-![](GEF-Geometry-Examples-EllipseRectangleIntersection.png "GEF-Geometry-Examples-EllipseRectangleIntersection.png")
+![](GEF4-Geometry-Examples-EllipseRectangleIntersection.png "GEF4-Geometry-Examples-EllipseRectangleIntersection.png")
 
 #### PolygonCubicCurveIntersection
 
@@ -258,7 +258,7 @@ The `EllipseRectangleIntersection` demonstrates intersection calculation between
 
 The `PolygonCubicCurveIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[CubicCurve|Geometry#cubiccurve]].
 
-![](GEF-Geometry-Examples-PolygonCubicCurveIntersection.png "GEF-Geometry-Examples-PolygonCubicCurveIntersection.png")
+![](GEF4-Geometry-Examples-PolygonCubicCurveIntersection.png "GEF4-Geometry-Examples-PolygonCubicCurveIntersection.png")
 
 #### PolygonEllipseIntersection
 
@@ -266,7 +266,7 @@ The `PolygonCubicCurveIntersection` demonstrates intersection calculation betwee
 
 The `PolygonEllipseIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[Ellipse|Geometry#ellipse]].
 
-![](GEF-Geometry-Examples-PolygonEllipseIntersection.png "GEF-Geometry-Examples-PolygonEllipseIntersection.png")
+![](GEF4-Geometry-Examples-PolygonEllipseIntersection.png "GEF4-Geometry-Examples-PolygonEllipseIntersection.png")
 
 #### PolygonLineIntersection
 
@@ -274,7 +274,7 @@ The `PolygonEllipseIntersection` demonstrates intersection calculation between [
 
 The `PolygonLineIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[Line|Geometry#line]].
 
-![](GEF-Geometry-Examples-PolygonLineIntersection.png "GEF-Geometry-Examples-PolygonLineIntersection.png")
+![](GEF4-Geometry-Examples-PolygonLineIntersection.png "GEF4-Geometry-Examples-PolygonLineIntersection.png")
 
 #### PolygonPolygonIntersection
 
@@ -282,7 +282,7 @@ The `PolygonLineIntersection` demonstrates intersection calculation between [[Po
 
 The `PolygonPolygonIntersection` demonstrates intersection calculation between [[Polygons|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-PolygonPolygonIntersection.png "GEF-Geometry-Examples-PolygonPolygonIntersection.png")
+![](GEF4-Geometry-Examples-PolygonPolygonIntersection.png "GEF4-Geometry-Examples-PolygonPolygonIntersection.png")
 
 #### PolygonPolylineIntersection
 
@@ -290,7 +290,7 @@ The `PolygonPolygonIntersection` demonstrates intersection calculation between [
 
 The `PolygonPolylineIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[Polyline|Geometry#polyline]].
 
-![](GEF-Geometry-Examples-PolygonPolylineIntersection.png "GEF-Geometry-Examples-PolygonPolylineIntersection.png")
+![](GEF4-Geometry-Examples-PolygonPolylineIntersection.png "GEF4-Geometry-Examples-PolygonPolylineIntersection.png")
 
 #### PolygonQuadraticCurveIntersection
 
@@ -298,7 +298,7 @@ The `PolygonPolylineIntersection` demonstrates intersection calculation between 
 
 The `PolygonQuadraticCurveIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[QuadraticCurve|Geometry#quadraticcurve]].
 
-![](GEF-Geometry-Examples-PolygonQuadraticCurveIntersection.png "GEF-Geometry-Examples-PolygonQuadraticCurveIntersection.png")
+![](GEF4-Geometry-Examples-PolygonQuadraticCurveIntersection.png "GEF4-Geometry-Examples-PolygonQuadraticCurveIntersection.png")
 
 #### PolygonRectangleIntersection
 
@@ -306,7 +306,7 @@ The `PolygonQuadraticCurveIntersection` demonstrates intersection calculation be
 
 The `PolygonRectangleIntersection` demonstrates intersection calculation between [[Polygon|Geometry#polygon]] and [[Rectangle|Geometry#rectangle]].
 
-![](GEF-Geometry-Examples-PolygonRectangleIntersection.png "GEF-Geometry-Examples-PolygonRectangleIntersection.png")
+![](GEF4-Geometry-Examples-PolygonRectangleIntersection.png "GEF4-Geometry-Examples-PolygonRectangleIntersection.png")
 
 #### QuadraticCurvesIntersection
 
@@ -314,7 +314,7 @@ The `PolygonRectangleIntersection` demonstrates intersection calculation between
 
 The `QuadraticCurvesIntersection` demonstrates intersection calculation between [[QuadraticCurves|Geometry#quadraticcurve]].
 
-![](GEF-Geometry-Examples-QuadraticCurvesIntersection.png "GEF-Geometry-Examples-QuadraticCurvesIntersection.png")
+![](GEF4-Geometry-Examples-QuadraticCurvesIntersection.png "GEF4-Geometry-Examples-QuadraticCurvesIntersection.png")
 
 * * * * *
 
@@ -330,7 +330,7 @@ The [[Scaling/Rotating|Geometry-Examples#scaling-rotating]] examples demonstrate
 
 The `CubicCurveScaleRotate` demonstrates rotating/scaling of [[CubicCurves|Geometry#cubiccurve]].
 
-![](GEF-Geometry-Examples-CubicCurveScaleRotate.png "GEF-Geometry-Examples-CubicCurveScaleRotate.png")
+![](GEF4-Geometry-Examples-CubicCurveScaleRotate.png "GEF4-Geometry-Examples-CubicCurveScaleRotate.png")
 
 #### PolygonScaleRotate
 
@@ -338,4 +338,4 @@ The `CubicCurveScaleRotate` demonstrates rotating/scaling of [[CubicCurves|Geome
 
 The `PolygonScaleRotate` demonstrates rotating/scaling of [[Polygons|Geometry#polygon]].
 
-![](GEF-Geometry-Examples-PolygonScaleRotate.png "GEF-Geometry-Examples-PolygonScaleRotate.png")
+![](GEF4-Geometry-Examples-PolygonScaleRotate.png "GEF4-Geometry-Examples-PolygonScaleRotate.png")
