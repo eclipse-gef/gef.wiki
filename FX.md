@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#4C6084">[[FX|FX]]</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[[FX|FX#fx]]**, **[[FX.SWT|FX#fxswt]]**, and **[[FX.JFace|FX#fxjface]]**. There are also a couple of undeployed [[FX Examples|FX-Examples#examples-undeployed]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
+The <span style="color:#4C6084">[[FX|FX]]</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[[FX|FX#fx]]**, **[[FX.SWT|FX#fxswt]]**, and **[[FX.JFace|FX#fxjface]]**. There are also a couple of undeployed [FX Examples](GEF/GEF/FX/Examples#Examples_(undeployed) "wikilink") and [FX SWT Examples](GEF/GEF/FX/Examples#Examples.SWT_(undeployed) "wikilink").
 
 [[images/fx/components.fx.jpeg]]
 
@@ -123,7 +123,7 @@ The `VisualChangeListener` is realized as an abstract class (similar to the [[Ge
 
 The [[Nodes|FX#nodes]] package provides
 
--   an adaptation of an [[org.eclipse.gef.geometry.planar.IGeometry|Geometry#igeometry-icurve-ishape-imultishape]] to [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml:-[GeometryNode]#geometrynode]].
+-   an adaptation of an [[org.eclipse.gef.geometry.planar.IGeometry|Geometry#igeometry-icurve-ishape-imultishape]] to [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html): [[GeometryNode|FX#geometrynode]].
 -   a connection abstraction that is based on [[IAnchor|FX#ianchor-abstractanchor-anchorkey]]: [[Connection|FX#connection]] as well as related abstractions ([[IConnectionRouter|FX#iconnectionrouter-straightrouter-orthogonalrouter]] and [[IConnectionInterpolator|FX#iconnectioninterpolator-polylineinterpolator-polybezierinterpolator]]).
 -   a visual to display an image which is overlayed by another image on mouse hover: [[HoverOverlayImageView|FX#hoveroverlayimageview]].
 -   a custom infinite canvas implementation: [[InfiniteCanvas|FX#infinitecanvas]].
@@ -135,7 +135,7 @@ The [[Nodes|FX#nodes]] package provides
 
 #### GeometryNode
 
-The `GeometryNode` is a specific [[javafx.scene.layout.Region|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-layout-Regionhtml-that-is-capable-of-displaying-an-[orgeclipsegefgeometryplanarIGeometry]GEF-GEF-Geometry#igeometry-icurve-ishape-imultishape]]. In contrast to a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Shape.html) its resizable.
+The `GeometryNode` is a specific [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) that is capable of displaying an [[org.eclipse.gef.geometry.planar.IGeometry|Geometry#igeometry-icurve-ishape-imultishape]]. In contrast to a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Shape.html) its resizable.
 
 ~~~~ {.java}
   GeometryNode<RoundedRectangle> n = new GeometryNode<>();
@@ -181,7 +181,7 @@ An `IConnectionRouter` receives the coordinates of all points of the connection 
 
 #### IConnectionInterpolator, PolylineInterpolator, PolyBezierInterpolator
 
-A `Connection` manages a [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml-a-[GeometryNode]#geometrynode]] by default), which is referred to as the <i>curve node</i>. The updating of the curve node based on the curve's points is delegated to an `IConnectionInterpolator`. It is also responsible for placing the curve's decorations as well as for clipping the decorations. Currently two interpolators are provided: 1) the `PolylineInterpolator` and 2) the `PolyBezierInterpolator`. The first one computes a [[org.eclipse.gef.geometry.planar.Polyline|Geometry#polyline]] (only straight line segments) from the given points while the second one computes a [[org.eclipse.gef.geometry.planar.PolyBezier|Geometry#polybezier]] (consecutive Bezier curves with smooth continuity) from the given points.
+A `Connection` manages a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) (a [[GeometryNode|FX#geometrynode]] by default), which is referred to as the <i>curve node</i>. The updating of the curve node based on the curve's points is delegated to an `IConnectionInterpolator`. It is also responsible for placing the curve's decorations as well as for clipping the decorations. Currently two interpolators are provided: 1) the `PolylineInterpolator` and 2) the `PolyBezierInterpolator`. The first one computes a [[org.eclipse.gef.geometry.planar.Polyline|Geometry#polyline]] (only straight line segments) from the given points while the second one computes a [[org.eclipse.gef.geometry.planar.PolyBezier|Geometry#polybezier]] (consecutive Bezier curves with smooth continuity) from the given points.
 
 #### NodeUtils
 
@@ -232,7 +232,7 @@ The [[Controls|FX#controls]] package provides a counterpart to the JavaFX/SWT in
 
 #### FXControlAdapter
 
-The `FXControlAdapter` extends [[javafx.scene.layout.Region|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-layout-Regionhtml-and-allows-to-embed-an-SWT-Control-into-a-JavaFX-scene-graph-The-control-will-automatically-be-re-created-using-an-[IControlFactory]#icontrolfactory]] whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
+The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) and allows to embed an SWT Control into a JavaFX scene graph. The control will automatically be re-created using an [[IControlFactory|FX#icontrolfactory]] whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
 
 #### IControlFactory
 
@@ -266,7 +266,7 @@ The [[Gestures|FX#fxswt:gestures]] package provides support for the conversion o
 
 #### SWTToFXGestureConverter
 
-The `SWTToFXGestureConverter` can be used to register listeners on an [[javafx.embed.swt.FXCanvas|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-embed-swt-FXCanvashtml-for-an-automatic-conversion-of-SWT-GestureEvents-to-corresponding-JavaFX-events-[javafxsceneinputRotateEvent]http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-input-RotateEventhtml-[javafxsceneinputScrollEvent]http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-input-ScrollEventhtml-[javafxsceneinputSwipeEvent]http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-input-SwipeEventhtml-[javafxsceneinputZoomEvent]http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-input-ZoomEventhtml-It-is-internally-used-by-[FXCanvasEx]#fxcanvasex]] to transfer gesture events from SWT to JavaFX.
+The `SWTToFXGestureConverter` can be used to register listeners on an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) for an automatic conversion of SWT GestureEvents to corresponding JavaFX events ([javafx.scene.input.RotateEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/RotateEvent.html), [javafx.scene.input.ScrollEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ScrollEvent.html), [javafx.scene.input.SwipeEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/SwipeEvent.html), [javafx.scene.input.ZoomEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ZoomEvent.html)). It is internally used by [[FXCanvasEx|FX#fxcanvasex]] to transfer gesture events from SWT to JavaFX.
 
 * * * * *
 
@@ -285,13 +285,13 @@ The [[{Root}|FX#fxjface:root]] package provides cell editors and corresponding d
 
 #### FXPaintCellEditor
 
-The `FXPaintCellEditor` is a [[org.eclipse.jface.viewers.DialogCellEditor|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-orgeclipsejfaceviewersDialogCellEditorhtml-extension-which-displays-a-currently-selected-JavaFX-Paint-and-offers-a-button-to-change-if-via-an-[FXPaintSelectionDialog]#fxpaintselectiondialog]].
+The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [[FXPaintSelectionDialog|FX#fxpaintselectiondialog]].
 
 ![](GEF-MVC-FX-UI-FXFillCellEditor-control.jpg "GEF-MVC-FX-UI-FXFillCellEditor-control.jpg")
 
 #### FXPaintLabelProvider
 
-The `FXPaintLabelProvider` is a [[org.eclipse.jface.viewers.LabelProvider|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-org-eclipse-jface-viewers-LabelProviderhtml-extension-which-can-be-used-to-display-a-JavaFX-Paint-color-or-gradient-value-It-is-used-by-the-[-FXPaintPropertyDescriptor]GEF-GEF-MVC#fxpaintpropertydescriptor]].
+The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [[ FXPaintPropertyDescriptor|MVC#fxpaintpropertydescriptor]].
 
 ![](GEF-FX-JFace-FXPaintLabelProvider-control.jpg "GEF-FX-JFace-FXPaintLabelProvider-control.jpg")
 

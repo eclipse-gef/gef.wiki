@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#05124E">[[MVC|MVC]]</span> component provides support for building up graphical editors and views based on a model-view-controller architecture and is the intended replacement for [[GEF (MVC) 3.x|https:--wwweclipseorg-gef-gef-mvc-indexphp-It-is-internally-composed-out-of-four-modules-which-provide-toolkit-independent-base-abstractions-and-implementations-**[MVC]#mvc]]**), JavaFX-specific specializations (**[[MVC.FX|MVC#mvcfx]]**), and Eclipse UI-integration for both (**[[MVC.UI|MVC#mvcui]]**, [[MVC.FX.UI|MVC#mvcfxui]]). In addition there is a deployed [[MVC Logo Example|MVC-Examples#logo-example-standalone-eclipse-ui-web]].
+The <span style="color:#05124E">[[MVC|MVC]]</span> component provides support for building up graphical editors and views based on a model-view-controller architecture and is the intended replacement for [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php). It is internally composed out of four modules, which provide toolkit-independent base abstractions and implementations (**[[MVC|MVC#mvc]]**), JavaFX-specific specializations (**[[MVC.FX|MVC#mvcfx]]**), and Eclipse UI-integration for both (**[[MVC.UI|MVC#mvcui]]**, [[MVC.FX.UI|MVC#mvcfxui]]). In addition there is a deployed [MVC Logo Example](GEF/GEF/MVC/Examples#Logo_Example_(Standalone,_Eclipse_UI,_Web) "wikilink").
 
 [[images/mvc/components.mvc.jpeg]]
 
@@ -35,7 +35,7 @@ The viewer state (e.g. the current selection), which might be manipulated as the
 
 -   **package: org.eclipse.gef.mvc**
 
-The [[{Root}|MVC#mvc:root]] package contains a [[com.google.inject.Module|http:--googlegithubio-guice-api-docs-30-javadoc-com-google-inject-Modulehtml]-that-defines-default-bindings-for-[MVC]#mvc]].
+The [[{Root}|MVC#mvc:root]] package contains a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)] that defines default bindings for [[MVC|MVC#mvc]].
 
 ![](GEF-MVC-root.png "GEF-MVC-root.png")
 
@@ -153,7 +153,7 @@ The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.
 
 #### AbstractCompositeOperation
 
-The `AbstractCompositeOperation` is the base class for two concrete [[org.eclipse.core.commands.operations.ICompositeOperation|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-org-eclipse-core-commands-operations-ICompositeOperationhtml-implementations:-[ForwardUndoCompositeOperation]#forwardundocompositeoperation]] and [[ReverseUndoCompositeOperation|MVC#reverseundocompositeoperation]].
+The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations: [[ForwardUndoCompositeOperation|MVC#forwardundocompositeoperation]] and [[ReverseUndoCompositeOperation|MVC#reverseundocompositeoperation]].
 
 #### AddContentChildOperation
 
@@ -440,7 +440,7 @@ The [[Domain|MVC#mvcfx:domain]] package contains a JavaFX-specific [[IDomain|MVC
 
 #### FXDomain
 
-The `FXDomain` parameterizes the [[AbstractDomain|MVC#mvc:domain]] with [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml-but-does-not-extend-it-further-It-is-basically-intended-to-provide-a-target-for-adapter-bindings-and-adapter-scoping-see-[GEF-Common]GEF-GEF-Common#adaptinject]]).
+The `FXDomain` parameterizes the [[AbstractDomain|MVC#mvc:domain]] with [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html), but does not extend it further. It is basically intended to provide a target for adapter bindings and adapter scoping (see [[Common|Common#adaptinject]]).
 
 * * * * *
 
@@ -450,7 +450,7 @@ The `FXDomain` parameterizes the [[AbstractDomain|MVC#mvc:domain]] with [[javafx
 
 -   **package: org.eclipse.gef.mvc.fx.operations**
 
-The [[Operations|MVC#mvcfx:operations]] package contains all [[IUndoableOperation|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-org-eclipse-core-commands-operations-IUndoableOperationhtml-implementations-contributed-by-[MVCFX]#mvcfx]].
+The [[Operations|MVC#mvcfx:operations]] package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [[MVC.FX|MVC#mvcfx]].
 
 ![](GEF-MVC-FX-operations.png "GEF-MVC-FX-operations.png")
 
@@ -492,7 +492,7 @@ The `AbstractFXContentPart` is a specialization of the AbstractContentPart which
 
 #### AbstractFXFeedbackPart, FXHoverFeedbackPart, FXSelectionFeedbackPart, FXSelectionLinkFeedbackPart
 
-The `AbstractFXFeedbackPart` is a specialization of the [[AbstractFeedbackPart|MVC#ifeedbackpart-abstractfeedbackpart]] which establishes [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml-as-the-visual-root-type-It-does-also-register-a-[orgeclipsegeffxlistenersVisualChangeListener]GEF-GEF-FX#visualchangelistener]] upon attachment to an anchorage which refreshes the feedback visual upon anchorage visual changes.
+The `AbstractFXFeedbackPart` is a specialization of the [[AbstractFeedbackPart|MVC#ifeedbackpart-abstractfeedbackpart]] which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register a [[org.eclipse.gef.fx.listeners.VisualChangeListener|FX#visualchangelistener]] upon attachment to an anchorage which refreshes the feedback visual upon anchorage visual changes.
 
 ![](GEF-MVC-FX-parts-feedback.png "GEF-MVC-FX-parts-feedback.png")
 
@@ -508,7 +508,7 @@ The ` FXDefaultFocusFeedbackPartFactory `, `FXDefaultHoverFeebackPartFactory` an
 
 #### AbstractFXHandlePart, AbstractFXSegmentHandlePart, FXCircleSegmentHandlePart, FXRectangleSegmentHandlePart, FXSquareSegmentHandlePart
 
-The `AbstractFXHandlePart` is a specialization of the [[AbstractHandlePart|MVC#ihandlepart-abstracthandlepart]] which establishes [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml-as-the-visual-root-type-It-does-also-register-a-[orgeclipsegeffxlistenersVisualChangeListener]GEF-GEF-FX#visualchangelistener]] upon attachment to an anchorage which refreshes the handle visual upon anchorage visual changes.
+The `AbstractFXHandlePart` is a specialization of the [[AbstractHandlePart|MVC#ihandlepart-abstracthandlepart]] which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register a [[org.eclipse.gef.fx.listeners.VisualChangeListener|FX#visualchangelistener]] upon attachment to an anchorage which refreshes the handle visual upon anchorage visual changes.
 
 ![](GEF-MVC-FX-parts-handles.png "GEF-MVC-FX-parts-handles.png")
 
@@ -518,7 +518,7 @@ The `FXCircleSegmentHandlePart` is a specialization of the `AbstractFXSegmentHan
 
 The `FXRectangleSegmentHandlePart` is a specialization of the `AbstractFXSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
 
-The `AbstractFXRootPart` is a specialization of the [[AbstractRootPart|MVC#irootpart-abstractrootpart]] which establishes [[javafx.scene.Node|http:--docsoraclecom-javafx-2-api-indexhtml?javafx-scene-Nodehtml-as-the-visual-root-type-It-does-also-register-the-part-as-soon-as-a-link-to-the-[IViewer]#iviewer-abstractviewer]] is obtained.
+The `AbstractFXRootPart` is a specialization of the [[AbstractRootPart|MVC#irootpart-abstractrootpart]] which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register the part as soon as a link to the [[IViewer|MVC#iviewer-abstractviewer]] is obtained.
 
 #### FXDefaultHoverHandlePartFactory, FXDefaultSelectionHandlePartFactory
 
@@ -775,7 +775,7 @@ The [[MVC.UI|MVC#mvcui]] module of [[MVC|MVC]] provides aspects for an integrati
 
 #### MvcUiModule
 
-The `MvcUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [[org.eclipse.core.commands.operations.IOperationHistory|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-org-eclipse-core-commands-operations-IOperationHistoryhtml-of-the-Eclipse-workbench-is-provided-so-that-operations-executed-in-the-context-of-an-[IDomain]#idomain-abstractdomain]] are undoable/redoable from the Eclipse UI.
+The `MvcUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [[IDomain|MVC#idomain-abstractdomain]] are undoable/redoable from the Eclipse UI.
 
 <div id="MVC.UI:Parts">
 </div>
@@ -791,7 +791,7 @@ The `ISelectionProviderFactory` interface can be used to implement a factory tha
 
 #### ContentSelectionProvider
 
-The `ContentSelectionProvider` is an implementation of the [[org.eclipse.jface.viewers.ISelectionProvider|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-orgeclipsejfaceviewersISelectionProviderhtml-interface-that-provides-the-content-elements-of-the-currently-selected-[IContentParts]#icontentpart-abstractcontentpart]], and can select [[IContentParts|MVC#icontentpart-abstractcontentpart]] based on their content elements.
+The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [[IContentParts|MVC#icontentpart-abstractcontentpart]], and can select [[IContentParts|MVC#icontentpart-abstractcontentpart]] based on their content elements.
 
 * * * * *
 
@@ -863,7 +863,7 @@ The [[Parts|MVC#mvcfxui:parts]] package contains spcific [org.eclipse.ui.part.Vi
 
 #### FXEditor
 
-The `AbstractFXEditor` is a [[org.eclipse.ui.part.EditorPart|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-orgeclipseuipartEditorParthtml-extension-which-can-be-used-to-embed-an-editor-based-on-[MVCFX]#mvcfx]], into the Eclipse UI.
+The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [[MVC.FX|MVC#mvcfx]], into the Eclipse UI.
 
 #### FXEditorActionBarContributor
 
@@ -871,7 +871,7 @@ The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarCon
 
 #### FXView
 
-The `AbstractFXView` is a [[org.eclipse.ui.part.ViewPart|http:--helpeclipseorg-topic-orgeclipseplatformdocisv-reference-api-org-eclipse-ui-part-ViewParthtml-extension-which-can-be-used-to-embed-a-viewer-based-on-[MVCFX]#mvcfx]], into the Eclipse UI.
+The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [[MVC.FX|MVC#mvcfx]], into the Eclipse UI.
 
 #### DeleteActionHandler
 

@@ -4,7 +4,7 @@ Examples.UI (undeployed)
 
 -   **bundle: org.eclipse.gef.cloudio.examples.ui**
 
-The examples provided by [[Examples.UI|Cloudio-Examples#examplesui-undeployed]] demonstrate how to use the API provided by the [[Cloudio.UI|Cloudio#cloudioui]] module of [[Cloudio|Cloudio]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.fx.examples.ui`) from our [[Git repository|http:--giteclipseorg-c-gef-orgeclipsegefgit--see-[-GEF-Project-Contributor-Guide]GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.cloudio.examples.ui` via the context menu ('Run As' -\> 'Java Application').
+The examples provided by [Examples.UI](#Examples.UI_(undeployed) "wikilink") demonstrate how to use the API provided by the [[Cloudio.UI|Cloudio#cloudioui]] module of [[Cloudio|Cloudio]]. They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.fx.examples.ui`) from our [GEF Git repository](http://git.eclipse.org/c/gef/org.eclipse.gef.git/) (see [[ GEF Project Contributor Guide|GEF-Contributor-Guide]] for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.cloudio.examples.ui` via the context menu ('Run As' -\> 'Java Application').
 
 #### TagCloudSnippet
 
