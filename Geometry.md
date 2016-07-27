@@ -62,15 +62,6 @@ for (ICurve c : fromPolyShape)
     beziers.addAll(Arrays.asList(c.toBezier()));
 ~~~~
 
-    :::java
-    BezierCurve[] fromCurve = curve.toBezier();
-    BezierCurve[] fromShape = shape.getOutline().toBezier();
-    
-    ICurve[] fromPolyShape = polyShape.getOutlineSegments();
-    List<BezierCurve> beziers = new ArrayList<BezierCurve>();
-    for (ICurve c : fromPolyShape)
-        beziers.addAll(Arrays.asList(c.toBezier()));
-
 An important part of a geometry API in general, is the possibility to test the relationship of two geometric objects. [Geometry](Geometry) provides four methods that perform relation tests. Universally usable is the touches() method, which is supported for each `IGeometry`. It tests if two objects have at least one point in common. Additionally, `ICurve`s can be tested for points of intersection using the intersects() method and for an overlap using the overlaps() method, among each other. An `IShape` provides a contains() method to test if it fully contains a given planar object. Moreover, the point test is available for every geometric object. It tests if a given [Point](Geometry#point) is incidental to the particular object. Supplementary to the intersects() test, a getIntersections() method is offered among ICurves. [BezierCurves](Geometry#beziercurve) do also facilitate the extraction of overlapping segments via the getOverlap() method.
 
 So, let us consider a few examples:
