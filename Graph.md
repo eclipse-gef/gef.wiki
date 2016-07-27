@@ -15,7 +15,7 @@ Graph
 
 The [Graph](Graph#graph) module of [Graph](Graph) provides the single [{Root}](Graph#graph:root) package, which delivers a generic graph model representation and related utility classes.
 
-* * * * *
+* * *
 
 <div id="Graph:Root">
 </div>

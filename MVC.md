@@ -7,7 +7,7 @@ The <span style="color:#05124E">[MVC](MVC)</span> component provides support for
 
 ![](images/mvc/components.mvc.jpeg)
 
-* * * * *
+* * *
 
 MVC
 ---
@@ -27,7 +27,7 @@ The handling of an interaction is not performed directly by the target visual pa
 
 The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [ContentModel](MVC#contentmodel) or [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
 
-* * * * *
+* * *
 
 <div id="MVC:Root">
 </div>
@@ -43,7 +43,7 @@ The [{Root}](MVC#mvc:root) package contains a [com.google.inject.Module](http://
 
 The `MvcModule` defines methods that register certain default bindings, which can be refined (overridden) by sub-classes. It also defines a couple of (empty) hook methods for bindings that subclasses should define.
 
-* * * * *
+* * *
 
 <div id="MVC:Behaviors">
 </div>
@@ -81,7 +81,7 @@ The `HoverBehavior` reacts to [HoverModel](MVC#hovermodel) changes. It can be bo
 
 The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It can be bound to all content parts that should generate feedback/handles when the part is selected.
 
-* * * * *
+* * *
 
 <div id="MVC:Domain">
 </div>
@@ -97,7 +97,7 @@ The [Domain](MVC#mvc:domain) package contains the [IDomain](MVC#idomain-abstract
 
 The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [ITools](MVC#itool-abstracttool). Additionally, the `IDomain` provides an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html), which are used by policies to change the state of the application.
 
-* * * * *
+* * *
 
 <div id="MVC:Models">
 </div>
@@ -135,7 +135,7 @@ The `HoverModel` stores the currently hovered [IVisualPart](MVC#ivisualpart-abst
 
 The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
-* * * * *
+* * *
 
 <div id="MVC:Operations">
 </div>
@@ -219,7 +219,7 @@ The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisua
 
 The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
 
-* * * * *
+* * *
 
 <div id="MVC:Parts">
 </div>
@@ -290,7 +290,7 @@ The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mv
 
 The `PartUtils` class is a collection of utility methods when working with visual parts.
 
-* * * * *
+* * *
 
 <div id="MVC:Policies">
 </div>
@@ -340,7 +340,7 @@ The `AbstractResizePolicy` is an [AbstractTransactionPolicy](MVC#abstracttransac
 
 The `AbstractBendPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content bending of [IBendableContentParts](MVC#ibendablecontentpart).
 
-* * * * *
+* * *
 
 <div id="MVC:Tools">
 </div>
@@ -356,7 +356,7 @@ The [Tools](MVC#mvc:tools) package contains the [ITool](MVC#itool-abstracttool) 
 
 An `ITool` delegates input events to corresponding (interaction) [IPolicies](MVC#ipolicy-abstractpolicy), which are responsible of handling the interaction.
 
-* * * * *
+* * *
 
 <div id="MVC:Viewer">
 </div>
@@ -372,7 +372,7 @@ The [Viewer](MVC#mvc:viewer) package contains the [IViewer](MVC#iviewer-abstract
 
 An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-abstractdomain).
 
-* * * * *
+* * *
 
 MVC.FX
 ------
@@ -382,7 +382,7 @@ MVC.FX
 
 The [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides specializations of the abstractions and implementations provided by [MVC](MVC#mvc), which are bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm)-based visualizations.
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Root">
 </div>
@@ -398,7 +398,7 @@ The [{Root}](MVC#mvcfx:root) package contains a Guice Module with default bindin
 
 The `MvcFxModule` extends [MvcModule](MVC#mvcmodule). It defines methods to register bindings for the JavaFX-specific extensions to [MVC](MVC#mvc) and adds respective default bindings.
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Behaviors">
 </div>
@@ -426,7 +426,7 @@ The `FXGridBehavior` is listening for [GridModel](MVC#gridmodel) changes in orde
 
 The `FXHoverBehavior` is listening for [HoverModel](MVC#hovermodel) changes in order to generate feedback/handles when hovering a part.
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Domain">
 </div>
@@ -442,7 +442,7 @@ The [Domain](MVC#mvcfx:domain) package contains a JavaFX-specific [IDomain](MVC#
 
 The `FXDomain` parameterizes the [AbstractDomain](MVC#mvc:domain) with [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html), but does not extend it further. It is basically intended to provide a target for adapter bindings and adapter scoping (see [Common](Common#adaptinject)).
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Operations">
 </div>
@@ -474,7 +474,7 @@ The `FXRevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-a
 
 The `FXTransformOperation` can be used to manipulate the transformation associated with an [IVisualPart](MVC#ivisualpart-abstractvisualpart) due to [FXTransformProvider](MVC#fxtransformprovider).
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Parts">
 </div>
@@ -668,7 +668,7 @@ Per default, the `FXBendConnectionPolicy` can only be applied to those [IVisualP
 
 The `FXTransformConnectionPolicy` is a specialization of [\#FXTransformPolicy](MVC#fxtransformpolicy) that can be applied to [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. Per default, it transforms only those points of a connection that are not bound to an anchorage.
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Providers">
 </div>
@@ -698,7 +698,7 @@ The `GeometricOutlineProvider` and `GeometricBoundsProvider` return the core geo
 
 The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual (shape) outline and bounds.
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Tools">
 </div>
@@ -734,7 +734,7 @@ The `FXScrollTool` registers listeners for scroll interaction, which may either 
 
 The `FXTypeTool` registers listeners for keyboard interaction. The currently focused (see [FocusModel](MVC#focusmodel)) [IVisualPart](MVC#ivisualpart-abstractvisualpart) is used as the target part for keyboard interaction if it supports at least one [IFXOnTypePolicy](MVC#ifxontypepolicy).
 
-* * * * *
+* * *
 
 <div id="MVC.FX:Viewer">
 </div>
@@ -750,7 +750,7 @@ The [Viewer](MVC#mvcfx:viewer) package contains a JavaFX-specific [IViewer](MVC#
 
 The `FXViewer` is a JavaFX-specific [IViewer](MVC#iviewer-abstractviewer) implementation. It provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [FXRootPart](MVC#fxrootpart) adds respective top-level children.
 
-* * * * *
+* * *
 
 MVC.UI
 ------
@@ -763,7 +763,7 @@ The [MVC.UI](MVC#mvcui) module of [MVC](MVC) provides aspects for an integration
 -   Binding the operation history from the Eclipse Workbench.
 -   An [UndoablePropertySheetPage](MVC#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
 
-* * * * *
+* * *
 
 <div id="MVC.UI:Root">
 </div>
@@ -793,7 +793,7 @@ The `ISelectionProviderFactory` interface can be used to implement a factory tha
 
 The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
 
-* * * * *
+* * *
 
 <div id="MVC.UI:Properties">
 </div>
@@ -821,7 +821,7 @@ The `SetPropertyValueOperation` can be used to set or reset the value of a prope
 
 The `ContentPropertySourceAdapterFactory` adapts the content model objects of [IContentPart](MVC#icontentpart-abstractcontentpart) to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html).
 
-* * * * *
+* * *
 
 MVC.FX.UI
 ---------
@@ -831,7 +831,7 @@ MVC.FX.UI
 
 The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides JavaFX-specific aspects for an integration into the Eclipse UI.
 
-* * * * *
+* * *
 
 <div id="MVC.FX.UI:Root">
 </div>
@@ -847,7 +847,7 @@ The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [o
 
 The `MvcFxUiModule` contains bindings for the JavaFX/Eclipse integration.
 
-* * * * *
+* * *
 
 <div id="MVC.FX.UI:Parts">
 </div>
@@ -894,7 +894,7 @@ The [Properties](MVC#properties) package provides support for integrating JavaFX
 
 An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.eclipse.gef.fx.jface.FXPaintLabelProvider](FX#fxpaintlabelprovider) and [org.eclipse.gef.fx.jface.FXPaintCellEditor](FX#fxpaintcelleditor).
 
-* * * * *
+* * *
 
 Migration from GEF (MVC) 3.x to MVC, MVC.FX, MVC.UI, MVC.FX.UI
 --------------------------------------------------------------

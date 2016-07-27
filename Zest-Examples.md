@@ -25,7 +25,7 @@ The Eclipse UI-integrated version of the [Graph Example](#Graph_Example_(Standal
 
 ![GEF Zest in Eclipse](GEF4Zest.FX.UI-GraphExample.png "GEF4 Zest in Eclipse")
 
-* * * * *
+* * *
 
 Examples (undeployed)
 ---------------------
@@ -46,7 +46,7 @@ The examples provided by [Examples](Zest-Examples#examples-undeployed) demonstra
 
 ![](GEF4-Zest-Examples-SimpleExample.png "GEF4-Zest-Examples-SimpleExample.png")
 
-* * * * *
+* * *
 
 Examples.JFace (undeployed)
 ---------------------------

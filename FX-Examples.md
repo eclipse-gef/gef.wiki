@@ -38,7 +38,7 @@ The `MouseDragSnippet` demonstrates the usage of [IAnchor](FX#ianchor).
 
 ![](GEF4-FX-Examples-FXMouseDragSnippet.png "GEF4-FX-Examples-FXMouseDragSnippet.png")
 
-* * * * *
+* * *
 
 Examples.SWT (undeployed)
 -------------------------

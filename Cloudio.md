@@ -7,7 +7,7 @@ The <span style="color:#8A3572">[Cloudio](Cloudio)</span> component provides sup
 
 ![](images/cloudio/components.cloudio.jpeg)
 
-* * * * *
+* * *
 
 Cloudio.UI
 ----------
@@ -17,7 +17,7 @@ Cloudio.UI
 
 The [Cloudio.UI](Cloudio#cloudioui) module of [Cloudio](Cloudio) realizes the Tag cloud view end-user features, as outlined in the [Cloudio User Guide](Cloudio-User-Guide). It does not provide any public API yet, but exposes its internal API (guarded by an x-friends directive).
 
-* * * * *
+* * *
 
 Cloudio.UI
 ----------
@@ -27,7 +27,7 @@ Cloudio.UI
 
 The [Cloudio.UI](Cloudio#cloudioui) module of [Cloudio](Cloudio) provides SWT- and JFace-based support for rendering tag clouds.
 
-* * * * *
+* * *
 
 <div id="Cloudio.UI:Root">
 </div>
@@ -213,7 +213,7 @@ The result will look similar to this:
 
 ![](Zest_cloudio_snippet2.png "Zest_cloudio_snippet2.png")
 
-* * * * *
+* * *
 
 ### Layout
 
@@ -225,7 +225,7 @@ The [Layout](Cloudio#layout) package provides the contract ([ILayouter](Cloudio#
 
 An `ILayouter` is used by a [TagCloud](Cloudio#tagcloud-word) to compute the actual placement of words inside a given area. The `DefaultLayouter` places words similar to the algorithm used by [Wordle](http://www.wordle.net).
 
-* * * * *
+* * *
 
 ### Util
 

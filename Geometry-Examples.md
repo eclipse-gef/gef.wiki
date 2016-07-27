@@ -6,7 +6,7 @@ Examples (undeployed)
 
 The examples provided by [Examples](Geometry-Examples#examples-undeployed) demonstrate how to use the API provided by the [Geometry](Geometry#geometry) module of [Geometry](Geometry). They are not deployed on our update-sites and have to checked out in source (`org.eclipse.gef.geometry.examples`) from our [GEF Git repository](https://github.com/eclipse/gef/). In order to have the example plug-in compile properly, all other required GEF bundles will either have to be installed (in a matching version) into your running eclipse platform (if this is used as target), added to a target definition (the target definitions contained in `org.eclipse.gef.target` may be augmented for this purpose), or checked out in source as well (see [GEF Project Contributor Guide](GEF-Contributor-Guide) for details on how to obtain the sources and setup your workspace). Having prepared everything as outlined before, the standalone example might easily be started by launching one of the following example classes from `org.eclipse.gef.geometry.examples` via the context menu ('Run As' -\> 'Java Application').
 
-* * * * *
+* * *
 
 ### Touch/Containment
 
@@ -86,7 +86,7 @@ The `PolygonRectangleContainment` demonstrates touch/containment tests between [
 
 ![](GEF4-Geometry-Examples-PolygonRectangleContainment.png "GEF4-Geometry-Examples-PolygonRectangleContainment.png")
 
-* * * * *
+* * *
 
 ### Demos
 
@@ -180,7 +180,7 @@ The `TriangulationExample` demonstrates how a [Polygon](Geometry#polygon) can be
 
 ![](GEF4-Geometry-Examples-TriangulationExample.png "GEF4-Geometry-Examples-TriangulationExample.png")
 
-* * * * *
+* * *
 
 ### Intersection
 
@@ -316,7 +316,7 @@ The `QuadraticCurvesIntersection` demonstrates intersection calculation between 
 
 ![](GEF4-Geometry-Examples-QuadraticCurvesIntersection.png "GEF4-Geometry-Examples-QuadraticCurvesIntersection.png")
 
-* * * * *
+* * *
 
 ### Scaling/Rotating
 

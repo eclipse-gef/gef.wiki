@@ -7,7 +7,7 @@ The <span style="color:#5B8E92">[Common](Common)</span> component provides key c
 
 ![](images/common/components.common.jpeg)
 
-* * * * *
+* * *
 
 Common
 ------
@@ -28,7 +28,7 @@ The [Common](Common#common) module of [Common](Common) provides basic abstractio
 -   [Dispose](Common#dispose): A general abstraction for *disposable* objects
 -   [Reflect](Common#reflect): A utility class for working with Java Reflection
 
-* * * * *
+* * *
 
 ### Activate
 
@@ -62,7 +62,7 @@ public class MyActivatable implements IActivatable {
 
 In case the [IActivatable](Common#iactivatable), by which it is used as a delegate, is also [IAdaptable](Common#iadaptable-adapterkey), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when the [IActivatable](Common#iactivatable) is activated or deactivated (it will not activate/deactivate adapters when being registered; this is supported by [AdaptableSupport](Common#adaptablesupport)).
 
-* * * * *
+* * *
 
 ### Adapt
 
@@ -161,7 +161,7 @@ In case the [IAdaptable](Common#iadaptable-adapterkey), by which it is used as a
 
 An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementation that can be used standalone.
 
-* * * * *
+* * *
 
 ### Adapt.Inject
 
@@ -287,7 +287,7 @@ B b3 = injector.getInstance(B.class); // b1 == b3
 
 This mechanism is e.g. used by [MVC](MVC) to scope the content models, which are adapters on a respective viewer. For instance, within the context of an IViewer, only one selection model instance should be used, no matter where it is injected; if an IBehavior e.g. uses members injection to obtain a reference to the selection model via a field, it should get the instance that is registered at its viewer.
 
-* * * * *
+* * *
 
 ### Attributes
 
@@ -305,7 +305,7 @@ The `IAttributeStore` is a general abstraction that provides support for storing
 
 The `IAttributeCopier` is a general abstraction for a copier that can transfer/copy attributes from one [IAttributeStore](Common#iattributestore) to another. It provides static `NULL_COPY` and `SHALLOW_COPY` default copier implementations.
 
-* * * * *
+* * *
 
 ### Beans.Binding
 
@@ -317,7 +317,7 @@ The [Beans.Binding](Common#beansbinding) package provides binding implementation
 
 ![](GEF4-Common-beans-binding-fxreplacements.png "GEF4-Common-beans-binding-fxreplacements.png")
 
-* * * * *
+* * *
 
 ### Beans.Property
 
@@ -331,7 +331,7 @@ A good overview about how to use the properties provided by [Beans.Property](Com
 
 ![](GEF4-Common-beans-property-fxreplacements.png "GEF4-Common-beans-property-fxreplacements.png")
 
-* * * * *
+* * *
 
 ### Beans.Value
 
@@ -341,7 +341,7 @@ The [Beans.Value](Common#beansvalue) package provides ObservableValue and Writab
 
 ![](GEF4-Common-beans-value.png "GEF4-Common-beans-value.png")
 
-* * * * *
+* * *
 
 ### Collections
 
@@ -381,7 +381,7 @@ The `MultisetListenerHelper` and `SetMultimapListenerHelper` are (internal) dele
 
 The `ListListenerHelperEx`, `SetListenerHelperEx`, and `MapListenerHelperEx` are (internal) delegate classes that replace the respective delegate classes used internally by the JavaFX implementations provided for [javafx.collections.ObservableList](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableList.html), [javafx.collections.ObservableSet](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableSet.html), and [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html). They are used by the [ObservableListWrapperEx](Common#observablelistwrapperex) as well as the replacements provided by [Beans.Binding](Common#beansbinding) and [Beans.Property](Common#beansproperty) .
 
-* * * * *
+* * *
 
 ### Dispose
 
@@ -395,7 +395,7 @@ The [Dispose](Common#dispose) package provides an abstraction ([IDisposable](Com
 
 An `IDisposable` needs to be disposed. While the `IDisposable` encapsulates the necessary steps that have to be performed when being disposed, the initiation of the disposal is left to its clients.
 
-* * * * *
+* * *
 
 ### Reflect
 

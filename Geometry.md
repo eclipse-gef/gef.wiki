@@ -7,7 +7,7 @@ The <span style="color:#268558">[Geometry](Geometry)</span> component provides c
 
 ![](images/geometry/components.geometry.jpeg)
 
-* * * * *
+* * *
 
 Geometry
 --------
@@ -32,7 +32,7 @@ The API is universally based on double precision calculations. Result values are
 
 <small>To ease navigation, the following sections are organized around the source code packages (org.eclipse.gef.geomtry.\*) of the API, as they were designed to represent the different domains of abstractions.</small>
 
-* * * * *
+* * *
 
 ### Planar
 
@@ -422,7 +422,7 @@ gc.drawPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT
 gc.fillPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT.toSWTPathData(gef4Path));
 ~~~
 
-* * * * *
+* * *
 
 ### Euclidean
 
@@ -460,7 +460,7 @@ Straight diagonal = new Straight(new Point(1, 1), new Point(2, 2));
 Straight diagonal = new Straight(new Vector(1, 1), new Vector(1, 1)); // exactly the same Straight
 ~~~
 
-* * * * *
+* * *
 
 ### Projective
 
@@ -501,7 +501,7 @@ Straight3D s = Straight3D.through(new Vector3D(1, 1, 1), new Vector3D(2, 1, 1));
 double one = s.getSignedDistanceCW(new Vector3D(1.5, 2, 1));
 ~~~
 
-* * * * *
+* * *
 
 ### Convert.AWT
 
@@ -527,7 +527,7 @@ Correspondingly, the [AWT2Geometry](Geometry#awt2geometry) class provides method
 RoundedRectangle rr = AWT2Geometry.toRoundedRectangle(rr2d);
 ~~~
 
-* * * * *
+* * *
 
 Geometry.Convert.FX
 -------------------
@@ -537,7 +537,7 @@ Geometry.Convert.FX
 
 The [Geometry.Convert.FX](Geometry#geometryconvertfx) module of [Geometry](Geometry) contains helper classes for the conversion of JavaFX/Geometry objects to one another.
 
-* * * * *
+* * *
 
 ### Convert.FX
 
@@ -562,7 +562,7 @@ Additionally, the \#toPathElements(Path) method allows the conversion of a Path 
 
 JavaFX Bounds, Transform, Path, and Point2D can be transfered into their Geometry pendants using the to\*() methods provided by the `JavaFX2Geometry` class.
 
-* * * * *
+* * *
 
 Geometry.Convert.SWT
 --------------------
@@ -572,7 +572,7 @@ Geometry.Convert.SWT
 
 The [Geometry.Convert.SWT](Geometry#geometryconvertswt) module of [Geometry](Geometry) contains helper classes for the conversion of SWT/Geometry objects to one another and SWT/AWT objects to one another.
 
-* * * * *
+* * *
 
 ### Convert.SWT
 

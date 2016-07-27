@@ -7,7 +7,7 @@ The <span style="color:#7C866A">[Layout](Layout)</span> component provides basic
 
 ![](images/layout/components.layout.jpeg)
 
-* * * * *
+* * *
 
 Layout
 ------
@@ -17,7 +17,7 @@ Layout
 
 The [Layout](Layout#layout) module of [Layout](Layout) provides abstractions and related to auto-layout ([{Root}](Layout#layout:root)) as well as concrete layout algorithm implementations([Algorithms](Layout#algorithms)).
 
-* * * * *
+* * *
 
 <div id="Layout:Root">
 </div>
@@ -117,7 +117,7 @@ public static void main(String[] args) {
 }
 ~~~
 
-* * * * *
+* * *
 
 ### Algorithms
 
@@ -175,7 +175,7 @@ The `SugiyamaLayoutAlgorithm` lays out nodes in ranks. Its an implementation of 
 
 ![](GEF4-Layout-sugiyama.png "GEF4-Layout-sugiyama.png")
 
-* * * * *
+* * *
 
 Migration from Zest 1.x to GEF Layout
 --------------------------------------

@@ -7,14 +7,14 @@ The <span style="color:#4C6084">[FX](FX)</span> component provides useful additi
 
 ![](images/fx/components.fx.jpeg)
 
-* * * * *
+* * *
 
 FX
 --
 
 The **[FX](FX#fx)** module of [FX](FX) provides enhancements for JavaFX, which can also be used independent of the Eclipse UI, e.g. visual anchors, gesture listeners, a connection implementation, or an IGeometry-based shape implementation.
 
-* * * * *
+* * *
 
 <div id="FX:Root">
 </div>
@@ -28,7 +28,7 @@ The [{Root}](FX#fx:root) package only provides the bundle activator, [FxBundle](
 
 The `FxBundle` is the bundle activator.
 
-* * * * *
+* * *
 
 ### Anchors
 
@@ -73,7 +73,7 @@ The `IComputationStrategy`'s position computation can be based on an arbitrary n
 
 There are three concrete computation strategies, which may be used in different scenarios. The `ProjectionStrategy` computes the closest projection of a given anchored reference point to a reference anchorage geometry outline (usually the geometric or visual outline). The `ChopBoxStrategy` is a specific projection strategy that computes the intersection between a line through the center of the anchorage reference geometry and the given anchored reference point and the outline of the anchorage reference geometry. The `OrthogonalProjectionStrategy` is another specialization that computes the closest horizontal or vertical projection of the anchored reference point to the anchorage geometry outline.
 
-* * * * *
+* * *
 
 ### Gestures
 
@@ -99,7 +99,7 @@ This `AbstractRotateGesture` reports touch rotate events, i.e. dragging two fing
 
 This `AbstractScrollGesture` reports scroll events.
 
-* * * * *
+* * *
 
 ### Listeners
 
@@ -115,7 +115,7 @@ A `VisualChangeListener` examines a visual's bounds-in-local and local-to-parent
 
 The `VisualChangeListener` is realized as an abstract class (similar to the [Gestures](FX#gestures)), which has to be subclassed by clients to provide concrete reactions to the visual changes.
 
-* * * * *
+* * *
 
 ### Nodes
 
@@ -195,14 +195,14 @@ The `CursorUtils` provides utility functions related to cursors. It can be used 
 
 The `Geometry2Shape` and `Shape2Geometry` utility classes provide utilities to infer [Geometry](Geometry) abstractions from a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/javafx/scene/shape/Shape.html) and vice versa.
 
-* * * * *
+* * *
 
 FX.SWT
 ------
 
 The **[FX.SWT](FX#fxswt)** module of [FX](FX) provides enhanced support for integrating JavaFX with SWT.
 
-* * * * *
+* * *
 
 ### Canvas
 
@@ -220,7 +220,7 @@ The `FXCanvasEx` is a replacement for the [javafx.embed.swt.FXCanvas](http://doc
 
 The `IFXCanvasFactory` handles the construction of an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) to render the JavaFX scene graph.
 
-* * * * *
+* * *
 
 ### Controls
 
@@ -252,7 +252,7 @@ The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allo
 
 ![](GEF4-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg "GEF4-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg")
 
-* * * * *
+* * *
 
 <div id="FX.SWT:Gestures">
 </div>
@@ -268,7 +268,7 @@ The [Gestures](FX#fxswt:gestures) package provides support for the conversion of
 
 The `SWTToFXGestureConverter` can be used to register listeners on an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) for an automatic conversion of SWT GestureEvents to corresponding JavaFX events ([javafx.scene.input.RotateEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/RotateEvent.html), [javafx.scene.input.ScrollEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ScrollEvent.html), [javafx.scene.input.SwipeEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/SwipeEvent.html), [javafx.scene.input.ZoomEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ZoomEvent.html)). It is internally used by [FXCanvasEx](FX#fxcanvasex) to transfer gesture events from SWT to JavaFX.
 
-* * * * *
+* * *
 
 FX.JFace
 --------
@@ -301,4 +301,4 @@ The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help
 
 ![](GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
 
-* * * * *
+* * *

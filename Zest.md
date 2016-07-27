@@ -87,7 +87,7 @@ The **layout** is based on the following attributes, which are associated with g
 -   `SOURCE_LABEL_POSITION__E`, [org.eclipse.gef.geometry.planar.Point](Geometry#point) (e): Stores the position of the source label of the edge.
 -   `TARGET_LABEL_POSITION__E`, [org.eclipse.gef.geometry.planar.Point](Geometry#point) (e): Stores the position of the target label of the edge.
 
-* * * * *
+* * *
 
 ### Behaviors
 
@@ -105,7 +105,7 @@ The `GraphLayoutBehavior` maintains a [org.eclipse.gef.layout.LayoutContext](Lay
 
 The `NodeHidingBehavior`, `EdgeHidingBehavior`, and `EdgeLabelHidingBehavior` react to changes in the [HidingModel](Zest#hidingmodel) by hiding/showing the corresponding visuals. In addition, for nodes, a [HiddenNeighborsFeedbackPart](Zest#hiddenneighborsfeedbackpart) is created when any neighboring nodes are currently hidden. The `AbstractHidingBehavior` provides common functionality for all hiding related behaviors.
 
-* * * * *
+* * *
 
 ### Models
 
@@ -123,7 +123,7 @@ The `HidingModel` is a viewer model that stores which nodes are currently hidden
 
 The `NavigationModel` is a viewer model needed to persist viewport configurations. It is used to keep track of all viewports that are passed during nested graph navigation when zooming in and can be used to restore viewports when zooming out again.
 
-* * * * *
+* * *
 
 ### Operations
 
@@ -145,7 +145,7 @@ The `NavigateOperation` is used by the [SemanticZoomPolicy](Zest#semanticzoompol
 
 The `ChangeAttributesOperation` is a general operation used to change values of attributes of an [org.eclipse.gef.common.attributes.IAttributeStore](Common#iattributestore), i.e for a [Graph](Graph#graph) model element.
 
-* * * * *
+* * *
 
 ### Parts
 
@@ -201,7 +201,7 @@ The ` HiddenNeighborsFeedbackPart ` is a specific [org.eclipse.gef.mvc.fx.parts.
 
 The ` ZestFxSelectionHandlePartFactory` is a specific handle part factory that does prevent creation of multi selection handles.
 
-* * * * *
+* * *
 
 ### Policies
 
@@ -223,7 +223,7 @@ The ` TranslateSelectedAndRelocateLabelsOnDragPolicy ` is a specific [IFXOnDragP
 
 The `OpenNestedGraphOnDoubleClickPolicy` and `OpenParentGraphOnDoubleClickPolicy` policies implement nested graph navigation via double clicking with the mouse. They both rely on the underlying `SemanticZoomPolicy`, which manipulates the [NavigationModel](Zest#navigationmodel) via a [NavigateOperation](Zest#navigateoperation). The graph of the node where the current graph is nested is opened when the user double clicks in the background (i.e. in a [ZestFxRootPart](Zest#zestfxrootpart)), and the nested graph is opened when the user double clicks in a [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory) that contains a nested graph.
 
-* * * * *
+* * *
 
 <div id="Zest.FX:Providers">
 </div>
@@ -239,7 +239,7 @@ The [Providers](Zest#providers) package contains a specific anchor provider for 
 
 The `NodePartAnchorProvider` is a specific [org.eclipse.gef.mvc.fx.providers.DefaultAnchorProvider](MVC#defaultanchorprovider) that uses the [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory)'s shape outline.
 
-* * * * *
+* * *
 
 Zest.FX.JFace
 -------------
@@ -249,7 +249,7 @@ Zest.FX.JFace
 
 The [Zest.FX.JFace](Zest#zestfxjface) module of [Zest](Zest) provides a JFace-based API to populate a Zest viewer (i.e. an [FXViewer](MVC#fxviewer)).
 
-* * * * *
+* * *
 
 <div id="Zest.FX.JFace:Root">
 </div>
@@ -279,7 +279,7 @@ The `IGraphContentProvider` is responsible of returning those input elements (`g
 
 The ` IGraphAttributesProvider `can be implemented by a label provider to return attributes, i.e. [ZestProperties](Zest#zestproperties) for a root graph, as well as for nodes and edges.
 
-* * * * *
+* * *
 
 Zest.FX.UI
 ----------
@@ -289,7 +289,7 @@ Zest.FX.UI
 
 The [Zest.FX.UI](Zest#zestfxui) module of [Zest](Zest) contains Eclipse Workbench UI related graph visualization support. This includes a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)] ([ZestFxUiModule](Zest#zestfxuimodule)), which augments the bindings of [ZestFxModule](Zest#zestfxmodule) to realize the Eclipse Workbench UI integration and an Eclipse view ([ZestFxUiView](Zest#zestfxuiview)) to render graphs based on [Zest.FX](Zest#zestfx).
 
-* * * * *
+* * *
 
 <div id="Zest.FX.UI:Root">
 </div>
@@ -319,7 +319,7 @@ The [Parts](Zest#zestfxui:parts) package provides an Eclipse [org.eclipse.ui.par
 
 `ZestFxUiView` is a specific [FXView](MVC#fxview) that can render graphs. It uses the bindings provided by [ZestFxModule](Zest#zestfxmodule) and [ZestFxUiModule](Zest#zestfxuimodule).
 
-* * * * *
+* * *
 
 Migration from Zest 1.x to GEF Zest
 ------------------------------------
@@ -333,7 +333,7 @@ The [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) API consists of two p
 
 The former has been replaced by [Zest.FX](Zest#zestfx) and the latter by [Zest.FX.UI](Zest#zestfxui).
 
-* * * * *
+* * *
 
 ### Migration from Zest 1.x Core to GEF Zest.FX
 
@@ -379,7 +379,7 @@ Since you cannot modify the visualization directly, you have to adjust the under
 
 Nodes and edges can be marked as layout-irrelevant, meaning they will not get reported to layout algorithms. The [FilterLayoutExample](Layout-Examples#filterlayoutexample) demonstrates this scenario.
 
-* * * * *
+* * *
 
 ### Migration from Zest 1.x JFace to GEF Zest.FX.JFace
 

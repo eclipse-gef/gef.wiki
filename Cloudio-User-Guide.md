@@ -96,4 +96,4 @@ Karl May's Winnetou III, using two different fonts, 45-degree rotation and a rel
 
 Same text as in the first example, but with a modified layout algorithm and label provider: Both labels and initial position are assigned based on the first character of the word (for instance, words starting with a to l are at the bottom left). Doesn't really look good, but shows how to extend the functionality to realize a cluster visualization or else...
 
-* * * * *
+* * *

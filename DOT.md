@@ -13,7 +13,7 @@ It is internally decomposed into two modules, namely [DOT](DOT#dot) and [DOT.UI]
 
 ![](images/dot/components.dot.jpeg)
 
-* * * * *
+* * *
 
 DOT
 ---
@@ -137,7 +137,7 @@ public void applyLayout(boolean clean) {
 }
 ~~~
 
-* * * * *
+* * *
 
 DOT.UI
 ------
