@@ -26,7 +26,7 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
 
 -   [[FX (FX / FX.SWT / FX.JFace)|FX]] - Provides support for rendering [[Geometry|Geometry]]-based shapes, as well as abstractions that are needed in the context of graphical editors and views, i.e. visual anchor implementations and a connection abstraction. Also enhances the JavaFX-SWT-Integration with forwarding of touch gestures and provides proper support for embedding SWT Controls via a generic adapter into a JavaFX scene graph (within the context of the JavaFX SWT integration).
   
-   [[images/idea.png]] Usage of API is demonstrated by undeployed [[FX Examples|FX Examples]] and [[FX SWT Examples|FX SWT Examples]].
+   [[images/idea.png]] Usage of API is demonstrated by undeployed [[FX Examples|FX Examples]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
 
 -   [[Graph|Graph]] - Provides a simply, UI-independent data-model (Graph, Node, Edge) for representing directed graphs. Is used as data model by [[DOT|DOT]] and underlying visualization-model for [[Zest|Zest]].
   
