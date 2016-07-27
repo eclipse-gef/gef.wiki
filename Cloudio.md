@@ -41,7 +41,7 @@ The [{Root}](Cloudio#cloudioui:root) package provides an SWT widget ([TagCloud](
 
 A `TagCloud` is a special org.eclipse.swt.widgets.Canvas, dedicated to display a tag cloud. It expects the to be rendered words and related properties (weight, angle, color, font) to be represented as `Word` input elements and can be created as follows:
 
-~~~~ {.java}
+~~~java
 public static void main(String [] args) {
   final Display display = new Display();
   final Shell shell = new Shell(display);
@@ -73,7 +73,7 @@ public static void main(String [] args) {
   }
   display.dispose();
 }
-~~~~
+~~~
 
 The result should look similar to this (String positions are assigned by random):
 
@@ -85,7 +85,7 @@ A `TagCloudViewer` is a special org.eclipse.jface.viewers.ContentViewer, that re
 
 A `TagCloudViewer` can be used as follows:
 
-~~~~ {.java}
+~~~java
   import java.util.ArrayList;
   import java.util.Arrays;
   import java.util.List;
@@ -207,7 +207,7 @@ A `TagCloudViewer` can be used as follows:
         display.dispose();
     }
   }
-~~~~
+~~~
 
 The result will look similar to this:
 

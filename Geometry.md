@@ -52,7 +52,7 @@ The most general type in the hierarchy is the [Path](Geometry#path), because eve
 
 As you can see in this diagram, an `ICurve` can be approximated by a number of [BezierCurves](Geometry#beziercurve) using the toBezier() method. The outline of an `IShape` can be retrieved using its getOutline() method. Additionally, you can split an `IShape` into a number of `ICurve`s -- which form the outline -- using the getOutlineSegments() method. `IMultiShape` provides a getShapes() method to get the individual `IShape`s that are combined by the `IMultiShape`. It does provide a getOutlineSegments() method, too, which is used to split the `IMultiShape` into several `ICurve`s. These transfer methods allow the decomposition of any geometric object into a bunch of [BezierCurves](Geometry#beziercurve):
 
-```java
+~~~java
 BezierCurve[] fromCurve = curve.toBezier();
 BezierCurve[] fromShape = shape.getOutline().toBezier();
 
@@ -60,13 +60,13 @@ ICurve[] fromPolyShape = polyShape.getOutlineSegments();
 List<BezierCurve> beziers = new ArrayList<BezierCurve>();
 for (ICurve c : fromPolyShape)
     beziers.addAll(Arrays.asList(c.toBezier()));
-```
+~~~
 
 An important part of a geometry API in general, is the possibility to test the relationship of two geometric objects. [Geometry](Geometry) provides four methods that perform relation tests. Universally usable is the touches() method, which is supported for each `IGeometry`. It tests if two objects have at least one point in common. Additionally, `ICurve`s can be tested for points of intersection using the intersects() method and for an overlap using the overlaps() method, among each other. An `IShape` provides a contains() method to test if it fully contains a given planar object. Moreover, the point test is available for every geometric object. It tests if a given [Point](Geometry#point) is incidental to the particular object. Supplementary to the intersects() test, a getIntersections() method is offered among ICurves. [BezierCurves](Geometry#beziercurve) do also facilitate the extraction of overlapping segments via the getOverlap() method.
 
 So, let us consider a few examples:
 
-~~~~ {.java}
+~~~java
 boolean contained = arc.contains(point);
 boolean contained = pie.contains(point);
 Point[] intersections = line1.getIntersections(line2);
@@ -75,7 +75,7 @@ Point[] intersections = polygon.getOutline().getIntersections(roundedRectangle.g
 boolean contained = ellipse.contains(line);
 boolean contained = rectangle.contains(ellipse);
 boolean contained = region.contains(polygon);
-~~~~
+~~~
 
 #### IRotatable, IScalable, ITranslatable
 
@@ -87,11 +87,11 @@ You can either transform your geometric objects via instances of the AffineTrans
 
 Translating an object means moving the object. You can move an object in x- and y-direction. Scaling an object means resizing the object. You can individually scale the object in x- and y-direction. Additionally, scaling requires a relative [Point](Geometry#point) to scale to/away from. If you omit this [Point](Geometry#point), the scaling method will appropriately choose the relative [Point](Geometry#point). Normally, this will be the center [Point](Geometry#point) of the geometric object that you want to scale. Rotation is special in that not all geometric objects can be rotated in-place. [Rectangles](Geometry#rectangle), for example, are always parallel to the x- and y-axes. That's why the IRotatable interface does only include the getRotated\*() short-cut methods which are not directly applied. However, some geometric objects do provide in-place rotation methods. As with scaling, rotation is performed around a relative [Point](Geometry#point). If you omit this [Point](Geometry#point), the rotation method will appropriately choose it. Normally, this will be the center [Point](Geometry#point) of the geometric object that you want to rotate.
 
-~~~~ {.java}
+~~~java
 Polygon rhomb = new Rectangle(10, 10, 10, 10).getRotatedCCW(Angle.fromDeg(45));
 PolyBezier slanted = new Ellipse(100, 100, 100, 50).getRotatedCCW(Angle.fromDeg(30));
 Ring rotatedClippingArea = region.getRotatedCCW(Angle.fromDeg(300));
-~~~~
+~~~
 
 #### AbstractGeometry, AbstractRectangleBasedGeometry, AbstractArcBasedGeometry, AbstractPointListBasedGeometry, AbstractMultiShape
 
@@ -105,29 +105,29 @@ This classification by the construction type of the individual geometry objects 
 
 `Point` objects represent a point in 2-dimensional space. For the purpose of imagination, you can assume the coordinate system to be originated in the top left corner of your drawing area, expanding to the right and to the bottom. From a list of `Point` objects, you can build up most of the planar geometric objects:
 
-~~~~ {.java}
+~~~java
 Point p0 = new Point(); // defaults: x=0, y=0
 Point p1 = new Point(5, 0);
 Point p2 = new Point(0, 5);
 Polygon triangle = new Polygon(p0, p1, p2);
-~~~~
+~~~
 
 Additionally, the `Point` class provides static utility methods to operate on a list of `Point`s: getBounds(Point...), getCentroid(Point...), and getConvexHull(Point...). They construct a bounding box, the centroid, and a convex hull of the given `Point` list, respectively.
 
-~~~~ {.java}
+~~~java
 Polygon convexHull = Point.getConvexHull(points);
-~~~~
+~~~
 
 #### Dimension
 
 The [Dimension](Geometry#dimension) class is the pendant of the org.eclipse.draw2d.geometry.Dimension class. It decouples the location and the width and height of a rectangular object.
 
-~~~~ {.java}
+~~~java
 Rectangle bounds = new Rectangle(
     new Point(50, 50),
     new Dimension(80, 20)
 );
-~~~~
+~~~
 
 #### Line
 
@@ -138,15 +138,15 @@ Rectangle bounds = new Rectangle(
 
 A `Line` is the straight connection of two [Points](Geometry#point):
 
-~~~~ {.java}
+~~~java
 Line line = new Line(p0, p1)
-~~~~
+~~~
 
 As it inherits from the [BezierCurve](Geometry#beziercurve) class, all the operations for [BezierCurves](Geometry#beziercurve) are available for `Line` objects, too. Because of its frequent use, `Line` overrides many of those operations to provide faster implementations for the `Line`/`Line` and `Line`/[Point](Geometry#point) cases (equals(), touches(), contains(), intersects(), overlaps(), getIntersections(), and many more). If you want to display a `Line` using SWT, you can use the Geometry2SWT.toSWTPointArray() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.drawPolyline(Geometry2SWT.toSWTPointArray(line));
-~~~~
+~~~
 
 #### Rectangle
 
@@ -157,21 +157,21 @@ gc.drawPolyline(Geometry2SWT.toSWTPointArray(line));
 
 A `Rectangle` is the axes-parallel rectangle defined by a location (x- and y-coordinates) and a [Dimension](Geometry#dimension) (width and height):
 
-~~~~ {.java}
+~~~java
 Rectangle rect = new Rectangle(x, y, w, h);
-~~~~
+~~~
 
 Rotating a `Rectangle` results in a [Polygon](Geometry#polygon):
 
-~~~~ {.java}
+~~~java
 Polygon slanted = rect.getRotatedCCW(Angle.fromDeg(30));
-~~~~
+~~~
 
 `Rectangle` objects are frequently used, that's why some operations are overridden to provide faster implementations for designated parameter types (equals(), contains(), touches()). If you want to display a `Rectangle` using SWT, you can use the Geometry2SWT.toSWTRectangle() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.drawRectangle(Geometry2SWT.toSWTRectangle(rect));
-~~~~
+~~~
 
 #### Polyline
 
@@ -182,16 +182,16 @@ gc.drawRectangle(Geometry2SWT.toSWTRectangle(rect));
 
 A `Polyline` combines multiple [Line](Geometry#line) segments to address them as a whole. Consecutive [Line](Geometry#line) segments of a `Polyline` share at least one end [Point](Geometry#point). The outline of some of the IShape implementations can be represented by a `Polyline` ([Rectangle](Geometry#rectangle) and [Polygon](Geometry#polygon)):
 
-~~~~ {.java}
+~~~java
 Polyline polyLine = new Polyline(new Line(p0, p1), new Line(p1, p2));
 Polyline outline = Polygon.getOutline();
-~~~~
+~~~
 
 To render a `Polyline` with SWT, you can use the Geometry2SWT.toSWTPointArray() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.drawPolyline(Geometry2SWT.toSWTPointArray(polyline));
-~~~~
+~~~
 
 #### Polygon
 
@@ -202,17 +202,17 @@ gc.drawPolyline(Geometry2SWT.toSWTPointArray(polyline));
 
 A `Polygon` represents a simple polygon, i.e one that does not have intersecting sides:
 
-~~~~ {.java}
+~~~java
 Polygon rhomb = new Polygon(0, 0, 1, -1, 2, 0, 1, 1);
-~~~~
+~~~
 
 If you need to process self-intersecting polygons, you can use the [Ring](Geometry#ring) instead.
 
 A `Polygon` can be rendered with SWT using the Geometry2SWT.toSWTPointArray() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.drawPolyline(Geometry2SWT.toSWTPointArray(polygon));
-~~~~
+~~~
 
 #### Ellipse
 
@@ -223,27 +223,27 @@ gc.drawPolyline(Geometry2SWT.toSWTPointArray(polygon));
 
 An `Ellipse` is the axes-symmetric oval that can be put into an axes-parallel [Rectangle](Geometry#rectangle):
 
-~~~~ {.java}
+~~~java
 Ellipse ellipse = new Ellipse(rect);
-~~~~
+~~~
 
 Therefore, rotating an `Ellipse` does not result in another `Ellipse`, but in a [PolyBezier](Geometry#polybezier) which approximates the rotated `Ellipse`:
 
-~~~~ {.java}
+~~~java
 PolyBezier rotatedEllipse = ellipse.getRotatedCCW(Angle.fromDeg(45));
-~~~~
+~~~
 
 You can always transfrom a [PolyBezier](Geometry#polybezier) into an `Ellipse` by using the [PolyBezier](Geometry#polybezier)'s bounds as the `Ellipse`'s bounds:
 
-~~~~ {.java}
+~~~java
 Ellipse rotated = new Ellipse(rotatedEllipse.getBounds());
-~~~~
+~~~
 
 If you want to draw an `Ellipse` using SWT, you can directly use the GC's drawOval() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.drawOval((int) ellipse.getX(), (int) ellipse.getY(), (int) ellipse.getWidth(), (int) ellipse.getHeight());
-~~~~
+~~~
 
 #### Arc
 
@@ -254,15 +254,15 @@ gc.drawOval((int) ellipse.getX(), (int) ellipse.getY(), (int) ellipse.getWidth()
 
 An `Arc` is an open segment of an [Ellipse](Geometry#ellipse):
 
-~~~~ {.java}
+~~~java
 Arc arc = new Arc(ellipse, Angle.fromDeg(45), Angle.fromDeg(90));
-~~~~
+~~~
 
 Rotating an `Arc` does not necessarily result in another `Arc`, that's why the rotation methods return [PolyBeziers](Geometry#polybezier) instead:
 
-~~~~ {.java}
+~~~java
 PolyBezier polyBezier = arc.getRotatedCCW(Angle.fromDeg(15), new Point());
-~~~~
+~~~
 
 Unfortunately, it is impossible to transfrom a [PolyBezier](Geometry#polybezier) into an `Arc`.
 
@@ -275,15 +275,15 @@ Unfortunately, it is impossible to transfrom a [PolyBezier](Geometry#polybezier)
 
 A `Pie` is a closed [Arc](Geometry#arc). Closing the [Arc](Geometry#arc) is done by creating two segments: one from the mid [Point](Geometry#point) of the related [Ellipse](Geometry#ellipse) to the start [Point](Geometry#point) of the related [Arc](Geometry#arc), the other from the mid [Point](Geometry#point) of the [Ellipse](Geometry#ellipse) to the end [Point](Geometry#point) of the [Arc](Geometry#arc).
 
-~~~~ {.java}
+~~~java
 Pie pie = new Pie(arc);
-~~~~
+~~~
 
 Rotating a `Pie` results in a [Path](Geometry#path), which, unfortunately, cannot be transformed back into a `Pie`:
 
-~~~~ {.java}
+~~~java
 Path rotatedPie = pie.getRotatedCCW(Angle.fromDeg(15), new Point());#
-~~~~
+~~~
 
 #### RoundedRectangle
 
@@ -294,15 +294,15 @@ Path rotatedPie = pie.getRotatedCCW(Angle.fromDeg(15), new Point());#
 
 A `RoundedRectangle` is a rectangle with round corners. The corners are 90 degrees [Arc](Geometry#arc) objects:
 
-~~~~ {.java}
+~~~java
 RoundedRectangle rr = new RoundedRectangle(bounds, arcWidth, arcHeight);
-~~~~
+~~~
 
 Rotating a `RoundedRectangle` does not result in another `RoundedRectangle`, but rather in a [PolyBezier](Geometry#polybezier) describing the rotated outline:
 
-~~~~ {.java}
+~~~java
 PolyBezier rotated = rr.getRotatedCCW();
-~~~~
+~~~
 
 Unfortunately, it is impossible to transform a [PolyBezier](Geometry#polybezier) into a `RoundedRectangle`.
 
@@ -315,9 +315,9 @@ Unfortunately, it is impossible to transform a [PolyBezier](Geometry#polybezier)
 
 A `BezierCurve` is constructed by a number of control [Points](Geometry#point): the start [Point](Geometry#point), an arbitrary number of handle [Points](Geometry#point), and the end [Point](Geometry#point). The curve approaches the handle [Points](Geometry#point). Therefore, the handle [Points](Geometry#point) describe the flow of the curve. The more handle [Points](Geometry#point) used, the more converges the `BezierCurve` to the [Polyline](Geometry#polyline) through the control [Points](Geometry#point):
 
-~~~~ {.java}
+~~~java
 BezierCurve curve = new BezierCurve(pStart, pHandle0, pHandle1, pHandle2, ..., pEnd);
-~~~~
+~~~
 
 #### QuadraticCurve
 
@@ -346,21 +346,21 @@ A `CubicCurve` is a [BezierCurve](Geometry#beziercurve) with four control [Point
 
 A `PolyBezier` combines multiple [BezierCurve](Geometry#beziercurve) segments to address them as a whole:
 
-~~~~ {.java}
+~~~java
 PolyBezier polyBezier = new PolyBezier(line, quadCurve, cubicCurve, arbitraryBezierCurve);
-~~~~
+~~~
 
 Consecutive [BezierCurves](Geometry#beziercurve) are connected with each other, i.e. the end [Point](Geometry#point) of one [BezierCurve](Geometry#beziercurve) is the start [Point](Geometry#point) of the subsequent [BezierCurve](Geometry#beziercurve). The outline of several IShape implementations can be represented by a `PolyBezier` ([Ellipse](Geometry#ellipse), [Pie](Geometry#pie), and [RoundedRectangle](Geometry#roundedrectangle)):
 
-~~~~ {.java}
+~~~java
 PolyBezier outline = pie.getOutline();
-~~~~
+~~~
 
 Besides, the `PolyBezier` class provides a method to interpolate a number of [CubicCurves](Geometry#cubiccurve) through a set of [Points](Geometry#point):
 
-~~~~ {.java}
+~~~java
 PolyBezier interpolation = PolyBezier.interpolateCubic(p0, p1, p2, p3, ...);
-~~~~
+~~~
 
 #### CurvedPolygon
 
@@ -380,21 +380,21 @@ A CurvedPolygon is composed by a number of BezierCurves where two subsequent Bez
 
 A `Region` is built up of multiple [Rectangles](Geometry#rectangle) to address their enclosing area as a unit. The [Rectangles](Geometry#rectangle) that build up the `Region` do not have to touch each other. If they intersect, the [Rectangles](Geometry#rectangle) are divided into a number of internal [Rectangles](Geometry#rectangle) that do not intersect:
 
-~~~~ {.java}
+~~~java
 Region region = new Region(rect0, rect1, rect2);
-~~~~
+~~~
 
 You can use a `Region` as a clipping area as in the example image above. For this purpose, it can be transfered into a SWT [org.eclipse.swt.graphics.Region](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/swt/graphics/Region.html) using the Geometry2SWT.toSWTRegion() method as follows:
 
-~~~~ {.java}
+~~~java
 gc.setClipping(Geometry2SWT.toSWTRegion(region));
-~~~~
+~~~
 
 Rotating a `Region` results in a [Ring](Geometry#ring):
 
-~~~~ {.java}
+~~~java
 Ring rotatedRegion = region.getRotatedCCW(Angle.fromDeg(45));
-~~~~
+~~~
 
 #### Ring
 
@@ -405,9 +405,9 @@ Ring rotatedRegion = region.getRotatedCCW(Angle.fromDeg(45));
 
 A `Ring` is build up of multiple [Polygons](Geometry#polygon) to address their enclosing area as a unit. The [Polygons](Geometry#polygon) that build up the `Ring` do not have to touch each other. They are transfered into an internal number of triangles that do not intersect:
 
-~~~~ {.java}
+~~~java
 Ring ring = new Ring(poly0, poly1, poly2);
-~~~~
+~~~
 
 #### Path
 
@@ -417,10 +417,10 @@ Ring ring = new Ring(poly0, poly1, poly2);
 
 Using a `Path` is like drawing the joker. You can transfer every other geometric object into a `Path` using the toPath() method. But the `Path` does not implement the [Geometry](Geometry) interfaces. It simply delegates to the java.awt.geom.Path2D. That's why you should try to avoid using the `Path` if you want to perform further computations. On the other hand, a `Path` is easy to render via SWT:
 
-~~~~ {.java}
+~~~java
 gc.drawPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT.toSWTPathData(gef4Path));
 gc.fillPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT.toSWTPathData(gef4Path));
-~~~~
+~~~
 
 * * * * *
 
@@ -436,29 +436,29 @@ The [Euclidean](Geometry#euclidean) package provides core abstractions ([Vector]
 
 Considering rotation and the angular relationship of two straight lines, `Angle` objects come into play. They abstract over the two commonly used angle units, degrees and radians. The user has to specify the unit of the value an `Angle` object is constructed from. Moreover, the user can read the value of an `Angle` object in either degrees or radians. Therefore, the use of `Angle` objects assures that correct values are used in calculations. This indirection is done due to an inconsistency of several APIs, for example, org.eclipse.swt.graphics.Transform vs. org.eclipse.draw2d.geometry.Transform.
 
-~~~~ {.java}
+~~~java
 // creates a 75% pie chart
 Pie chart = new Pie(0, 0, 100, 100, Angle.fromDeg(15), Angle.fromDeg(270));
-~~~~
+~~~
 
 #### Vector
 
 A `Vector` has two components x and y. It can be interpreted as a planar [Point](Geometry#point) (toPoint()). The `Vector` class implements the common arithmetic operations for vectors: addition, multiplication with a scalar, dot product, cross product, and [Angle](Geometry#angle) calculation between two `Vector`s:
 
-~~~~ {.java}
+~~~java
 Vector u = new Vector(1, 0);
 Vector v = new Vector(0, 1);
 double zero = u.getDotProduct(v);
-~~~~
+~~~
 
 #### Straight
 
 A `Straight` is an infinite planar line. You can build it up from either two [Points](Geometry#point) which the `Straight` passes through, or by specifying a position and a direction [Vector](Geometry#vector):
 
-~~~~ {.java}
+~~~java
 Straight diagonal = new Straight(new Point(1, 1), new Point(2, 2));
 Straight diagonal = new Straight(new Vector(1, 1), new Vector(1, 1)); // exactly the same Straight
-~~~~
+~~~
 
 * * * * *
 
@@ -474,32 +474,32 @@ Projective geometry is an interesting perspective to (planar) geometry. A point 
 
 This approach leads to elegant mathematical solutions to some of the basic planar geometric operations. You want to know if a point lies on a line? Simply substitute its coordinate values into the [Straight3D](Geometry#straight3d)'s formula. You want to know the distance of a point to a line? If the [Straight3D](Geometry#straight3d)'s vector is normalized (a\^2 + b\^2 = 1), the formula evaluates to the signed distance of the point to the line, i.e. on one side of the line it is positive and on the other side it is negative. You want to know where two lines are intersecting? Simply compute the cross product of two (x, y, z) triples. These operations are packed in appropriately named methods.
 
-~~~~ {.java}
+~~~java
 Straight3D s = Straight3D.through(new Vector3D(s0), new Vector3D(s1)); // s0, s1 are Points
 double signedDistance = s.getSignedDistanceCW(p); // Math.abs() => absolute distance
 Straight3D r = Straight3D.through(new Vector3D(r0), new Vector3D(r1)); // r0, r1 are Points
 Vector3D intersection = s.getIntersection(r);
 Point poi = intersection.toPoint();
-~~~~
+~~~
 
 #### Vector3D
 
 A `Vector3D` consists of three components (x, y, z). It represents the [Point](Geometry#point) (x/z, y/z) in 2-dimensional space. You can use the common arithmetic operations for vectors on a `Vector3D` object:
 
-~~~~ {.java}
+~~~java
 Vector3D v = new Vector3D(1, 2, 3);
 Vector3D u = v.getAdded(new Vector3D(3, -6, 1));
 double zero = v.getDotProduct(u);
-~~~~
+~~~
 
 #### Straight3D
 
 A `Straight3D` consists of three components (x, y, z). It represents the line ax + by + z = 0 in 2-dimensional space, where (a, b) is a planar [Point](Geometry#point). You can use a `Straight3D` to calculate the distance of a [Vector3D](Geometry#vector3d) to the `Straight3D`. Moreover, you can compute the point of intersection of two `Straight3D`s:
 
-~~~~ {.java}
+~~~java
 Straight3D s = Straight3D.through(new Vector3D(1, 1, 1), new Vector3D(2, 1, 1));
 double one = s.getSignedDistanceCW(new Vector3D(1.5, 2, 1));
-~~~~
+~~~
 
 * * * * *
 
@@ -515,17 +515,17 @@ The [Convert.AWT](Geometry#convertawt) package contains helper classes to transf
 
 [Point](Geometry#point), [Line](Geometry#line), [Rectangle](Geometry#rectangle), [RoundedRectangle](Geometry#roundedrectangle), and AffineTransform objects can be transfered into their AWT pendants using the toAWT\*() methods of the [Geometry2AWT](Geometry#geometry2awt) class:
 
-~~~~ {.java}
+~~~java
 RoundRectangle2D rr2d = Geometry2AWT.toAWTRoundedRectangle(rr);
-~~~~
+~~~
 
 #### AWT2Geometry
 
 Correspondingly, the [AWT2Geometry](Geometry#awt2geometry) class provides methods to transfer AWT objects into GEF 4 Geometry objects:
 
-~~~~ {.java}
+~~~java
 RoundedRectangle rr = AWT2Geometry.toRoundedRectangle(rr2d);
-~~~~
+~~~
 
 * * * * *
 
@@ -551,10 +551,10 @@ The [Convert.FX](Geometry#convertfx) package contains helper classes to transfer
 
 AffineTransform, Path, Point, and Rectangle objects can be transfered into their JavaFX pendants using the toFX\*() methods provided by the `Geometry2JavaFX` class:
 
-~~~~ {.java}
+~~~java
 Rectangle rect = new Rectangle(10, 10, 100, 50);
 javafx.geometry.Bounds rectFx = Geometry2JavaFX.toFXBounds(rect);
-~~~~
+~~~
 
 Additionally, the \#toPathElements(Path) method allows the conversion of a Path object into JavaFX PathElements.
 
@@ -586,17 +586,17 @@ The [Convert.SWT](Geometry#convertswt) package contains helper classes to transf
 
 [Path](Geometry#path), [Point](Geometry#point), [Line](Geometry#line), [Polygon](Geometry#polygon), [Polyline](Geometry#polyline), [Rectangle](Geometry#rectangle), [Region](Geometry#region), and [Ring](Geometry#ring) objects can be transfered into their SWT pendants using the toSWT\*() methods provided by the `Geometry2SWT` class:
 
-~~~~ {.java}
+~~~java
 Rectangle rect = new Rectangle(10, 10, 100, 50);
 org.eclipse.swt.graphics.Rectangle rectSWT = Geometry2SWT.toSWTRectangle(rect);
-~~~~
+~~~
 
 Using the IGeometry\#toPath() method, you can easily convert any [Geometry](Geometry) object into an SWT PathData representation:
 
-~~~~ {.java}
+~~~java
 CubicCurve curve = new CubicCurve(0, 0, 50, 0, 0, 50, 50, 50);
 PathData pd = Geometry2SWT.toSWTPathData(curve.toPath());
-~~~~
+~~~
 
 #### SWT2Geometry
 
@@ -606,14 +606,14 @@ The `SWT2Geometry` class contains methods to transfer SWT objects into [Geometry
 
 The `SWT2AWT` class contains a toPathIterator() method which transfers an SWT PathData into a [java.awt.geom.PathIterator](http://docs.oracle.com/javase/7/docs/api/index.html?java/awt/geom/PathIterator.html).
 
-~~~~ {.java}
+~~~java
 PathIterator pathIterator = SWT2AWT.toPathIterator(pathData, windingRule);
-~~~~
+~~~
 
 #### AWT2SWT
 
 The `AWT2SWT` class contains a toSWTPathData() method which transfers an [java.awt.geom.PathIterator](http://docs.oracle.com/javase/7/docs/api/index.html?java/awt/geom/PathIterator.html) into an org.eclipse.swt.graphics.PathData. Consider that the winding rule of the AWT PathIterator is not kept in the SWT PathData, because the latter does not store this information. Instead, it is provided by an SWT Path or by the SWT GC that is used to draw the SWT PathData object:
 
-~~~~ {.java}
+~~~java
 PathData pathData = AWT2SWT.toSWTPathData(pathIterator);
-~~~~
+~~~

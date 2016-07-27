@@ -35,12 +35,12 @@ The [{Root}](DOT#dot:root) package provides an importer ([DotImport](DOT#dotimpo
 
 `DotImport` provides support for importing a Graphviz DOT into a [Graph](Graph) data model, using the attributes defined in [DotAttributes](DOT#dotattributes).
 
-~~~~ {.java}
+~~~java
 /* We can create Graphs based on Graphviz Dot files and strings */
 DotImport dotImport = new DotImport();
 Graph graph = dotImport.importDot("graph { 1--2 ; 1--3 }");
 Graph digraph = dotImport.importDot("digraph { 1->2 ; 1->3 }");
-~~~~
+~~~
 
 Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser. It uses the generated Xtext switch API to dynamically create [Graph](Graph) graphs from the DOT abstract syntax tree (represented as an EMF model).
 
@@ -48,7 +48,7 @@ Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-ba
 
 `DotExport` can be used to serialize a [Graph](Graph)-model, which uses the attributes defined in [DotAttributes](DOT#dotattributes) to a Graphviz DOT as follows:
 
-~~~~ {.java}
+~~~java
 /* Set up a directed graph with a single connection: */
 Graph graph = new Graph.Builder()
 .attr(DotAttributes._TYPE__G, DotAttributes._TYPE__G__GRAPH)
@@ -65,7 +65,7 @@ Graph graph = new Graph.Builder()
 
 /* Export the graph to a DOT string or a DOT file: */
 System.out.println(new DotExport().exportDot(graph));
-~~~~
+~~~
 
 Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to keep its runtime dependencies minimal.
 
@@ -79,7 +79,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample):
 
-~~~~ {.java}
+~~~java
 @Override
 public void applyLayout(boolean clean) {
   // convert a Graph with LayoutAttributes (input model to ILayoutAlgorithm) into one with DotAttributes, which can be
@@ -135,7 +135,7 @@ public void applyLayout(boolean clean) {
     }
   }
 }
-~~~~
+~~~
 
 * * * * *
 

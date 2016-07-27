@@ -46,7 +46,7 @@ An `IActivatable` maintains an 'active' state and can be activated and deactivat
 
 To enforce that implementers of [IActivatable](Common#iactivatable) properly follow the above outlined contract, `ActivatableSupport` may be used. It does not formally implement the [IActivatable](Common#iactivatable) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
-~~~~ {.java}
+~~~java
 public class MyActivatable implements IActivatable {
 
   // create delegate
@@ -58,7 +58,7 @@ public class MyActivatable implements IActivatable {
   
   ...
 }
-~~~~
+~~~
 
 In case the [IActivatable](Common#iactivatable), by which it is used as a delegate, is also [IAdaptable](Common#iadaptable-adapterkey), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when the [IActivatable](Common#iactivatable) is activated or deactivated (it will not activate/deactivate adapters when being registered; this is supported by [AdaptableSupport](Common#adaptablesupport)).
 
@@ -91,7 +91,7 @@ Before retrieving adapters from an `IAdaptable`, they have to be registered. The
 
 An adapter can thus now be registered and retrieved in various ways:
 
-~~~~ {.java}
+~~~java
   // register and retrieve adapter 'a' of raw type 'A' under 'default' role (type info not required)
   adaptable.setAdapter(a);
   A a = adaptable.getAdapter(A.class);
@@ -107,7 +107,7 @@ An adapter can thus now be registered and retrieved in various ways:
   // register and retrieve adapter 'a' of parameterized type 'A<T>' under role 'a1' (type info required)
   adaptable.setAdapter(new TypeToken<A<T>>(){}, a, "a1");
   A a = adaptable.getAdapter(AdapterKey.get(new TypeToken<A<T>>(){}, "a1"));
-~~~~
+~~~
 
 To formalize support for notifying listeners about registration and unregistration of adapters, `IAdaptable` provides its adapters via an [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html) and an (unmodifiable) [javafx.beans.property.ReadOnlyMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapProperty.html).
 
@@ -115,7 +115,7 @@ To formalize support for notifying listeners about registration and unregistrati
 
 To formalize that an adapter may need to obtain a back reference to an [IAdaptable](Common#iadaptable-adapterkey), the `IAdaptable.Bound` interface was introduced. If an adapter implements this interface, the adaptable at which the adapter is registered is responsible of providing a back reference to the adapter as follows:
 
-~~~~ {.java}
+~~~java
 public class MyAdaptable implements IAdaptable {
   
   public <T> void setAdapter(T adapter) {
@@ -135,13 +135,13 @@ public class MyAdaptable implements IAdaptable {
 
   ...
 }
-~~~~
+~~~
 
 #### AdaptableSupport
 
 To enforce that implementers of [IAdaptable](Common#iadaptable-adapterkey) properly follow the above outlined contract, `AdaptableSupport` may be used. It does not formally implement the [IAdaptable](Common#iadaptable-adapterkey) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
-~~~~ {.java}
+~~~java
 public class MyAdaptable implements IAdaptable {
 
   // create delegate
@@ -153,7 +153,7 @@ public class MyAdaptable implements IAdaptable {
 
   ...
 }
-~~~~
+~~~
 
 In case the [IAdaptable](Common#iadaptable-adapterkey), by which it is used as a delegate, is also [IActivatable](Common#iactivatable), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when being registered/unregistered dependent on the active state of the adaptable at that moment (it will not activate/deactivate adapters when the adaptable is activated or deactivated; this is supported by [ActivatableSupport](Common#activatablesupport)).
 
@@ -179,7 +179,7 @@ In addition to basic injection support for adapters, the package also provides s
 
 To enable injection of adapters to an [IAdaptable](Common#iadaptable-adapterkey), a specific [com.google.inject.spi.TypeListener](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/spi/TypeListener.html) (`AdaptableTypeListener`) needs to be registered in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html). To ensure this is done properly, a respective support [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) is provided, namely `AdapterInjectionSupport`, which can easily be integrated into a custom [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
 
-~~~~ {.java}
+~~~java
 public class MyModule extends AbstractModule {
 
   @Override
@@ -190,7 +190,7 @@ public class MyModule extends AbstractModule {
     ...
   }
 }
-~~~~
+~~~
 
 This will ensure that the `AdaptableTypeListener` is properly registered (and itself injected). The `AdaptableTypeListener` will register a dedicated [com.google.inject.MembersInjector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/MembersInjector.html) (`AdapterInjector`) on all suitable [IAdaptable](Common#iadaptable-adapterkey) implementations it encounters.
 
@@ -198,7 +198,7 @@ This will ensure that the `AdaptableTypeListener` is properly registered (and it
 
 Specifying the injection point (i.e. the <T> setAdapter(TypeToken<T>, T, String) method within a respective [IAdaptable](Common#iadaptable-adapterkey) implementation is achieved by adding an @InjectAdapters annotation as follows:
 
-~~~~ {.java}
+~~~java
 public class MyAdaptable implements IAdaptable {
 
   @InjectAdapters
@@ -206,13 +206,13 @@ public class MyAdaptable implements IAdaptable {
     ...
   }
 }
-~~~~
+~~~
 
 #### AdapterMap, AdapterMaps
 
 Specifying the to be injected adapters is performed by means of map bindings in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), which are qualified with an @AdapterMap annotation. In case the actual type of the to be registered adapter cannot be inferred from the adapter instance itself, or from the respective binding, information about the actual adapter type has to be provided via the [AdapterKey](Common#iadaptable-adapterkey) used in all bindings. Where the type of an adapter can be inferred from the instance or the binding itself, it may be omitted.
 
-~~~~ {.java}
+~~~java
 public class MyModule extends AbstractModule {
 
   @Override
@@ -237,7 +237,7 @@ public class MyModule extends AbstractModule {
    ...
   }
 }
-~~~~
+~~~
 
 When adapter map injection is properly enabled in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), all suitable [IAdaptable](Common#iadaptable-adapterkey) instances that are created through an [com.google.inject.Injector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Injector.html), which is aware of the respective [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), will be injected.
 
@@ -249,7 +249,7 @@ An `AdaptableScope` is a Guice [com.google.inject.Scope](http://google.github.io
 
 Scoping bindings can simply be performed in a Guice [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
 
-~~~~ {.java}
+~~~java
 public class MyModule extends AbstractModule {
 
   @Override
@@ -262,11 +262,11 @@ public class MyModule extends AbstractModule {
     ...
   }
 }
-~~~~
+~~~
 
 In order for the scoping to work properly, the scope has to be bound to a certain adaptable before performing injection of objects:
 
-~~~~ {.java}
+~~~java
 // enter scope for IAdaptable 'a1'
 AdaptableScopes.enter(a1);
 
@@ -283,7 +283,7 @@ B b2 = injector.getInstance(B.class); // b2 != b1
 AdaptableScopes.switchTo(a1);
 
 B b3 = injector.getInstance(B.class); // b1 == b3
-~~~~
+~~~
 
 This mechanism is e.g. used by [MVC](MVC) to scope the content models, which are adapters on a respective viewer. For instance, within the context of an IViewer, only one selection model instance should be used, no matter where it is injected; if an IBehavior e.g. uses members injection to obtain a reference to the selection model via a field, it should get the instance that is registered at its viewer.
 

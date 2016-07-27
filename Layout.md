@@ -43,7 +43,7 @@ When applying a layout, the configured algorithm will evaluate all [Graph](Graph
 
 An `ILayoutFilter` is used to filter out [Graph](Graph) input elements, so that they are not returned by the context, and therefore, are not layed out. For example, this is how [Zest](Zest) filters out hidden nodes and edges:
 
-~~~~ {.java}
+~~~java
   // add layout filter for hidden/layout irrelevant elements
   final HidingModel hidingModel = getHost().getRoot().getViewer().getAdapter(HidingModel.class);
   if (hidingModel != null) {
@@ -60,7 +60,7 @@ An `ILayoutFilter` is used to filter out [Graph](Graph) input elements, so that 
       }
     });
   }
-~~~~
+~~~
 
 #### LayoutProperties
 
@@ -78,7 +78,7 @@ The following properties are supported for graphs (g), nodes (n), and edges (e):
 
 The following code snippet demonstrates how to use `LayoutProperties`:
 
-~~~~ {.java}
+~~~java
 public static void main(String[] args) {
   
   // create graph
@@ -115,7 +115,7 @@ public static void main(String[] args) {
   System.out.println("n2 at " + LayoutProperties.getLocation(n2));
 
 }
-~~~~
+~~~
 
 * * * * *
 
@@ -186,7 +186,7 @@ The layout API that was part of Zest 1.x has been migrated into the [Layout](Lay
 
 To define custom layouts, instead of extending *AbstractLayoutAlgorithm* implement *ILayoutAlgorithm* (see example below and full code in [CustomLayoutExample.java](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.layout.examples/src/org/eclipse/gef/layout/examples/CustomLayoutExample.java) in the examples bundle).
 
-~~~~ {.java}
+~~~java
   ILayoutAlgorithm layoutAlgorithm = new ILayoutAlgorithm() {
     private LayoutContext context;
 
@@ -214,4 +214,4 @@ To define custom layouts, instead of extending *AbstractLayoutAlgorithm* impleme
       this.context = context;
     }
   };
-~~~~
+~~~

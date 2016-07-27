@@ -58,7 +58,7 @@ The `DynamicAnchor` support calculation of 'dynamic' positions for anchored visu
 
 The `IComputationStrategy`'s position computation can be based on an arbitrary number of `Parameter`s, which may either depend on the anchorage visual (static) or on the anchored visual (dynamic). These parameters are maintained by the `DynamicAnchor` and need to be provided by clients. As they are implemented as object properties, their values may simply by provided through JavaFX bindings:
 
-~~~~ {.java}
+~~~java
   getComputationParameter(AnchorageReferenceGeometry.class).bind(new ObjectBinding<IGeometry>() {
     {
       bind(anchorage.layoutBoundsProperty());
@@ -69,7 +69,7 @@ The `IComputationStrategy`'s position computation can be based on an arbitrary n
       return NodeUtils.getShapeOutline(anchorage);
     }
   });
-~~~~
+~~~
 
 There are three concrete computation strategies, which may be used in different scenarios. The `ProjectionStrategy` computes the closest projection of a given anchored reference point to a reference anchorage geometry outline (usually the geometric or visual outline). The `ChopBoxStrategy` is a specific projection strategy that computes the intersection between a line through the center of the anchorage reference geometry and the given anchored reference point and the outline of the anchorage reference geometry. The `OrthogonalProjectionStrategy` is another specialization that computes the closest horizontal or vertical projection of the anchored reference point to the anchorage geometry outline.
 
@@ -137,7 +137,7 @@ The [Nodes](FX#nodes) package provides
 
 The `GeometryNode` is a specific [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) that is capable of displaying an [org.eclipse.gef.geometry.planar.IGeometry](Geometry#igeometry-icurve-ishape-imultishape). In contrast to a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Shape.html) its resizable.
 
-~~~~ {.java}
+~~~java
   GeometryNode<RoundedRectangle> n = new GeometryNode<>();
   
   // A GeometryNode has the same visible properties like a javafx.scene.shape.Shape...
@@ -153,7 +153,7 @@ The `GeometryNode` is a specific [javafx.scene.layout.Region](http://docs.oracle
   // ... or based on the layout bounds (including stroke)
   n.relocate(50, 60);
   n.resize(50, 60);
-~~~~
+~~~
 
 #### InfiniteCanvas
 
