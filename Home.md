@@ -50,7 +50,7 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
 
 -   [[Cloudio (Coudio.UI)|Cloudio]] - Provides support for visualizing tag clouds. Is based on SWT/JFace, integrated in the Eclipse UI, and will (at least for now) not be ported to JavaFX.
   
-   [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[Cloudio UI Examples|Cloudio UI Examples]].
+   [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]].
 
 Further Reading
 ---------------
