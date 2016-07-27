@@ -2,11 +2,11 @@
 
 ### Introduction
 
-The [[DOT|DOT]] component adds a *DOT Editor* and a *DOT Graph View*, as well as a *Dot* preference page and a 'Sync Graphviz Export' toggle button to the UI. The *DOT Editor* can be used to edit [Graphviz](http://www.graphviz.org) \*.dot files, while the *DOT Graph View* allows to render them within Eclipse using [[Zest|Zest]]. The additional *Sync Graphviz Export* feature that is related to the *DOT Editor* (provided via a toggle button in the main toolbar) further allows to export them into different image formats (such as PDF, PNG, ...) using the [Graphviz](http://www.graphviz.org/) native executable.
+The [DOT](DOT) component adds a *DOT Editor* and a *DOT Graph View*, as well as a *Dot* preference page and a 'Sync Graphviz Export' toggle button to the UI. The *DOT Editor* can be used to edit [Graphviz](http://www.graphviz.org) \*.dot files, while the *DOT Graph View* allows to render them within Eclipse using [Zest](Zest). The additional *Sync Graphviz Export* feature that is related to the *DOT Editor* (provided via a toggle button in the main toolbar) further allows to export them into different image formats (such as PDF, PNG, ...) using the [Graphviz](http://www.graphviz.org/) native executable.
 
-In combination, the *DOT Editor*, *DOT Graph View*, and the *Sync Graphviz Export* feature, provide a [[Zest|Zest]]-based [Graphviz](http://www.graphviz.org) DOT authoring environment. If a \*.dot file or embedded DOT is edited, it can be visualized in the *DOT Graph View*, and/or can be exported as a PDF or image by using the *Sync Graphviz Export*. At the same time the *DOT Graph View* and *Sync Graphviz Export* provide a simple way to visualize \*.dot file output of any kind of program, e.g. to visualize and debug internal data structures, results, etc: if a program running in Eclipse outputs any \*.dot file in the workspace and the workspace is refreshed, the *DOT Graph View* and the export will be updated accordingly.
+In combination, the *DOT Editor*, *DOT Graph View*, and the *Sync Graphviz Export* feature, provide a [Zest](Zest)-based [Graphviz](http://www.graphviz.org) DOT authoring environment. If a \*.dot file or embedded DOT is edited, it can be visualized in the *DOT Graph View*, and/or can be exported as a PDF or image by using the *Sync Graphviz Export*. At the same time the *DOT Graph View* and *Sync Graphviz Export* provide a simple way to visualize \*.dot file output of any kind of program, e.g. to visualize and debug internal data structures, results, etc: if a program running in Eclipse outputs any \*.dot file in the workspace and the workspace is refreshed, the *DOT Graph View* and the export will be updated accordingly.
 
-<small>Please note that the *DOT Editor* and the [[Zest|Zest]]-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [\#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [\#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [\#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
+<small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [\#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [\#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [\#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
 
 ### DOT Editor
 
@@ -46,7 +46,7 @@ For instance, consider a file with the .dot extension, containing the following 
 `    2 -> 5 [arrowhead = "open", xlabel="external edge label"]`
 `}`
 
-Loading it in the view will result either in the following representation on the left side in **'native mode**' (when the dot executable is configured, it is used for layouting), or in the following representation on the right side in **'emulated mode**' (when the dot executable is not configured, the layouting is emulated by using a comparable [[Layout|Layout]] algorithm).
+Loading it in the view will result either in the following representation on the left side in **'native mode**' (when the dot executable is configured, it is used for layouting), or in the following representation on the right side in **'emulated mode**' (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
 
 ![](DOT Graph view native.jpg "fig:DOT Graph view native.jpg") ![](DOT Graph view emulated.jpg "fig:DOT Graph view emulated.jpg")
 

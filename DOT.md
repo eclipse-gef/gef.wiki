@@ -3,15 +3,15 @@
 Introduction
 ------------
 
-The <span style="color:#561D8E">[[DOT|DOT]]</span> component provides support for [Graphviz](http://www.graphviz.org/) [DOT](http://www.graphviz.org/doc/info/lang.html), in terms of
+The <span style="color:#561D8E">[DOT](DOT)</span> component provides support for [Graphviz](http://www.graphviz.org/) [DOT](http://www.graphviz.org/doc/info/lang.html), in terms of
 
 -   an Xtext-based .dot file editor
 -   support for Graphviz-based generation of PDF-output for .dot files
--   a [[Zest|Zest]]-based DOT Graph Viewer
+-   a [Zest](Zest)-based DOT Graph Viewer
 
-It is internally decomposed into two modules, namely [[DOT|DOT#dot]] and [[DOT.UI|DOT#dotui]]. There are also a couple of undeployed [[DOT Examples|DOT-Examples#examples-undeployed]] that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[DOT User Guide|DOT-User-Guide]].
+It is internally decomposed into two modules, namely [DOT](DOT#dot) and [DOT.UI](DOT#dotui). There are also a couple of undeployed [DOT Examples](DOT-Examples#examples-undeployed) that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [DOT User Guide](DOT-User-Guide).
 
-[[images/dot/components.dot.jpeg]]
+![](images/dot/components.dot.jpeg)
 
 * * * * *
 
@@ -21,7 +21,7 @@ DOT
 -   **feature: org.eclipse.gef.dot**
 -   **bundle: org.eclipse.gef.dot**
 
-The [[DOT|DOT#dot]] module of [[DOT|DOT]] realizes the serializer and parser for the 'DOT Editor' as well as import/export functionality used by the 'DOT Graph View' and the 'Sync Graphviz Export' end-user features, as outlined in the [[DOT User Guide|DOT-User-Guide]]. It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
+The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for the 'DOT Editor' as well as import/export functionality used by the 'DOT Graph View' and the 'Sync Graphviz Export' end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
 
 <div id="DOT:Root">
 </div>
@@ -29,11 +29,11 @@ The [[DOT|DOT#dot]] module of [[DOT|DOT]] realizes the serializer and parser for
 
 -   **package: org.eclipse.gef.dot.internal**
 
-The [[{Root}|DOT#dot:root]] package provides an importer ([[DotImport|DOT#dotimport]]) and exporter ([[DotExport|DOT#dotexport]]) between a Graphviz DOT and a related [[Graph|Graph]] representation. The imported or to be exported graph has to make use of the attributes defined in [[DotAttributes|DOT#dotattributes]].
+The [{Root}](DOT#dot:root) package provides an importer ([DotImport](DOT#dotimport)) and exporter ([DotExport](DOT#dotexport)) between a Graphviz DOT and a related [Graph](Graph) representation. The imported or to be exported graph has to make use of the attributes defined in [DotAttributes](DOT#dotattributes).
 
 #### DotImport
 
-`DotImport` provides support for importing a Graphviz DOT into a [[Graph|Graph]] data model, using the attributes defined in [[DotAttributes|DOT#dotattributes]].
+`DotImport` provides support for importing a Graphviz DOT into a [Graph](Graph) data model, using the attributes defined in [DotAttributes](DOT#dotattributes).
 
 ~~~~ {.java}
 /* We can create Graphs based on Graphviz Dot files and strings */
@@ -42,11 +42,11 @@ Graph graph = dotImport.importDot("graph { 1--2 ; 1--3 }");
 Graph digraph = dotImport.importDot("digraph { 1->2 ; 1->3 }");
 ~~~~
 
-Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser. It uses the generated Xtext switch API to dynamically create [[Graph|Graph]] graphs from the DOT abstract syntax tree (represented as an EMF model).
+Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser. It uses the generated Xtext switch API to dynamically create [Graph](Graph) graphs from the DOT abstract syntax tree (represented as an EMF model).
 
 #### DotExport
 
-`DotExport` can be used to serialize a [[Graph|Graph]]-model, which uses the attributes defined in [[DotAttributes|DOT#dotattributes]] to a Graphviz DOT as follows:
+`DotExport` can be used to serialize a [Graph](Graph)-model, which uses the attributes defined in [DotAttributes](DOT#dotattributes) to a Graphviz DOT as follows:
 
 ~~~~ {.java}
 /* Set up a directed graph with a single connection: */
@@ -77,7 +77,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 `DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View'.
 
-In combination with [[DotAttributes|DOT#dotattributes]], `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [[DotLayoutExample|DOT-Examples#dotlayoutexample]]:
+In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample):
 
 ~~~~ {.java}
 @Override
@@ -145,7 +145,7 @@ DOT.UI
 -   **feature: org.eclipse.gef.dot.internal.ui**
 -   **bundle: org.eclipse.gef.dot.internal.ui**
 
-The [[DOT.UI|DOT#dotui]] module of [[DOT|DOT]] realizes the DOT editor as well as the DOT Graph View as end-user features, as outlined in the [[DOT User Guide|DOT-User-Guide]]. It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
+The [DOT.UI](DOT#dotui) module of [DOT](DOT) realizes the DOT editor as well as the DOT Graph View as end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
 
 <div id="DOT.UI:Root">
 </div>
@@ -153,15 +153,15 @@ The [[DOT.UI|DOT#dotui]] module of [[DOT|DOT]] realizes the DOT editor as well a
 
 -   **package: org.eclipse.gef.dot.internal.ui**
 
-The [[{Root}|DOT#dotui:root]] package provides [[org.eclipse.gef.common.attributes.IAttributeCopier|Common#iattributecopier]] implementations that can be used to transfer attributes defined by [[DotAttributes|DOT#dotattributes]] into those defined by [[org.eclipse.gef.zest.fx.ZestProperties|Zest#zestproperties]].
+The [{Root}](DOT#dotui:root) package provides [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that can be used to transfer attributes defined by [DotAttributes](DOT#dotattributes) into those defined by [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties).
 
 #### Dot2ZestAttributesConverter, Zest2DotAttributesConverter
 
-`Dot2ZestAttributesConverter` and `Zest2DotAttributesConverter` are [[org.eclipse.gef.common.attributes.IAttributeCopier|Common#iattributecopier]] implementations that allow to convert between attributes defined by [[DotAttributes|DOT#dotattributes]] and [[org.eclipse.gef.zest.fx.ZestProperties|Zest#zestproperties]]. This is internally used by the 'DOT Graph View' to render a DOT input based on [[Zest|Zest]].
+`Dot2ZestAttributesConverter` and `Zest2DotAttributesConverter` are [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that allow to convert between attributes defined by [DotAttributes](DOT#dotattributes) and [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties). This is internally used by the 'DOT Graph View' to render a DOT input based on [Zest](Zest).
 
 #### DotBSplineInterpolator
 
-The `DotBSplineInterpolator` is a specific [[IConnectionInterpolator|FX#iconnectioninterpolator]] that can be used to properly render B-Splines as DOT specifies them for edge positions.
+The `DotBSplineInterpolator` is a specific [IConnectionInterpolator](FX#iconnectioninterpolator) that can be used to properly render B-Splines as DOT specifies them for edge positions.
 
 #### DotArrowShapeDecorations
 

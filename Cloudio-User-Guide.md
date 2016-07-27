@@ -2,7 +2,7 @@
 
 ### Introduction
 
-The [[Cloudio|Cloudio]] component provides a dedicated [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] to render word clouds. The contents of the view can be initialized from an arbitrary text file, the visualization can be flexibly customized through several visualization parameters. The rendered tag cloud can be exported as an image.
+The [Cloudio](Cloudio) component provides a dedicated [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view) to render word clouds. The contents of the view can be initialized from an arbitrary text file, the visualization can be flexibly customized through several visualization parameters. The rendered tag cloud can be exported as an image.
 
 ### Tag Cloud View
 
@@ -16,7 +16,7 @@ When it is open and active, it adds certain menu contributions that can be used 
 
 #### Control Panel
 
-The [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] provides a control panel at its right border. It can be used to adjust the visualization parameters, and to re-render the tag cloud based on these parameters:
+The [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view) provides a control panel at its right border. It can be used to adjust the visualization parameters, and to re-render the tag cloud based on these parameters:
 
 **Re-Position:** allows the user to re-position the words on the tag cloud. The displayed elements will only be re-positioned, keeping fonts, colors and angles untouched.
 
@@ -24,7 +24,7 @@ The [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] provides a control pane
 
 Currently, the following parameters are supported:
 
-**Number of Words:** allows the user to set the maximum number of elements which will be displayed on the tag cloud. The predefined values are 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000. The screenshot below represents the [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] limited to the first 100 most frequently occurring words:
+**Number of Words:** allows the user to set the maximum number of elements which will be displayed on the tag cloud. The predefined values are 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000. The screenshot below represents the [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view) limited to the first 100 most frequently occurring words:
 
 ![](GEF4_TagCloud_3_improved_clipping.png "GEF4_TagCloud_3_improved_clipping.png")
 
@@ -34,7 +34,7 @@ Currently, the following parameters are supported:
 
 **Min Font Size:** allows the user to set the minimum font size. By default, this value is 12.
 
-The screenshot below represents the [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] with different font settings:
+The screenshot below represents the [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view) with different font settings:
 
 ![](GEF4_TagCloud_4.png "GEF4_TagCloud_4.png")
 
@@ -42,7 +42,7 @@ The screenshot below represents the [[Tag Cloud View|Cloudio-User-Guide#tag-clou
 
 **Boost Factor:** allows the user to specify the boost factor used by the boosting (extra enlarging). When the boost factor is set to 1 (by default), the elements are enlarged by factor 1 (no extra enlarging). When the boost is set to 5, the "to be boosted" elements will appear 5 times larger than the other elements.
 
-The screenshot below represents the [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]] where the first 10 most frequently occurring words are extra enlarged by a factor of 5:
+The screenshot below represents the [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view) where the first 10 most frequently occurring words are extra enlarged by a factor of 5:
 
 ![](GEF4_TagCloud_5.png "GEF4_TagCloud_5.png")
 
@@ -70,7 +70,7 @@ will result in the following tag cloud:
 
 ![](GEF4_Cloudio.png "GEF4_Cloudio.png")
 
-Below are some further examples of tag clouds generated with [[Cloudio|Cloudio]]. The images were created with the help of the [[Tag Cloud View|Cloudio-User-Guide#tag-cloud-view]], modifying different parameters (such as colors, fonts or rotation angles).
+Below are some further examples of tag clouds generated with [Cloudio](Cloudio). The images were created with the help of the [Tag Cloud View](Cloudio-User-Guide#tag-cloud-view), modifying different parameters (such as colors, fonts or rotation angles).
 
 #### Woyzeck
 

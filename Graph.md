@@ -3,9 +3,9 @@
 Introduction
 ------------
 
-The <span style="color:#960607">[[Graph|Graph]]</span> component provides a simple, UI-independent graph model. It consists of the single [[Graph|Graph#graph]] module. There are also a couple of undeployed [[Graph Examples|Graph-Examples]].
+The <span style="color:#960607">[Graph](Graph)</span> component provides a simple, UI-independent graph model. It consists of the single [Graph](Graph#graph) module. There are also a couple of undeployed [Graph Examples](Graph-Examples).
 
-[[images/graph/components.graph.jpeg]]
+![](images/graph/components.graph.jpeg)
 
 Graph
 -----
@@ -13,7 +13,7 @@ Graph
 -   **feature: org.eclipse.gef.graph**
 -   **bundle: org.eclipse.gef.graph**
 
-The [[Graph|Graph#graph]] module of [[Graph|Graph]] provides the single [[{Root}|Graph#graph:root]] package, which delivers a generic graph model representation and related utility classes.
+The [Graph](Graph#graph) module of [Graph](Graph) provides the single [{Root}](Graph#graph:root) package, which delivers a generic graph model representation and related utility classes.
 
 * * * * *
 
@@ -23,7 +23,7 @@ The [[Graph|Graph#graph]] module of [[Graph|Graph]] provides the single [[{Root}
 
 -   **package: org.eclipse.gef.graph**
 
-The [[{Root}|Graph#graph:root]] package provides a simple graph model and a support class to copy/merge such models.
+The [{Root}](Graph#graph:root) package provides a simple graph model and a support class to copy/merge such models.
 
 ![](GEF4Graph-model.png "GEF4Graph-model.png")
 
@@ -31,7 +31,7 @@ The [[{Root}|Graph#graph:root]] package provides a simple graph model and a supp
 
 A `Graph` serves as a container for `Node`s and `Edge`s. Additionally, a `Graph` can be *nested* inside a *nesting* `Node`, so that sub-graphs can be properly represented.
 
-Moreover, arbitrary attributes can be set on `Graph`s, `Node`s, and `Edge`s, as they all implement [[ org.eclipse.gef.common.attributes.IAttributeStore|Common#iattributestore]]. As all attributes are maintained in observable collections/properties, listeners can be registered to react to changes. The concrete attributes that are used are outside the scope of the [[Graph|Graph]] component. The DOT importer of the [[DOT|DOT]] component, e.g. adds DOT-specific attributes to the Graph it creates, the [[Zest|Zest]] component uses visualization-specific attributes, which determine the concrete visualization.
+Moreover, arbitrary attributes can be set on `Graph`s, `Node`s, and `Edge`s, as they all implement [org.eclipse.gef.common.attributes.IAttributeStore](Common#iattributestore). As all attributes are maintained in observable collections/properties, listeners can be registered to react to changes. The concrete attributes that are used are outside the scope of the [Graph](Graph) component. The DOT importer of the [DOT](DOT) component, e.g. adds DOT-specific attributes to the Graph it creates, the [Zest](Zest) component uses visualization-specific attributes, which determine the concrete visualization.
 
 A `Graph` can be easily constructed using a `Graph.Builder`:
 
@@ -68,4 +68,4 @@ It allows to chain `Node.Builder`s, which can be made identifiable through an ar
 
 #### GraphCopier
 
-A `GraphCopier` is a utility class to copy/merge graphs. It requires an [[ org.eclipse.gef.common.attributes.IAttributeCopier|Common#iattributecopier]] to copy/transfer the attributes of the `Graph`, `Node`, and `Edge` elements that are copied.
+A `GraphCopier` is a utility class to copy/merge graphs. It requires an [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) to copy/transfer the attributes of the `Graph`, `Node`, and `Edge` elements that are copied.

@@ -3,9 +3,9 @@
 Introduction
 ------------
 
-The <span style="color:#5B8E92">[[Common|Common]]</span> component provides key concepts and infrastructure to be potentially used by all other GEF components. It is internally comprised out of a single **[[Common|Common#common]]** module.
+The <span style="color:#5B8E92">[Common](Common)</span> component provides key concepts and infrastructure to be potentially used by all other GEF components. It is internally comprised out of a single **[Common](Common#common)** module.
 
-[[images/common/components.common.jpeg]]
+![](images/common/components.common.jpeg)
 
 * * * * *
 
@@ -15,18 +15,18 @@ Common
 -   **feature: org.eclipse.gef.common**
 -   **bundle: org.eclipse.gef.common**
 
-The [[Common|Common#common]] module of [[Common|Common]] provides basic abstractions and related support classes within the following packages:
+The [Common](Common#common) module of [Common](Common) provides basic abstractions and related support classes within the following packages:
 
--   [[Activate|Common#activate]]: A general abstraction for *activatable* objects and a related support class
--   [[Adapt|Common#adapt]]: A general abstraction for *adaptable* objects and related support classes
--   [[Adapt.Inject|Common#adaptinject]]: [Google Guice](https://github.com/google/guice)-based support for injecting and scoping adapters at adaptable objects
--   [[Attributes|Common#attributes]]: A general abstraction of an attribute store
--   [[Beans.Binding|Common#beansbinding]]: JavaFX-style bindings for the properties provided by [[Beans.Property|Common#beansproperty]].
--   [[Beans.Property|Common#beansproperty]]: JavaFX-style properties for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) as well as replacements for JavaFX's Set, List, and Map collection properties
--   [[Beans.Value|Common#beansvalue]]: Observable value abstraction related to the collections offered by [[Collections|Common#collections]] as well as writable value abstractions related to the properties offered by [[Beans.Property|Common#beansproperty]].
--   [[Collections|Common#collections]]: JavaFX-style observable collections for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections and related listener abstractions.
--   [[Dispose|Common#dispose]]: A general abstraction for *disposable* objects
--   [[Reflect|Common#reflect]]: A utility class for working with Java Reflection
+-   [Activate](Common#activate): A general abstraction for *activatable* objects and a related support class
+-   [Adapt](Common#adapt): A general abstraction for *adaptable* objects and related support classes
+-   [Adapt.Inject](Common#adaptinject): [Google Guice](https://github.com/google/guice)-based support for injecting and scoping adapters at adaptable objects
+-   [Attributes](Common#attributes): A general abstraction of an attribute store
+-   [Beans.Binding](Common#beansbinding): JavaFX-style bindings for the properties provided by [Beans.Property](Common#beansproperty).
+-   [Beans.Property](Common#beansproperty): JavaFX-style properties for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) as well as replacements for JavaFX's Set, List, and Map collection properties
+-   [Beans.Value](Common#beansvalue): Observable value abstraction related to the collections offered by [Collections](Common#collections) as well as writable value abstractions related to the properties offered by [Beans.Property](Common#beansproperty).
+-   [Collections](Common#collections): JavaFX-style observable collections for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections and related listener abstractions.
+-   [Dispose](Common#dispose): A general abstraction for *disposable* objects
+-   [Reflect](Common#reflect): A utility class for working with Java Reflection
 
 * * * * *
 
@@ -34,7 +34,7 @@ The [[Common|Common#common]] module of [[Common|Common]] provides basic abstract
 
 -   **package: org.eclipse.gef.common.activate**
 
-The [[Activate|Common#activate]] package provides a general abstraction for objects that maintain an active state ([[IActivatable|Common#iactivatable]]) as well as a support-class ([[ActivatableSupport|Common#activatablesupport]]) that can be used as a delegate to simply implement [[IActivatable|Common#iactivatable]] conferment to its contract.
+The [Activate](Common#activate) package provides a general abstraction for objects that maintain an active state ([IActivatable](Common#iactivatable)) as well as a support-class ([ActivatableSupport](Common#activatablesupport)) that can be used as a delegate to simply implement [IActivatable](Common#iactivatable) conferment to its contract.
 
 ![](GEF4-Common-activate.png "GEF4-Common-activate.png")
 
@@ -44,7 +44,7 @@ An `IActivatable` maintains an 'active' state and can be activated and deactivat
 
 #### ActivatableSupport
 
-To enforce that implementers of [[IActivatable|Common#iactivatable]] properly follow the above outlined contract, `ActivatableSupport` may be used. It does not formally implement the [[IActivatable|Common#iactivatable]] interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
+To enforce that implementers of [IActivatable](Common#iactivatable) properly follow the above outlined contract, `ActivatableSupport` may be used. It does not formally implement the [IActivatable](Common#iactivatable) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
 ~~~~ {.java}
 public class MyActivatable implements IActivatable {
@@ -60,7 +60,7 @@ public class MyActivatable implements IActivatable {
 }
 ~~~~
 
-In case the [[IActivatable|Common#iactivatable]], by which it is used as a delegate, is also [[IAdaptable|Common#iadaptable-adapterkey]], it will ensure that all [[IActivatable|Common#iactivatable]] adapters are properly activated/deactivated when the [[IActivatable|Common#iactivatable]] is activated or deactivated (it will not activate/deactivate adapters when being registered; this is supported by [[AdaptableSupport|Common#adaptablesupport]]).
+In case the [IActivatable](Common#iactivatable), by which it is used as a delegate, is also [IAdaptable](Common#iadaptable-adapterkey), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when the [IActivatable](Common#iactivatable) is activated or deactivated (it will not activate/deactivate adapters when being registered; this is supported by [AdaptableSupport](Common#adaptablesupport)).
 
 * * * * *
 
@@ -68,16 +68,16 @@ In case the [[IActivatable|Common#iactivatable]], by which it is used as a deleg
 
 -   **package: org.eclipse.gef.common.adapt**
 
-The [[Adapt|Common#adapt]] package provides a modernized interpretation of [org.eclipse.core.runtime.IAdaptable](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/runtime/IAdaptable.html).
+The [Adapt](Common#adapt) package provides a modernized interpretation of [org.eclipse.core.runtime.IAdaptable](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/runtime/IAdaptable.html).
 
-The motivation behind this extension and a short overview is given in [IAdaptable - GEF's Interpretation of a Classic](http://nyssen.blogspot.de/2014/11/iadaptable-gef4s-interpretation-of.html). In detail, the enhancements provided by [[Adapt|Common#adapt]] are:
+The motivation behind this extension and a short overview is given in [IAdaptable - GEF's Interpretation of a Classic](http://nyssen.blogspot.de/2014/11/iadaptable-gef4s-interpretation-of.html). In detail, the enhancements provided by [Adapt](Common#adapt) are:
 
-1.  Adapters may be registered and retrieved by means of a [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html) key as an alternative to a Class key, which ensures that adapters with parameterized types may also be registered and retrieved in a type-safe manner, not only via their raw type. For instance, an adapter instance *a1* of parameterized type *A<T1>* and an instance *a2* of type *A<T2>* can both be registered at an [[IAdaptable|Common#iadaptable-adapterkey]]. The [[MVC|MVC]] component makes use of this intensively, when registering providers, i.e. a Provider<? extends IGeometry> and a Provider<? extends IFXAnchor> can both be registered at an IVisualPart simultaneously.
-2.  Adapters may (optionally) be registered and retrieved by providing an additional role key, which allows to register multiple adapters of the same type (using different roles) at an [[IAdaptable|Common#iadaptable-adapterkey]]. For instance, adapter instances *a1* and *a2* of type *A* can both be registered at an adaptable using different roles. The [[MVC|MVC]] component again makes use of this, when registering providers. Different geometry providers (Provider<? extends IGeometry>) are e.g. registered for selection and hover feedback, by registering respective providers with respective roles.
-3.  Adapters may request a back-reference to the respective [[IAdaptable|Common#iadaptable-adapterkey]] they get registered at, by implementing a respective back-interface ([[IAdaptable.Bound|Common#iadaptablebound]]). Again, this is intensively used within [[MVC|MVC]], where an IBehavior or IPolicy for instance needs to be aware of the host IVisualPart it is registered at.
+1.  Adapters may be registered and retrieved by means of a [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html) key as an alternative to a Class key, which ensures that adapters with parameterized types may also be registered and retrieved in a type-safe manner, not only via their raw type. For instance, an adapter instance *a1* of parameterized type *A<T1>* and an instance *a2* of type *A<T2>* can both be registered at an [IAdaptable](Common#iadaptable-adapterkey). The [MVC](MVC) component makes use of this intensively, when registering providers, i.e. a Provider<? extends IGeometry> and a Provider<? extends IFXAnchor> can both be registered at an IVisualPart simultaneously.
+2.  Adapters may (optionally) be registered and retrieved by providing an additional role key, which allows to register multiple adapters of the same type (using different roles) at an [IAdaptable](Common#iadaptable-adapterkey). For instance, adapter instances *a1* and *a2* of type *A* can both be registered at an adaptable using different roles. The [MVC](MVC) component again makes use of this, when registering providers. Different geometry providers (Provider<? extends IGeometry>) are e.g. registered for selection and hover feedback, by registering respective providers with respective roles.
+3.  Adapters may request a back-reference to the respective [IAdaptable](Common#iadaptable-adapterkey) they get registered at, by implementing a respective back-interface ([IAdaptable.Bound](Common#iadaptablebound)). Again, this is intensively used within [MVC](MVC), where an IBehavior or IPolicy for instance needs to be aware of the host IVisualPart it is registered at.
 4.  IAdaptable provides support for registering property change listeners, to be notified whenever adapters are registered or unregistered.
 
-Besides the [[IAdaptable|Common#iadaptable-adapterkey]], [[IAdaptable.Bound|Common#iadaptablebound]], and [[AdapterKey|Common#iadaptable-adapterkey]] abstractions that formalize the modernized adaptable pattern, the package also provides a supporting class ([[AdaptableSupport|Common#adaptablesupport]]) to implement [[IAdaptable|Common#iadaptable-adapterkey]] in compliance with its contract, as well as a standalone implementation ([[AdapterStore|Common#adapterstore]]).
+Besides the [IAdaptable](Common#iadaptable-adapterkey), [IAdaptable.Bound](Common#iadaptablebound), and [AdapterKey](Common#iadaptable-adapterkey) abstractions that formalize the modernized adaptable pattern, the package also provides a supporting class ([AdaptableSupport](Common#adaptablesupport)) to implement [IAdaptable](Common#iadaptable-adapterkey) in compliance with its contract, as well as a standalone implementation ([AdapterStore](Common#adapterstore)).
 
 ![](GEF4-Common-adapt.png "GEF4-Common-adapt.png")
 
@@ -113,7 +113,7 @@ To formalize support for notifying listeners about registration and unregistrati
 
 #### IAdaptable.Bound
 
-To formalize that an adapter may need to obtain a back reference to an [[IAdaptable|Common#iadaptable-adapterkey]], the `IAdaptable.Bound` interface was introduced. If an adapter implements this interface, the adaptable at which the adapter is registered is responsible of providing a back reference to the adapter as follows:
+To formalize that an adapter may need to obtain a back reference to an [IAdaptable](Common#iadaptable-adapterkey), the `IAdaptable.Bound` interface was introduced. If an adapter implements this interface, the adaptable at which the adapter is registered is responsible of providing a back reference to the adapter as follows:
 
 ~~~~ {.java}
 public class MyAdaptable implements IAdaptable {
@@ -139,7 +139,7 @@ public class MyAdaptable implements IAdaptable {
 
 #### AdaptableSupport
 
-To enforce that implementers of [[IAdaptable|Common#iadaptable-adapterkey]] properly follow the above outlined contract, `AdaptableSupport` may be used. It does not formally implement the [[IAdaptable|Common#iadaptable-adapterkey]] interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
+To enforce that implementers of [IAdaptable](Common#iadaptable-adapterkey) properly follow the above outlined contract, `AdaptableSupport` may be used. It does not formally implement the [IAdaptable](Common#iadaptable-adapterkey) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
 ~~~~ {.java}
 public class MyAdaptable implements IAdaptable {
@@ -155,11 +155,11 @@ public class MyAdaptable implements IAdaptable {
 }
 ~~~~
 
-In case the [[IAdaptable|Common#iadaptable-adapterkey]], by which it is used as a delegate, is also [[IActivatable|Common#iactivatable]], it will ensure that all [[IActivatable|Common#iactivatable]] adapters are properly activated/deactivated when being registered/unregistered dependent on the active state of the adaptable at that moment (it will not activate/deactivate adapters when the adaptable is activated or deactivated; this is supported by [[ActivatableSupport|Common#activatablesupport]]).
+In case the [IAdaptable](Common#iadaptable-adapterkey), by which it is used as a delegate, is also [IActivatable](Common#iactivatable), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when being registered/unregistered dependent on the active state of the adaptable at that moment (it will not activate/deactivate adapters when the adaptable is activated or deactivated; this is supported by [ActivatableSupport](Common#activatablesupport)).
 
 #### AdapterStore
 
-An `AdaptableStore` is an [[IAdaptable|Common#iadaptable-adapterkey]] implementation that can be used standalone.
+An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementation that can be used standalone.
 
 * * * * *
 
@@ -167,17 +167,17 @@ An `AdaptableStore` is an [[IAdaptable|Common#iadaptable-adapterkey]] implementa
 
 -   **package: org.eclipse.gef.common.adapt.inject**
 
-The [[Adapt.Inject|Common#adaptinject]] package contains [Google Guice](https://github.com/google/guice)-based support for injecting adapters into an [[IAdaptable|Common#iadaptable-adapterkey]]. That is, if an [[IAdaptable|Common#iadaptable-adapterkey]] implementation provides an @InjectAdapters annotation on its <T> setAdapter(TypeToken<T>, T, String) method, and if corresponding adapter (map) bindings qualified with an @AdapterMap annotation are provided within a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), adapter instances can automatically be injected into instances of the [[IAdaptable|Common#iadaptable-adapterkey]]. It needs to be pointed out that respective adapter (map) bindings are evaluated polymorphically, i.e. a concrete adaptable will also be injected with all adapters that registered for super types of it.
+The [Adapt.Inject](Common#adaptinject) package contains [Google Guice](https://github.com/google/guice)-based support for injecting adapters into an [IAdaptable](Common#iadaptable-adapterkey). That is, if an [IAdaptable](Common#iadaptable-adapterkey) implementation provides an @InjectAdapters annotation on its <T> setAdapter(TypeToken<T>, T, String) method, and if corresponding adapter (map) bindings qualified with an @AdapterMap annotation are provided within a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), adapter instances can automatically be injected into instances of the [IAdaptable](Common#iadaptable-adapterkey). It needs to be pointed out that respective adapter (map) bindings are evaluated polymorphically, i.e. a concrete adaptable will also be injected with all adapters that registered for super types of it.
 
 ![](GEF4-Common-inject-adaptermap.png "GEF4-Common-inject-adaptermap.png")
 
-In addition to basic injection support for adapters, the package also provides support for scoping all objects that are injected in the (transitive) context of an [[IAdaptable|Common#iadaptable-adapterkey]] by means of a dedicated [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) ([[AdaptableScope|Common#adaptablescope-adaptablescopes]]).
+In addition to basic injection support for adapters, the package also provides support for scoping all objects that are injected in the (transitive) context of an [IAdaptable](Common#iadaptable-adapterkey) by means of a dedicated [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) ([AdaptableScope](Common#adaptablescope-adaptablescopes)).
 
 ![](GEF4-Common-inject-adaptablescopes.png "GEF4-Common-inject-adaptablescopes.png")
 
 #### AdapterInjectionSupport, AdaptableTypeListener, AdapterInjector
 
-To enable injection of adapters to an [[IAdaptable|Common#iadaptable-adapterkey]], a specific [com.google.inject.spi.TypeListener](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/spi/TypeListener.html) (`AdaptableTypeListener`) needs to be registered in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html). To ensure this is done properly, a respective support [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) is provided, namely `AdapterInjectionSupport`, which can easily be integrated into a custom [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
+To enable injection of adapters to an [IAdaptable](Common#iadaptable-adapterkey), a specific [com.google.inject.spi.TypeListener](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/spi/TypeListener.html) (`AdaptableTypeListener`) needs to be registered in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html). To ensure this is done properly, a respective support [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) is provided, namely `AdapterInjectionSupport`, which can easily be integrated into a custom [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
 
 ~~~~ {.java}
 public class MyModule extends AbstractModule {
@@ -192,11 +192,11 @@ public class MyModule extends AbstractModule {
 }
 ~~~~
 
-This will ensure that the `AdaptableTypeListener` is properly registered (and itself injected). The `AdaptableTypeListener` will register a dedicated [com.google.inject.MembersInjector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/MembersInjector.html) (`AdapterInjector`) on all suitable [[IAdaptable|Common#iadaptable-adapterkey]] implementations it encounters.
+This will ensure that the `AdaptableTypeListener` is properly registered (and itself injected). The `AdaptableTypeListener` will register a dedicated [com.google.inject.MembersInjector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/MembersInjector.html) (`AdapterInjector`) on all suitable [IAdaptable](Common#iadaptable-adapterkey) implementations it encounters.
 
 #### InjectAdapters
 
-Specifying the injection point (i.e. the <T> setAdapter(TypeToken<T>, T, String) method within a respective [[IAdaptable|Common#iadaptable-adapterkey]] implementation is achieved by adding an @InjectAdapters annotation as follows:
+Specifying the injection point (i.e. the <T> setAdapter(TypeToken<T>, T, String) method within a respective [IAdaptable](Common#iadaptable-adapterkey) implementation is achieved by adding an @InjectAdapters annotation as follows:
 
 ~~~~ {.java}
 public class MyAdaptable implements IAdaptable {
@@ -210,7 +210,7 @@ public class MyAdaptable implements IAdaptable {
 
 #### AdapterMap, AdapterMaps
 
-Specifying the to be injected adapters is performed by means of map bindings in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), which are qualified with an @AdapterMap annotation. In case the actual type of the to be registered adapter cannot be inferred from the adapter instance itself, or from the respective binding, information about the actual adapter type has to be provided via the [[AdapterKey|Common#iadaptable-adapterkey]] used in all bindings. Where the type of an adapter can be inferred from the instance or the binding itself, it may be omitted.
+Specifying the to be injected adapters is performed by means of map bindings in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), which are qualified with an @AdapterMap annotation. In case the actual type of the to be registered adapter cannot be inferred from the adapter instance itself, or from the respective binding, information about the actual adapter type has to be provided via the [AdapterKey](Common#iadaptable-adapterkey) used in all bindings. Where the type of an adapter can be inferred from the instance or the binding itself, it may be omitted.
 
 ~~~~ {.java}
 public class MyModule extends AbstractModule {
@@ -239,13 +239,13 @@ public class MyModule extends AbstractModule {
 }
 ~~~~
 
-When adapter map injection is properly enabled in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), all suitable [[IAdaptable|Common#iadaptable-adapterkey]] instances that are created through an [com.google.inject.Injector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Injector.html), which is aware of the respective [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), will be injected.
+When adapter map injection is properly enabled in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), all suitable [IAdaptable](Common#iadaptable-adapterkey) instances that are created through an [com.google.inject.Injector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Injector.html), which is aware of the respective [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), will be injected.
 
-To this extend, the `@AdapterMap`-bindings can be compared to the Guice [@Named](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/name/Named.html)-bindings, only that a [java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) instead of a [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) key is used. However, `@AdapterMap`-bindings are more powerful, as they are evaluated polymorphically. That is, if a binding is specified for a specific [[IAdaptable|Common#iadaptable-adapterkey]], let's say 'A', it will be evaluated for instances of all subtypes of 'A' as well, as long as they are suitable for injection (i.e. they directly or via inheritance provide a respective method eligible for adapter injection). This is a very powerful mechanism that is used intensively by the [[MVC|MVC]] component. It allows to register certain adapters already for some abstract base type, so that each concrete sub-type will be injected with a respective adapter instance.
+To this extend, the `@AdapterMap`-bindings can be compared to the Guice [@Named](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/name/Named.html)-bindings, only that a [java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) instead of a [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) key is used. However, `@AdapterMap`-bindings are more powerful, as they are evaluated polymorphically. That is, if a binding is specified for a specific [IAdaptable](Common#iadaptable-adapterkey), let's say 'A', it will be evaluated for instances of all subtypes of 'A' as well, as long as they are suitable for injection (i.e. they directly or via inheritance provide a respective method eligible for adapter injection). This is a very powerful mechanism that is used intensively by the [MVC](MVC) component. It allows to register certain adapters already for some abstract base type, so that each concrete sub-type will be injected with a respective adapter instance.
 
 #### AdaptableScope, AdaptableScopes
 
-An `AdaptableScope` is a Guice [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) that is bound to an [[IAdaptable|Common#iadaptable-adapterkey]] instance. It can be used to scope the object instances (not limited to adapters) during injection. To enable this, bindings have to be 'scoped' and the scope has to be entered for the respective [[IAdaptable|Common#iadaptable-adapterkey]] instance before injection of adapters is triggered (which is supported best by using the `AdaptableScopes` support class).
+An `AdaptableScope` is a Guice [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) that is bound to an [IAdaptable](Common#iadaptable-adapterkey) instance. It can be used to scope the object instances (not limited to adapters) during injection. To enable this, bindings have to be 'scoped' and the scope has to be entered for the respective [IAdaptable](Common#iadaptable-adapterkey) instance before injection of adapters is triggered (which is supported best by using the `AdaptableScopes` support class).
 
 Scoping bindings can simply be performed in a Guice [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
 
@@ -285,7 +285,7 @@ AdaptableScopes.switchTo(a1);
 B b3 = injector.getInstance(B.class); // b1 == b3
 ~~~~
 
-This mechanism is e.g. used by [[MVC|MVC]] to scope the content models, which are adapters on a respective viewer. For instance, within the context of an IViewer, only one selection model instance should be used, no matter where it is injected; if an IBehavior e.g. uses members injection to obtain a reference to the selection model via a field, it should get the instance that is registered at its viewer.
+This mechanism is e.g. used by [MVC](MVC) to scope the content models, which are adapters on a respective viewer. For instance, within the context of an IViewer, only one selection model instance should be used, no matter where it is injected; if an IBehavior e.g. uses members injection to obtain a reference to the selection model via a field, it should get the instance that is registered at its viewer.
 
 * * * * *
 
@@ -293,7 +293,7 @@ This mechanism is e.g. used by [[MVC|MVC]] to scope the content models, which ar
 
 -   **package: org.eclipse.gef.common.attributes**
 
-the [[Attributes|Common#attributes]] package provides abstractions around string-key based (object) properties.
+the [Attributes](Common#attributes) package provides abstractions around string-key based (object) properties.
 
 ![](GEF4-Common-attributes.png "GEF4-Common-attributes.png")
 
@@ -303,7 +303,7 @@ The `IAttributeStore` is a general abstraction that provides support for storing
 
 #### IAttributeCopier
 
-The `IAttributeCopier` is a general abstraction for a copier that can transfer/copy attributes from one [[IAttributeStore|Common#iattributestore]] to another. It provides static `NULL_COPY` and `SHALLOW_COPY` default copier implementations.
+The `IAttributeCopier` is a general abstraction for a copier that can transfer/copy attributes from one [IAttributeStore](Common#iattributestore) to another. It provides static `NULL_COPY` and `SHALLOW_COPY` default copier implementations.
 
 * * * * *
 
@@ -311,7 +311,7 @@ The `IAttributeCopier` is a general abstraction for a copier that can transfer/c
 
 -   **package: org.eclipse.gef.common.beans.binding**
 
-The [[ Beans.Binding|Common#beansbinding]] package provides binding implementations for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections, as well as replacements for JavaFX's (internal) expression helper classes, which are used by the JavaFX property replacement classes provided by [[ Beans.Property|Common#beansproperty]].
+The [Beans.Binding](Common#beansbinding) package provides binding implementations for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections, as well as replacements for JavaFX's (internal) expression helper classes, which are used by the JavaFX property replacement classes provided by [Beans.Property](Common#beansproperty).
 
 ![](GEF4-Common-beans-binding-guava.png "GEF4-Common-beans-binding-guava.png")
 
@@ -323,9 +323,9 @@ The [[ Beans.Binding|Common#beansbinding]] package provides binding implementati
 
 -   **package: org.eclipse.gef.common.beans.property**
 
-The [[ Beans.Property|Common#beansproperty]] package provides (observable) property abstractions and implementations for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections, as well as replacements for JavaFX's list, set, and map property base classes ([javafx.beans.property.ReadOnlyMapPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapPropertyBase.html), [javafx.beans.property.ReadOnlyListPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyListPropertyBase.html), [javafx.beans.property.ReadOnlySetPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlySetPropertyBase.html), [javafx.beans.property.SimpleMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleMapProperty.html), [javafx.beans.property.SimpleListProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleListProperty.html), [javafx.beans.property.SimpleSetProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleSetProperty.html)).
+The [Beans.Property](Common#beansproperty) package provides (observable) property abstractions and implementations for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections, as well as replacements for JavaFX's list, set, and map property base classes ([javafx.beans.property.ReadOnlyMapPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapPropertyBase.html), [javafx.beans.property.ReadOnlyListPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyListPropertyBase.html), [javafx.beans.property.ReadOnlySetPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlySetPropertyBase.html), [javafx.beans.property.SimpleMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleMapProperty.html), [javafx.beans.property.SimpleListProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleListProperty.html), [javafx.beans.property.SimpleSetProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleSetProperty.html)).
 
-A good overview about how to use the properties provided by [[ Beans.Property|Common#beansproperty]] is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
+A good overview about how to use the properties provided by [Beans.Property](Common#beansproperty) is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
 
 ![](GEF4-Common-beans-property-guava.png "GEF4-Common-beans-property-guava.png")
 
@@ -337,7 +337,7 @@ A good overview about how to use the properties provided by [[ Beans.Property|Co
 
 -   **package: org.eclipse.gef.common.beans.value**
 
-The [[ Beans.Value|Common#beansvalue]] package provides ObservableValue and WritableValue abstractions related to [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections. These are implemented by the observable collections and properties provided by [[ Collections|Common#collections]] and [[ Beans.Property|Common#beansproperty]].
+The [Beans.Value](Common#beansvalue) package provides ObservableValue and WritableValue abstractions related to [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections. These are implemented by the observable collections and properties provided by [Collections](Common#collections) and [Beans.Property](Common#beansproperty).
 
 ![](GEF4-Common-beans-value.png "GEF4-Common-beans-value.png")
 
@@ -347,9 +347,9 @@ The [[ Beans.Value|Common#beansvalue]] package provides ObservableValue and Writ
 
 -   **package: org.eclipse.gef.common.collections**
 
-The [[ Collections|Common#collections]] package provides observable variants of [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections as well as a utility class via which these observable collection as well replacements for JavaFX's observable collections (that fix some issues) can be instantiated.
+The [Collections](Common#collections) package provides observable variants of [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections as well as a utility class via which these observable collection as well replacements for JavaFX's observable collections (that fix some issues) can be instantiated.
 
-A good overview about how to use the collections provided by [[Collections|Common#collections]] and some insight about the additions and workarounds for the JavaFX provided collections is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
+A good overview about how to use the collections provided by [Collections](Common#collections) and some insight about the additions and workarounds for the JavaFX provided collections is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
 
 ![](GEF4-Common-collections-guava.png "GEF4-Common-collections-guava.png")
 
@@ -359,27 +359,27 @@ A good overview about how to use the collections provided by [[Collections|Commo
 
 #### ObservableMultiset, ObservableMultisetWrapper, UnmodifiableObservableMultisetWrapper
 
-`ObservableMultiset` is an observable variant of [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) in the style of a JavaFX observable collection. There are two concrete (internal) implementations, `ObservableMultisetWrapper` as well as `UnmodifiableObservableMultisetWrapper`, which should not be accessed directly but can be created using the utility operations provided by [[CollectionUtils|Common#collectionutils]].
+`ObservableMultiset` is an observable variant of [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) in the style of a JavaFX observable collection. There are two concrete (internal) implementations, `ObservableMultisetWrapper` as well as `UnmodifiableObservableMultisetWrapper`, which should not be accessed directly but can be created using the utility operations provided by [CollectionUtils](Common#collectionutils).
 
 #### ObservableSetMultimap, ObservableSetMultimapWrapper, UnmodifiableObservableSetMultimapWrapper
 
-`ObservableSetMultimap` is an observable variant of [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) in the style of a JavaFX observable collection. There are two concrete (internal) implementations, `ObservableSetMultimapWrapper` as well as `UnmodifiableObservableSetMultimapWrapper`, which should not be accessed directly but can be created using the utility operations provided by [[CollectionUtils|Common#collectionutils]].
+`ObservableSetMultimap` is an observable variant of [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) in the style of a JavaFX observable collection. There are two concrete (internal) implementations, `ObservableSetMultimapWrapper` as well as `UnmodifiableObservableSetMultimapWrapper`, which should not be accessed directly but can be created using the utility operations provided by [CollectionUtils](Common#collectionutils).
 
 ![](GEF4-Common-collections-guava-listeners.png "GEF4-Common-collections-guava-listeners.png")
 
 #### MultisetListenerHelper, SetMultimapListenerHelper
 
-The `MultisetListenerHelper` and `SetMultimapListenerHelper` are (internal) delegate classes that are used internally by [[ ObservableMultiset|Common#observablemultiset-observablemultisetwrapper-unmodifiableobservablemultisetwrapper]] and [\#ObservableSetMultimap, ObservableSetMultimapWrapper, UnmodifiableObservableSetMultimapWrapper |ObservableSetMultimap]], as well as the related properties and bindings within [[Beans.Binding|Common#beansbinding]] and [[Beans.Property|Common#beansproperty]] to maintain and notify registered listeners.
+The `MultisetListenerHelper` and `SetMultimapListenerHelper` are (internal) delegate classes that are used internally by [ObservableMultiset](Common#observablemultiset-observablemultisetwrapper-unmodifiableobservablemultisetwrapper) and [\#ObservableSetMultimap, ObservableSetMultimapWrapper, UnmodifiableObservableSetMultimapWrapper |ObservableSetMultimap]], as well as the related properties and bindings within [Beans.Binding](Common#beansbinding) and [Beans.Property](Common#beansproperty) to maintain and notify registered listeners.
 
 ![](GEF4-Common-collections-fxreplacements.png "GEF4-Common-collections-fxreplacements.png")
 
 #### ObservableListWrapperEx
 
-`ObservableListWrapperEx` is an (internal) replacement class for the ObservableListWrapper returned by [javafx.collections.FXCollections](http://docs.oracle.com/javafx/2/api/javafx/collections/FXCollections.html) in its utility functions related to observable lists. It can be constructed using respective utility methods provided by [[CollectionUtils|Common#collectionutils]].
+`ObservableListWrapperEx` is an (internal) replacement class for the ObservableListWrapper returned by [javafx.collections.FXCollections](http://docs.oracle.com/javafx/2/api/javafx/collections/FXCollections.html) in its utility functions related to observable lists. It can be constructed using respective utility methods provided by [CollectionUtils](Common#collectionutils).
 
 #### ListListenerHelperEx, SetListenerHelperEx, MapListenerHelperEx
 
-The `ListListenerHelperEx`, `SetListenerHelperEx`, and `MapListenerHelperEx` are (internal) delegate classes that replace the respective delegate classes used internally by the JavaFX implementations provided for [javafx.collections.ObservableList](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableList.html), [javafx.collections.ObservableSet](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableSet.html), and [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html). They are used by the [[ ObservableListWrapperEx|Common#observablelistwrapperex]] as well as the replacements provided by [[Beans.Binding|Common#beansbinding]] and [[Beans.Property|Common#beansproperty]] .
+The `ListListenerHelperEx`, `SetListenerHelperEx`, and `MapListenerHelperEx` are (internal) delegate classes that replace the respective delegate classes used internally by the JavaFX implementations provided for [javafx.collections.ObservableList](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableList.html), [javafx.collections.ObservableSet](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableSet.html), and [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html). They are used by the [ObservableListWrapperEx](Common#observablelistwrapperex) as well as the replacements provided by [Beans.Binding](Common#beansbinding) and [Beans.Property](Common#beansproperty) .
 
 * * * * *
 
@@ -387,7 +387,7 @@ The `ListListenerHelperEx`, `SetListenerHelperEx`, and `MapListenerHelperEx` are
 
 -   **package: org.eclipse.gef.common.dispose**
 
-The [[Dispose|Common#dispose]] package provides an abstraction ([[IDisposable|Common#idisposable]]) for objects that need to be notified when being disposed.
+The [Dispose](Common#dispose) package provides an abstraction ([IDisposable](Common#idisposable)) for objects that need to be notified when being disposed.
 
 ![](GEF4-Common-dispose.png "GEF4-Common-dispose.png")
 
@@ -401,7 +401,7 @@ An `IDisposable` needs to be disposed. While the `IDisposable` encapsulates the 
 
 -   **package: org.eclipse.gef.common.reflect**
 
-The [[Reflect|Common#reflect]] package provides a utility class ([[ReflectionUtils|Common#reflectionutils]]) that offers convenience operations in the context of Java reflection.
+The [Reflect](Common#reflect) package provides a utility class ([ReflectionUtils](Common#reflectionutils)) that offers convenience operations in the context of Java reflection.
 
 ![](GEF4-Common-reflect.png "GEF4-Common-reflect.png")
 

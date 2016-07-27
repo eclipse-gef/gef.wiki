@@ -3,16 +3,16 @@
 Introduction
 ------------
 
-The <span style="color:#4C6084">[[FX|FX]]</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[[FX|FX#fx]]**, **[[FX.SWT|FX#fxswt]]**, and **[[FX.JFace|FX#fxjface]]**. There are also a couple of undeployed [[FX Examples|FX-Examples#examples-undeployed]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
+The <span style="color:#4C6084">[FX](FX)</span> component provides useful additions around JavaFX as well as for integrating JavaFX with SWT. It is internally composed out of three modules, namely **[FX](FX#fx)**, **[FX.SWT](FX#fxswt)**, and **[FX.JFace](FX#fxjface)**. There are also a couple of undeployed [FX Examples](FX-Examples#examples-undeployed) and [FX SWT Examples](FX-Examples#examplesswt-undeployed).
 
-[[images/fx/components.fx.jpeg]]
+![](images/fx/components.fx.jpeg)
 
 * * * * *
 
 FX
 --
 
-The **[[FX|FX#fx]]** module of [[FX|FX]] provides enhancements for JavaFX, which can also be used independent of the Eclipse UI, e.g. visual anchors, gesture listeners, a connection implementation, or an IGeometry-based shape implementation.
+The **[FX](FX#fx)** module of [FX](FX) provides enhancements for JavaFX, which can also be used independent of the Eclipse UI, e.g. visual anchors, gesture listeners, a connection implementation, or an IGeometry-based shape implementation.
 
 * * * * *
 
@@ -20,7 +20,7 @@ The **[[FX|FX#fx]]** module of [[FX|FX]] provides enhancements for JavaFX, which
 </div>
 ### {Root}
 
-The [[{Root}|FX#fx:root]] package only provides the bundle activator, [[FxBundle|FX#fxbundle]].
+The [{Root}](FX#fx:root) package only provides the bundle activator, [FxBundle](FX#fxbundle).
 
 ![](GEF4-FX-root.png "GEF4-FX-root.png")
 
@@ -34,7 +34,7 @@ The `FxBundle` is the bundle activator.
 
 -   **package: org.eclipse.gef.fx.anchors**
 
-The [[Anchors|FX#anchors]] package provides a visual anchor abstraction ([[IAnchor|FX#ianchor-abstractanchor-anchorkey]]), a related abstract base implementation ([[AbstractAnchor|FX#ianchor-abstractanchor-anchorkey]]), as well as concrete anchor implementations ([[StaticAnchor|FX#staticanchor]], [[DynamicAnchor|FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy]]) to manage dynamic positioning of visuals in dependence of others.
+The [Anchors](FX#anchors) package provides a visual anchor abstraction ([IAnchor](FX#ianchor-abstractanchor-anchorkey)), a related abstract base implementation ([AbstractAnchor](FX#ianchor-abstractanchor-anchorkey)), as well as concrete anchor implementations ([StaticAnchor](FX#staticanchor), [DynamicAnchor](FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy)) to manage dynamic positioning of visuals in dependence of others.
 
 ![](GEF4-FX-anchors.png "GEF4-FX-anchors.png")
 
@@ -42,7 +42,7 @@ The [[Anchors|FX#anchors]] package provides a visual anchor abstraction ([[IAnch
 
 An `IAnchor` is associated with one *anchorage* visual and can provide positions for several *anchored* visuals. Every anchored visual, for which a position should be computed by the anchor, has to be *attached* to the anchor. In order to allow the computation of different positions for the same visual, the anchored is wrapped in an `AnchorKey`, which combines a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) with a [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) role. For example, imagine a self-loop (an edge that connects a vertex to itself) where the same visual (the edge) is attached to one anchorage (the vertex) with two different roles: the start of the edge, and the end of the edge.
 
-The abstract base implementation `AbstractAnchor` triggers a re-computation for an attached `AnchorKey` when the anchorage visual changes relative to the anchored visual or vice versa. This is realized using a [[VisualChangeListener|FX#visualchangelistener]]. When an `AnchorKey` is detached from an `IAnchor`, no further computations will be performed for that `AnchorKey`.
+The abstract base implementation `AbstractAnchor` triggers a re-computation for an attached `AnchorKey` when the anchorage visual changes relative to the anchored visual or vice versa. This is realized using a [VisualChangeListener](FX#visualchangelistener). When an `AnchorKey` is detached from an `IAnchor`, no further computations will be performed for that `AnchorKey`.
 
 The anchorage visual and the positions for the anchoreds are managed using JavaFX Properties ([Using JavaFX Properties and Binding](http://docs.oracle.com/javafx/2/binding/jfxpub-binding.htm)), i.e. you can register change listeners and realize bindings based on those properties.
 
@@ -79,7 +79,7 @@ There are three concrete computation strategies, which may be used in different 
 
 -   **package: org.eclipse.gef.fx.gestures**
 
-The [[Gestures|FX#gestures]] package provides abstractions to compose related atomic JavaFX events into gestures, i.e. [[AbstractMouseDragGesture|FX#abstractmousedraggesture]], [[AbstractPinchSpreadGesture|FX#abstractpinchspreadgesture]], [[AbstractRotateGesture|FX#abstractrotategesture]], and [[AbstractScrollGesture|FX#abstractscrollgesture]]. A gesture is implemented as an abstract class, with different abstract methods for the various parts of the gesture, i.e. `press()`, `drag()`, and `release()` in the case of an [[AbstractMouseDragGesture|FX#abstractmousedraggesture]]. Besides, every gesture provides a `setScene()` method to register/unregister JavaFX event listeners.
+The [Gestures](FX#gestures) package provides abstractions to compose related atomic JavaFX events into gestures, i.e. [AbstractMouseDragGesture](FX#abstractmousedraggesture), [AbstractPinchSpreadGesture](FX#abstractpinchspreadgesture), [AbstractRotateGesture](FX#abstractrotategesture), and [AbstractScrollGesture](FX#abstractscrollgesture). A gesture is implemented as an abstract class, with different abstract methods for the various parts of the gesture, i.e. `press()`, `drag()`, and `release()` in the case of an [AbstractMouseDragGesture](FX#abstractmousedraggesture). Besides, every gesture provides a `setScene()` method to register/unregister JavaFX event listeners.
 
 ![](GEF4-FX-gestures.png "GEF4-FX-gestures.png")
 
@@ -105,7 +105,7 @@ This `AbstractScrollGesture` reports scroll events.
 
 -   **package: org.eclipse.gef.fx.listeners**
 
-The [[Listeners|FX#listeners]] package provides a [[VisualChangeListener|FX#visualchangelistener]], which can be used to recognize visual changes of one observed [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) visual relative to an observer visual.
+The [Listeners](FX#listeners) package provides a [VisualChangeListener](FX#visualchangelistener), which can be used to recognize visual changes of one observed [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) visual relative to an observer visual.
 
 ![](GEF4-FX-listeners.png "GEF4-FX-listeners.png")
 
@@ -113,7 +113,7 @@ The [[Listeners|FX#listeners]] package provides a [[VisualChangeListener|FX#visu
 
 A `VisualChangeListener` examines a visual's bounds-in-local and local-to-parent-transform properties (JavaFX Properties) and reports all related visual changes. A bounds-in-local change occurs when the observed visual's effect, clip, stroke, local transformations, or geometric bounds change. A local-to-parent-transform change occurs when the observed visual undergoes a transformation change. Transformation listeners are registered for all visuals in the hierarchy up to (but excluding) the common parent of observed and a respective observer visual, so that all changes relative to the observer visual are recognized.
 
-The `VisualChangeListener` is realized as an abstract class (similar to the [[Gestures|FX#gestures]]), which has to be subclassed by clients to provide concrete reactions to the visual changes.
+The `VisualChangeListener` is realized as an abstract class (similar to the [Gestures](FX#gestures)), which has to be subclassed by clients to provide concrete reactions to the visual changes.
 
 * * * * *
 
@@ -121,13 +121,13 @@ The `VisualChangeListener` is realized as an abstract class (similar to the [[Ge
 
 -   **package: org.eclipse.gef.fx.nodes**
 
-The [[Nodes|FX#nodes]] package provides
+The [Nodes](FX#nodes) package provides
 
--   an adaptation of an [[org.eclipse.gef.geometry.planar.IGeometry|Geometry#igeometry-icurve-ishape-imultishape]] to [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html): [[GeometryNode|FX#geometrynode]].
--   a connection abstraction that is based on [[IAnchor|FX#ianchor-abstractanchor-anchorkey]]: [[Connection|FX#connection]] as well as related abstractions ([[IConnectionRouter|FX#iconnectionrouter-straightrouter-orthogonalrouter]] and [[IConnectionInterpolator|FX#iconnectioninterpolator-polylineinterpolator-polybezierinterpolator]]).
--   a visual to display an image which is overlayed by another image on mouse hover: [[HoverOverlayImageView|FX#hoveroverlayimageview]].
--   a custom infinite canvas implementation: [[InfiniteCanvas|FX#infinitecanvas]].
--   utilities (picking nodes, querying the pointer location, transformations): [[NodeUtils|FX#nodeutils]], [[CursorUtils|FX#cursorutils]], [[ Geometry2Shape, Shape2Geometry|FX#geometry2shape-shape2geometry]].
+-   an adaptation of an [org.eclipse.gef.geometry.planar.IGeometry](Geometry#igeometry-icurve-ishape-imultishape) to [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html): [GeometryNode](FX#geometrynode).
+-   a connection abstraction that is based on [IAnchor](FX#ianchor-abstractanchor-anchorkey): [Connection](FX#connection) as well as related abstractions ([IConnectionRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter) and [IConnectionInterpolator](FX#iconnectioninterpolator-polylineinterpolator-polybezierinterpolator)).
+-   a visual to display an image which is overlayed by another image on mouse hover: [HoverOverlayImageView](FX#hoveroverlayimageview).
+-   a custom infinite canvas implementation: [InfiniteCanvas](FX#infinitecanvas).
+-   utilities (picking nodes, querying the pointer location, transformations): [NodeUtils](FX#nodeutils), [CursorUtils](FX#cursorutils), [Geometry2Shape, Shape2Geometry](FX#geometry2shape-shape2geometry).
 
 ![](GEF4-FX-nodes.png "GEF4-FX-nodes.png")
 
@@ -135,7 +135,7 @@ The [[Nodes|FX#nodes]] package provides
 
 #### GeometryNode
 
-The `GeometryNode` is a specific [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) that is capable of displaying an [[org.eclipse.gef.geometry.planar.IGeometry|Geometry#igeometry-icurve-ishape-imultishape]]. In contrast to a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Shape.html) its resizable.
+The `GeometryNode` is a specific [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) that is capable of displaying an [org.eclipse.gef.geometry.planar.IGeometry](Geometry#igeometry-icurve-ishape-imultishape). In contrast to a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Shape.html) its resizable.
 
 ~~~~ {.java}
   GeometryNode<RoundedRectangle> n = new GeometryNode<>();
@@ -171,7 +171,7 @@ The `HoverOverlayImageView` displays a <i>base image</i>, for which a mouse hove
 
 #### Connection
 
-The `Connection` is an implementation of a connection with two endpoints and an arbitrary number of way-/control-points. One of the endpoints is referred to as the <i>start point</i>, the other one is referred to as the <i>end point</i>. The positions for endpoints and waypoints are computed using anchors, i.e. an `Connection` provides one [[AnchorKey|FX#ianchor-abstractanchor-anchorkey]] per point and manages one [[IAnchor|FX#ianchor-abstractanchor-anchorkey]] per point. However, the API also allows directly specifying coordinates for each point, in which case a [[StaticAnchor|FX#staticanchor]] is created internally.
+The `Connection` is an implementation of a connection with two endpoints and an arbitrary number of way-/control-points. One of the endpoints is referred to as the <i>start point</i>, the other one is referred to as the <i>end point</i>. The positions for endpoints and waypoints are computed using anchors, i.e. an `Connection` provides one [AnchorKey](FX#ianchor-abstractanchor-anchorkey) per point and manages one [IAnchor](FX#ianchor-abstractanchor-anchorkey) per point. However, the API also allows directly specifying coordinates for each point, in which case a [StaticAnchor](FX#staticanchor) is created internally.
 
 A `Connection` can have a <i>start decoration</i> and an <i>end decoration</i> which are displayed at the start point, or end point, respectively. Decorations can be used to display an arrow at one end of a connection, for example.
 
@@ -181,7 +181,7 @@ An `IConnectionRouter` receives the coordinates of all points of the connection 
 
 #### IConnectionInterpolator, PolylineInterpolator, PolyBezierInterpolator
 
-A `Connection` manages a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) (a [[GeometryNode|FX#geometrynode]] by default), which is referred to as the <i>curve node</i>. The updating of the curve node based on the curve's points is delegated to an `IConnectionInterpolator`. It is also responsible for placing the curve's decorations as well as for clipping the decorations. Currently two interpolators are provided: 1) the `PolylineInterpolator` and 2) the `PolyBezierInterpolator`. The first one computes a [[org.eclipse.gef.geometry.planar.Polyline|Geometry#polyline]] (only straight line segments) from the given points while the second one computes a [[org.eclipse.gef.geometry.planar.PolyBezier|Geometry#polybezier]] (consecutive Bezier curves with smooth continuity) from the given points.
+A `Connection` manages a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) (a [GeometryNode](FX#geometrynode) by default), which is referred to as the <i>curve node</i>. The updating of the curve node based on the curve's points is delegated to an `IConnectionInterpolator`. It is also responsible for placing the curve's decorations as well as for clipping the decorations. Currently two interpolators are provided: 1) the `PolylineInterpolator` and 2) the `PolyBezierInterpolator`. The first one computes a [org.eclipse.gef.geometry.planar.Polyline](Geometry#polyline) (only straight line segments) from the given points while the second one computes a [org.eclipse.gef.geometry.planar.PolyBezier](Geometry#polybezier) (consecutive Bezier curves with smooth continuity) from the given points.
 
 #### NodeUtils
 
@@ -193,14 +193,14 @@ The `CursorUtils` provides utility functions related to cursors. It can be used 
 
 #### Geometry2Shape, Shape2Geometry
 
-The `Geometry2Shape` and `Shape2Geometry` utility classes provide utilities to infer [[Geometry|Geometry]] abstractions from a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/javafx/scene/shape/Shape.html) and vice versa.
+The `Geometry2Shape` and `Shape2Geometry` utility classes provide utilities to infer [Geometry](Geometry) abstractions from a [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/javafx/scene/shape/Shape.html) and vice versa.
 
 * * * * *
 
 FX.SWT
 ------
 
-The **[[FX.SWT|FX#fxswt]]** module of [[FX|FX]] provides enhanced support for integrating JavaFX with SWT.
+The **[FX.SWT](FX#fxswt)** module of [FX](FX) provides enhanced support for integrating JavaFX with SWT.
 
 * * * * *
 
@@ -208,7 +208,7 @@ The **[[FX.SWT|FX#fxswt]]** module of [[FX|FX]] provides enhanced support for in
 
 -   **package: org.eclipse.gef.fx.swt.canvas**
 
-The [[Canvas|FX#canvas]] package provides a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), adding support for various JavaFX/SWT integration functionality.
+The [Canvas](FX#canvas) package provides a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), adding support for various JavaFX/SWT integration functionality.
 
 ![](GEF4-FX-SWT-canvas.png "GEF4-FX-SWT-canvas.png")
 
@@ -226,17 +226,17 @@ The `IFXCanvasFactory` handles the construction of an [javafx.embed.swt.FXCanvas
 
 -   **package: org.eclipse.gef.fx.swt.controls**
 
-The [[Controls|FX#controls]] package provides a counterpart to the JavaFX/SWT integration, i.e. embedding SWT Controls into a JavaFX scene graph.
+The [Controls](FX#controls) package provides a counterpart to the JavaFX/SWT integration, i.e. embedding SWT Controls into a JavaFX scene graph.
 
 ![](GEF4-FX-SWT-controls.png "GEF4-FX-SWT-controls.png")
 
 #### FXControlAdapter
 
-The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) and allows to embed an SWT Control into a JavaFX scene graph. The control will automatically be re-created using an [[IControlFactory|FX#icontrolfactory]] whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
+The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) and allows to embed an SWT Control into a JavaFX scene graph. The control will automatically be re-created using an [IControlFactory](FX#icontrolfactory) whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
 
 #### IControlFactory
 
-An `IControlFactory` is responsible for creating an SWT Control (for an [[FXControlAdapter|FX#fxcontroladapter]]).
+An `IControlFactory` is responsible for creating an SWT Control (for an [FXControlAdapter](FX#fxcontroladapter)).
 
 #### FXColorPicker, FXSimpleLinearGradientPicker, FXAdvancedLinearGradientPicker
 
@@ -260,38 +260,38 @@ The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allo
 
 -   **package: org.eclipse.gef.fx.ui.gestures**
 
-The [[Gestures|FX#fxswt:gestures]] package provides support for the conversion of SWT GestureEvent (touch events) to corresponding JavaFX events when embedding a JavaFX scene graph into an SWT application (via [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html)).
+The [Gestures](FX#fxswt:gestures) package provides support for the conversion of SWT GestureEvent (touch events) to corresponding JavaFX events when embedding a JavaFX scene graph into an SWT application (via [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html)).
 
 ![](GEF4-FX-SWT-gestures.png "GEF4-FX-SWT-gestures.png")
 
 #### SWTToFXGestureConverter
 
-The `SWTToFXGestureConverter` can be used to register listeners on an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) for an automatic conversion of SWT GestureEvents to corresponding JavaFX events ([javafx.scene.input.RotateEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/RotateEvent.html), [javafx.scene.input.ScrollEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ScrollEvent.html), [javafx.scene.input.SwipeEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/SwipeEvent.html), [javafx.scene.input.ZoomEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ZoomEvent.html)). It is internally used by [[FXCanvasEx|FX#fxcanvasex]] to transfer gesture events from SWT to JavaFX.
+The `SWTToFXGestureConverter` can be used to register listeners on an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) for an automatic conversion of SWT GestureEvents to corresponding JavaFX events ([javafx.scene.input.RotateEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/RotateEvent.html), [javafx.scene.input.ScrollEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ScrollEvent.html), [javafx.scene.input.SwipeEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/SwipeEvent.html), [javafx.scene.input.ZoomEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ZoomEvent.html)). It is internally used by [FXCanvasEx](FX#fxcanvasex) to transfer gesture events from SWT to JavaFX.
 
 * * * * *
 
 FX.JFace
 --------
 
-The **[[FX.JFace|FX#fxjface]]** module of [[FX|FX]] provides enhanced support for integrating JavaFX with JFace.
+The **[FX.JFace](FX#fxjface)** module of [FX](FX) provides enhanced support for integrating JavaFX with JFace.
 
 <div id="FX.JFace:Root">
 </div>
 ### {Root}
 
-The [[{Root}|FX#fxjface:root]] package provides cell editors and corresponding dialogs to specify JavaFX properties.
+The [{Root}](FX#fxjface:root) package provides cell editors and corresponding dialogs to specify JavaFX properties.
 
 ![](GEF4-FX-JFace-root.png "GEF4-FX-JFace-root.png")
 
 #### FXPaintCellEditor
 
-The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [[FXPaintSelectionDialog|FX#fxpaintselectiondialog]].
+The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [FXPaintSelectionDialog](FX#fxpaintselectiondialog).
 
 ![](GEF4-MVC-FX-UI-FXFillCellEditor-control.jpg "GEF4-MVC-FX-UI-FXFillCellEditor-control.jpg")
 
 #### FXPaintLabelProvider
 
-The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [[ FXPaintPropertyDescriptor|MVC#fxpaintpropertydescriptor]].
+The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [FXPaintPropertyDescriptor](MVC#fxpaintpropertydescriptor).
 
 ![](GEF4-FX-JFace-FXPaintLabelProvider-control.jpg "GEF4-FX-JFace-FXPaintLabelProvider-control.jpg")
 

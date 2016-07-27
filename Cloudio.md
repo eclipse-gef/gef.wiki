@@ -3,19 +3,9 @@
 Introduction
 ------------
 
-The <span style="color:#8A3572">[[Cloudio|Cloudio]]</span> component provides support for visualizing tag clouds within a dedicated SWT Canvas or JFace viewer. It is internally decomposed into the single **[[Cloudio.UI|Cloudio#cloudioui]]** module. There are also a couple of undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]] that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [[Cloudio User Guide|Cloudio-User-Guide]].
+The <span style="color:#8A3572">[Cloudio](Cloudio)</span> component provides support for visualizing tag clouds within a dedicated SWT Canvas or JFace viewer. It is internally decomposed into the single **[Cloudio.UI](Cloudio#cloudioui)** module. There are also a couple of undeployed [Cloudio UI Examples](Cloudio-Examples#examplesui-undeployed) that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [Cloudio User Guide](Cloudio-User-Guide).
 
-[[images/cloudio/components.cloudio.jpeg]]
-
-* * * * *
-
-Cloudio.UI
-----------
-
--   **feature: org.eclipse.gef.cloudio.ui**
--   **bundle: org.eclipse.gef.cloudio.ui**
-
-The [[Cloudio.UI|Cloudio#cloudioui]] module of [[Cloudio|Cloudio]] realizes the Tag cloud view end-user features, as outlined in the [[Cloudio User Guide|Cloudio-User-Guide]]. It does not provide any public API yet, but exposes its internal API (guarded by an x-friends directive).
+![](images/cloudio/components.cloudio.jpeg)
 
 * * * * *
 
@@ -25,7 +15,17 @@ Cloudio.UI
 -   **feature: org.eclipse.gef.cloudio.ui**
 -   **bundle: org.eclipse.gef.cloudio.ui**
 
-The [[Cloudio.UI|Cloudio#cloudioui]] module of [[Cloudio|Cloudio]] provides SWT- and JFace-based support for rendering tag clouds.
+The [Cloudio.UI](Cloudio#cloudioui) module of [Cloudio](Cloudio) realizes the Tag cloud view end-user features, as outlined in the [Cloudio User Guide](Cloudio-User-Guide). It does not provide any public API yet, but exposes its internal API (guarded by an x-friends directive).
+
+* * * * *
+
+Cloudio.UI
+----------
+
+-   **feature: org.eclipse.gef.cloudio.ui**
+-   **bundle: org.eclipse.gef.cloudio.ui**
+
+The [Cloudio.UI](Cloudio#cloudioui) module of [Cloudio](Cloudio) provides SWT- and JFace-based support for rendering tag clouds.
 
 * * * * *
 
@@ -35,7 +35,7 @@ The [[Cloudio.UI|Cloudio#cloudioui]] module of [[Cloudio|Cloudio]] provides SWT-
 
 -   **package: org.eclipse.gef.cloudio.internal.ui**
 
-The [[{Root}|Cloudio#cloudioui:root]] package provides an SWT widget ([[TagCloud|Cloudio#tagcloud-word]]) and a JFace viewer ([[TagCloudViewer|Cloudio#tagcloudviewer-icloudlabelprovider]]), which support rendering of word clouds.
+The [{Root}](Cloudio#cloudioui:root) package provides an SWT widget ([TagCloud](Cloudio#tagcloud-word)) and a JFace viewer ([TagCloudViewer](Cloudio#tagcloudviewer-icloudlabelprovider)), which support rendering of word clouds.
 
 #### TagCloud, Word
 
@@ -81,7 +81,7 @@ The result should look similar to this (String positions are assigned by random)
 
 #### TagCloudViewer, ICloudLabelProvider
 
-A `TagCloudViewer` is a special org.eclipse.jface.viewers.ContentViewer, that renders a tag cloud. It is internally based on a [[TagCloud|Cloudio#tagcloud-word]] and enhances the functionality of the tag cloud: it is possible to select and deselect elements by mouse click, to zoom in or out using the mouse wheel and to display tool tips on words. The [[TagCloudViewer|Cloudio#tagcloudviewer-icloudlabelprovider]] expects an org.eclipse.jface.viewers.IStructuredContentProvider and an `ICloudLabelProvider`. The words that are to be rendered in the [[TagCloud|Cloudio#tagcloud-word]] are inferred by queuing the `ICloudLabelProvider` for labels of the elements returned by the org.eclipse.jface.viewers.IStructuredContentProvider. The properties of the words (weight, color, font, angle) are retrieved via the `ICloudLabelProvider` for each word as well.
+A `TagCloudViewer` is a special org.eclipse.jface.viewers.ContentViewer, that renders a tag cloud. It is internally based on a [TagCloud](Cloudio#tagcloud-word) and enhances the functionality of the tag cloud: it is possible to select and deselect elements by mouse click, to zoom in or out using the mouse wheel and to display tool tips on words. The [TagCloudViewer](Cloudio#tagcloudviewer-icloudlabelprovider) expects an org.eclipse.jface.viewers.IStructuredContentProvider and an `ICloudLabelProvider`. The words that are to be rendered in the [TagCloud](Cloudio#tagcloud-word) are inferred by queuing the `ICloudLabelProvider` for labels of the elements returned by the org.eclipse.jface.viewers.IStructuredContentProvider. The properties of the words (weight, color, font, angle) are retrieved via the `ICloudLabelProvider` for each word as well.
 
 A `TagCloudViewer` can be used as follows:
 
@@ -219,11 +219,11 @@ The result will look similar to this:
 
 -   **package: org.eclipse.gef.cloudio.internal.ui.layout**
 
-The [[Layout|Cloudio#layout]] package provides the contract ([[ILayouter|Cloudio#ilayouter-defaultlayouter]]) for algorithms that perform placement of words during tag cloud generation, as well as a related default implementation ([[DefaultLayouter|Cloudio#ilayouter-defaultlayouter]]).
+The [Layout](Cloudio#layout) package provides the contract ([ILayouter](Cloudio#ilayouter-defaultlayouter)) for algorithms that perform placement of words during tag cloud generation, as well as a related default implementation ([DefaultLayouter](Cloudio#ilayouter-defaultlayouter)).
 
 #### ILayouter, DefaultLayouter
 
-An `ILayouter` is used by a [[TagCloud|Cloudio#tagcloud-word]] to compute the actual placement of words inside a given area. The `DefaultLayouter` places words similar to the algorithm used by [Wordle](http://www.wordle.net).
+An `ILayouter` is used by a [TagCloud](Cloudio#tagcloud-word) to compute the actual placement of words inside a given area. The `DefaultLayouter` places words similar to the algorithm used by [Wordle](http://www.wordle.net).
 
 * * * * *
 
@@ -231,7 +231,7 @@ An `ILayouter` is used by a [[TagCloud|Cloudio#tagcloud-word]] to compute the ac
 
 -   **package: org.eclipse.gef.cloudio.internal.ui.util**
 
-The [[Util|Cloudio#util]] package provides a two-dimensional tree structure to store non-overlapping rectangles ([[RectTree|Cloudio#recttree-rectnode-smallrect]]), a custom rectangle implementation ([[SmallRect|Cloudio#recttree-rectnode-smallrect]]) with short precision used by it (which will probably be replaced with [[org.eclipse.gef.geometry.planar.Rectangle|Geometry#rectangle]] in the future), and a [[CloudMatrix|Cloudio#cloudmatrix]], which represents a drawable area within a tag cloud through a [[RectTree|Cloudio#recttree-rectnode-smallrect]].
+The [Util](Cloudio#util) package provides a two-dimensional tree structure to store non-overlapping rectangles ([RectTree](Cloudio#recttree-rectnode-smallrect)), a custom rectangle implementation ([SmallRect](Cloudio#recttree-rectnode-smallrect)) with short precision used by it (which will probably be replaced with [org.eclipse.gef.geometry.planar.Rectangle](Geometry#rectangle) in the future), and a [CloudMatrix](Cloudio#cloudmatrix), which represents a drawable area within a tag cloud through a [RectTree](Cloudio#recttree-rectnode-smallrect).
 
 #### RectTree, RectNode, SmallRect
 
@@ -239,4 +239,4 @@ A `RectTree` is a two-dimensional tree structure to store non-overlapping rectan
 
 #### CloudMatrix
 
-A `CloudMatrix` represents the drawable area within a tag cloud (and information about which word is placed at which coordinate), internally based on a [[RectTree|Cloudio#recttree-rectnode-smallrect]].
+A `CloudMatrix` represents the drawable area within a tag cloud (and information about which word is placed at which coordinate), internally based on a [RectTree](Cloudio#recttree-rectnode-smallrect).
