@@ -503,7 +503,7 @@ double one = s.getSignedDistanceCW(new Vector3D(1.5, 2, 1));
 
 * * *
 
-### Convert.AWT
+### <a name="convertawt"></a>Convert.AWT
 
 -   **package: org.eclipse.gef.geometry.convert.awt**
 
@@ -539,7 +539,7 @@ The [Geometry.Convert.FX](Geometry#geometryconvertfx) module of [Geometry](Geome
 
 * * *
 
-### Convert.FX
+### <a name="convertfx"></a>Convert.FX
 
 -   **package: org.eclipse.gef.geometry.convert.fx**
 
@@ -574,7 +574,7 @@ The [Geometry.Convert.SWT](Geometry#geometryconvertswt) module of [Geometry](Geo
 
 * * *
 
-### Convert.SWT
+### <a name="convertswt"></a>Convert.SWT
 
 -   **package: org.eclipse.gef.geometry.convert.swt**
 

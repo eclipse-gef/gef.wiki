@@ -335,7 +335,7 @@ The former has been replaced by [Zest.FX](Zest#zestfx) and the latter by [Zest.F
 
 * * *
 
-### Migration from Zest 1.x Core to GEF Zest.FX
+### <a name="migration-from-zest-1x-core-to-gef4-zestfx"></a>Migration from Zest 1.x Core to GEF Zest.FX
 
 In comparison to the [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) Core API, which is based on SWT/Draw2d visualization and interweaves graph data, layout data, and visuals, [Zest.FX](Zest#zestfx) is based on [MVC](MVC) and maintains distinct object hierarchies for the graph data (content model), the layout data (layout model), and the visuals. As a result, in order to perform structural changes to the visualized graph, you cannot directly affect the visualization as in [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) Core, but instead modify the underlying graph model which will effect a content synchronization, i.e. update the visualization based on the content changes. Therefore, to transition from [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) Core to [Zest.FX](Zest#zestfx), you have to create/modify a [org.eclipse.gef.graph.Graph](Graph#graph-node-edge) where previously [org.eclipse.zest.core.widgets.Graph](http://help.eclipse.org/topic/org.eclipse.zest.doc.isv/reference/api/org/eclipse/zest/core/widgets/Graph.html), [org.eclipse.zest.core.widgets.GraphNode](http://help.eclipse.org/topic/org.eclipse.zest.doc.isv/reference/api/org/eclipse/zest/core/widgets/GraphNode.html), and [org.eclipse.zest.core.widgets.GraphConnection](http://help.eclipse.org/topic/org.eclipse.zest.doc.isv/reference/api/org/eclipse/zest/core/widgets/GraphConnection.html) were created/modified.
 
@@ -381,7 +381,7 @@ Nodes and edges can be marked as layout-irrelevant, meaning they will not get re
 
 * * *
 
-### Migration from Zest 1.x JFace to GEF Zest.FX.JFace
+### <a name="migration-from-zest-1x-jface-to-gef4-zestfxjface"></a>Migration from Zest 1.x JFace to GEF Zest.FX.JFace
 
 [Zest.FX.JFace](Zest#zestfxjface) consists of a [ZestContentViewer](Zest#zestcontentviewer) and related specializations of [org.eclipse.jface.viewers.IContentProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/IContentProvider.html) and [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html).
 

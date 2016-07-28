@@ -111,7 +111,7 @@ An adapter can thus now be registered and retrieved in various ways:
 
 To formalize support for notifying listeners about registration and unregistration of adapters, `IAdaptable` provides its adapters via an [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html) and an (unmodifiable) [javafx.beans.property.ReadOnlyMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapProperty.html).
 
-#### IAdaptable.Bound
+#### <a name="iadaptablebound"></a>IAdaptable.Bound
 
 To formalize that an adapter may need to obtain a back reference to an [IAdaptable](Common#iadaptable-adapterkey), the `IAdaptable.Bound` interface was introduced. If an adapter implements this interface, the adaptable at which the adapter is registered is responsible of providing a back reference to the adapter as follows:
 
@@ -163,7 +163,7 @@ An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementat
 
 * * *
 
-### Adapt.Inject
+### <a name="adaptinject"></a>Adapt.Inject
 
 -   **package: org.eclipse.gef.common.adapt.inject**
 
@@ -307,7 +307,7 @@ The `IAttributeCopier` is a general abstraction for a copier that can transfer/c
 
 * * *
 
-### Beans.Binding
+### <a name="beansbinding"></a>Beans.Binding
 
 -   **package: org.eclipse.gef.common.beans.binding**
 
@@ -319,7 +319,7 @@ The [Beans.Binding](Common#beansbinding) package provides binding implementation
 
 * * *
 
-### Beans.Property
+### <a name="beansproperty"></a>Beans.Property
 
 -   **package: org.eclipse.gef.common.beans.property**
 
@@ -333,7 +333,7 @@ A good overview about how to use the properties provided by [Beans.Property](Com
 
 * * *
 
-### Beans.Value
+### <a name="beansvalue"></a>Beans.Value
 
 -   **package: org.eclipse.gef.common.beans.value**
 
