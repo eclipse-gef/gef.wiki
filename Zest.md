@@ -95,7 +95,7 @@ The **layout** is based on the following attributes, which are associated with g
 
 The [Behaviors](Zest#behaviors) package contains specific [IBehavior](MVC#ibehavior-abstractbehavior) implementations for exchanging layout information ([AbstractLayoutBehavior](Zest#abstractlayoutbehavior-graphlayoutbehavior-nodelayoutbehavior-edgelayoutbehavior), [NodeLayoutBehavior](Zest#abstractlayoutbehavior-graphlayoutbehavior-nodelayoutbehavior-edgelayoutbehavior), [EdgeLayoutBehavior](Zest#abstractlayoutbehavior-graphlayoutbehavior-nodelayoutbehavior-edgelayoutbehavior)) and the hiding/showing of nodes and related edges ([AbstractHidingBehavior](Zest#abstracthidingbehavior-nodehidingbehavior-edgehidingbehavior-edgelabelhidingbehavior), [NodeHidingBehavior](Zest#abstracthidingbehavior-nodehidingbehavior-edgehidingbehavior-edgelabelhidingbehavior), [EdgeHidingBehavior](Zest#abstracthidingbehavior-nodehidingbehavior-edgehidingbehavior-edgelabelhidingbehavior), [EdgeLabelHidingBehavior](Zest#abstracthidingbehavior-nodehidingbehavior-edgehidingbehavior-edgelabelhidingbehavior)).
 
-![](GEF4-Zest-FX-behaviors.png "GEF4-Zest-FX-behaviors.png")
+![](images/zest/GEF-Zest-FX-behaviors.png "GEF4-Zest-FX-behaviors.png")
 
 #### AbstractLayoutBehavior, GraphLayoutBehavior, NodeLayoutBehavior, EdgeLayoutBehavior
 
@@ -113,7 +113,7 @@ The `NodeHidingBehavior`, `EdgeHidingBehavior`, and `EdgeLabelHidingBehavior` re
 
 The [Models](Zest#models) package provides viewer models to support hiding of nodes ([HidingModel](Zest#hidingmodel)) as well as semantic zooming ([NavigationModel](Zest#navigationmodel)).
 
-![](GEF4-Zest-FX-models.png "GEF4-Zest-FX-models.png")
+![](images/zest/GEF-Zest-FX-models.png "GEF4-Zest-FX-models.png")
 
 #### HidingModel
 
@@ -131,7 +131,7 @@ The `NavigationModel` is a viewer model needed to persist viewport configuration
 
 The [Operations](Zest#operations) package currently provides operations for the hiding (visible) and showing (invisible) nodes, as well as for navigating and manipulating of attributes.
 
-![](GEF4-Zest-FX-operations.png "GEF4-Zest-FX-operations.png")
+![](images/zest/GEF-Zest-FX-operations.png "GEF4-Zest-FX-operations.png")
 
 #### HideOperation, ShowHiddenNeighboursOperation
 
@@ -153,19 +153,19 @@ The `ChangeAttributesOperation` is a general operation used to change values of 
 
 The [Parts](Zest#parts) package provides a specific [org.eclipse.gef.mvc.fx.parts.FXRootPart](MVC#fxrootpart) which adds support for CSS styling.
 
-![](GEF4-Zest-FX-parts-root.png "GEF4-Zest-FX-parts-root.png")
+![](images/zest/GEF-Zest-FX-parts-root.png "GEF4-Zest-FX-parts-root.png")
 
 It furthermore provides specific [org.eclipse.gef.mvc.fx.parts.AbstractFXContentPart](MVC#abstractfxcontentpart) implementations ([GraphPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [NodeLabelPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [EdgePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), and [EdgeLabelPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory)) to control the visualizations of graphs, nodes, and edges.
 
-![](GEF4-Zest-FX-parts-contents.png "GEF4-Zest-FX-parts-contents.png")
+![](images/zest/GEF-Zest-FX-parts-contents.png "GEF4-Zest-FX-parts-contents.png")
 
 In addition, it provides specific [org.eclipse.gef.mvc.fx.parts.AbstractFXHandlePart](MVC#abstractfxhandlepart-abstractfxsegmenthandlepart-fxcirclesegmenthandlepart-fxrectanglesegmenthandlepart-fxsquaresegmenthandlepart) implementations ([HideHoverHandlePart](Zest#hidehoverhandlepart-showhiddenneighborshoverhandlepart-zestfxhoverhandlepartfactory) and [ShowHiddenNeighborsHoverHandlePart](Zest#hidehoverhandlepart-showhiddenneighborshoverhandlepart-zestfxhoverhandlepartfactory)) to realize hiding and showing of nodes via hover handles.
 
-![](GEF4-Zest-FX-parts-handles.png "GEF4-Zest-FX-parts-handles.png")
+![](images/zest/GEF-Zest-FX-parts-handles.png "GEF4-Zest-FX-parts-handles.png")
 
 There is also specific [AbstractFXFeedbackPart](MVC#abstractfxfeedbackpart-fxhoverfeedbackpart-fxselectionfeedbackpart-fxselectionlinkfeedbackpart) implementation ([HiddenNeighborsFeedbackPart](Zest#hiddenneighborsfeedbackpart)) to indicate feedback for hidden nodes.
 
-![](GEF4-Zest-FX-parts-feedback.png "GEF4-Zest-FX-parts-feedback.png")
+![](images/zest/GEF-Zest-FX-parts-feedback.png "GEF4-Zest-FX-parts-feedback.png")
 
 #### ZestFxRootPart
 
@@ -209,7 +209,7 @@ The ` ZestFxSelectionHandlePartFactory` is a specific handle part factory that d
 
 The [Policies](Zest#policies) package contains specific [IPolicy](MVC#ipolicy-abstractpolicy) implementations for hiding/showing of nodes ([HideNodePolicy](Zest#hidepolicy-showhiddenneighborspolicy-hideontypepolicy-showhiddenneighborsontypepolicy-hidefirstanchorageonclickpolicy-showhiddenneighborsoffirstanchorageonclickpolicy), [HideOnTypePolicy](Zest#hidepolicy-showhiddenneighborspolicy-hideontypepolicy-showhiddenneighborsontypepolicy-hidefirstanchorageonclickpolicy-showhiddenneighborsoffirstanchorageonclickpolicy), [ShowHiddenNeighborsOnTypePolicy](Zest#hidepolicy-showhiddenneighborspolicy-hideontypepolicy-showhiddenneighborsontypepolicy-hidefirstanchorageonclickpolicy-showhiddenneighborsoffirstanchorageonclickpolicy), [HideFirstAnchorageOnClickPolicy](Zest#hidepolicy-showhiddenneighborspolicy-hideontypepolicy-showhiddenneighborsontypepolicy-hidefirstanchorageonclickpolicy-showhiddenneighborsoffirstanchorageonclickpolicy), and [ShowHiddenNeighborsOfFirstAnchorageOnClickPolicy](Zest#hidepolicy-showhiddenneighborspolicy-hideontypepolicy-showhiddenneighborsontypepolicy-hidefirstanchorageonclickpolicy-showhiddenneighborsoffirstanchorageonclickpolicy)), dragging external labels ([TransformLabelPolicy](Zest#transformlabelpolicy-translateselectedandrelocatelabelsondragpolicy), [TranslateSelectedAndRelocateLabelsOnDragPolicy](Zest#transformlabelpolicy-translateselectedandrelocatelabelsondragpolicy)), and navigating nested graphs via double click ([SemanticZoomPolicy](Zest#semanticzoompolicy-opennestedgraphondoubleclickpolicy-openparentgraphondoubleclickpolicy), [OpenNestedGraphOnDoubleClickPolicy](Zest#semanticzoompolicy-opennestedgraphondoubleclickpolicy-openparentgraphondoubleclickpolicy), [OpenParentGraphOnDoubleClickPolicy](Zest#semanticzoompolicy-opennestedgraphondoubleclickpolicy-openparentgraphondoubleclickpolicy)).
 
-![](GEF4-Zest-FX-policies.png "GEF4-Zest-FX-policies.png")
+![](images/zest/GEF-Zest-FX-policies.png "GEF4-Zest-FX-policies.png")
 
 #### HidePolicy, ShowHiddenNeighborsPolicy, HideOnTypePolicy, ShowHiddenNeighborsOnTypePolicy, HideFirstAnchorageOnClickPolicy, ShowHiddenNeighborsOfFirstAnchorageOnClickPolicy
 
@@ -233,7 +233,7 @@ The `OpenNestedGraphOnDoubleClickPolicy` and `OpenParentGraphOnDoubleClickPolicy
 
 The [Providers](Zest#providers) package contains a specific anchor provider for [NodeParts](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory).
 
-![](GEF4-Zest-FX-providers.png "GEF4-Zest-FX-providers.png")
+![](images/zest/GEF-Zest-FX-providers.png "GEF4-Zest-FX-providers.png")
 
 #### NodePartAnchorProvider
 
@@ -259,7 +259,7 @@ The [Zest.FX.JFace](Zest#zestfxjface) module of [Zest](Zest) provides a JFace-ba
 
 The [Root](Zest#zestfxjface:root) package provides a specific [org.eclipse.jface.viewers.ContentViewer](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ContentViewer.html) ([ZestContentViewer](Zest#zestcontentviewer)), related content ([IGraphContentProvider](Zest#igraphcontentprovider), and attribute ([IGraphAttributesProvider](Zest#igraphattributesprovider)) providers.
 
-![](GEF4-Zest-FX-JFace-root.png "GEF4-Zest-FX-JFace-root.png")
+![](images/zest/GEF-Zest-FX-JFace-root.png "GEF4-Zest-FX-JFace-root.png")
 
 #### ZestContentViewer
 
@@ -299,7 +299,7 @@ The [Zest.FX.UI](Zest#zestfxui) module of [Zest](Zest) contains Eclipse Workbenc
 
 The [{Root}](Zest#zestfxui:root) package provides a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) ([ZestFxUiModule](Zest#zestfxuimodule)) with bindings related to the Eclipse UI Workbench integration of [Zest.FX](Zest#zestfx).
 
-![](GEF4-Zest-FX-UI-root.png "GEF4-Zest-FX-UI-root.png")
+![](images/zest/GEF-Zest-FX-UI-root.png "GEF4-Zest-FX-UI-root.png")
 
 #### ZestFxUiModule
 
@@ -313,7 +313,7 @@ The `ZestFxUiModule` extends [org.eclipse.gef.mvc.ui.MvcUiModule](MVC#mvcuimodul
 
 The [Parts](Zest#zestfxui:parts) package provides an Eclipse [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) ([ZestFxUiView](Zest#zestfxuiview)) for visualizing graph models.
 
-![](GEF4-Zest-FX-UI-parts.png "GEF4-Zest-FX-UI-parts.png")
+![](images/zest/GEF-Zest-FX-UI-parts.png "GEF4-Zest-FX-UI-parts.png")
 
 #### ZestFxUiView
 

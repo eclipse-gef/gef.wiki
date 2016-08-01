@@ -22,7 +22,7 @@ The **[FX](FX#fx)** module of [FX](FX) provides enhancements for JavaFX, which c
 
 The [{Root}](FX#fx:root) package only provides the bundle activator, [FxBundle](FX#fxbundle).
 
-![](GEF4-FX-root.png "GEF4-FX-root.png")
+![](images/fx/GEF-FX-root.png "GEF4-FX-root.png")
 
 #### FxBundle
 
@@ -36,7 +36,7 @@ The `FxBundle` is the bundle activator.
 
 The [Anchors](FX#anchors) package provides a visual anchor abstraction ([IAnchor](FX#ianchor-abstractanchor-anchorkey)), a related abstract base implementation ([AbstractAnchor](FX#ianchor-abstractanchor-anchorkey)), as well as concrete anchor implementations ([StaticAnchor](FX#staticanchor), [DynamicAnchor](FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy)) to manage dynamic positioning of visuals in dependence of others.
 
-![](GEF4-FX-anchors.png "GEF4-FX-anchors.png")
+![](images/fx/GEF-FX-anchors.png "GEF4-FX-anchors.png")
 
 #### IAnchor, AbstractAnchor, AnchorKey
 
@@ -54,7 +54,7 @@ The `StaticAnchor` is, conceivably, the most simple anchor implementation. It pr
 
 The `DynamicAnchor` support calculation of 'dynamic' positions for anchored visuals, delegating the calculation to a respective `IComputationStrategy`, which can be exchanged.
 
-![](GEF4-FX-anchors-chopbox.png "GEF4-FX-anchors-chopbox.png")
+![](images/fx/GEF-FX-anchors-chopbox.png "GEF4-FX-anchors-chopbox.png")
 
 The `IComputationStrategy`'s position computation can be based on an arbitrary number of `Parameter`s, which may either depend on the anchorage visual (static) or on the anchored visual (dynamic). These parameters are maintained by the `DynamicAnchor` and need to be provided by clients. As they are implemented as object properties, their values may simply by provided through JavaFX bindings:
 
@@ -81,7 +81,7 @@ There are three concrete computation strategies, which may be used in different 
 
 The [Gestures](FX#gestures) package provides abstractions to compose related atomic JavaFX events into gestures, i.e. [AbstractMouseDragGesture](FX#abstractmousedraggesture), [AbstractPinchSpreadGesture](FX#abstractpinchspreadgesture), [AbstractRotateGesture](FX#abstractrotategesture), and [AbstractScrollGesture](FX#abstractscrollgesture). A gesture is implemented as an abstract class, with different abstract methods for the various parts of the gesture, i.e. `press()`, `drag()`, and `release()` in the case of an [AbstractMouseDragGesture](FX#abstractmousedraggesture). Besides, every gesture provides a `setScene()` method to register/unregister JavaFX event listeners.
 
-![](GEF4-FX-gestures.png "GEF4-FX-gestures.png")
+![](images/fx/GEF-FX-gestures.png "GEF4-FX-gestures.png")
 
 #### AbstractMouseDragGesture
 
@@ -107,7 +107,7 @@ This `AbstractScrollGesture` reports scroll events.
 
 The [Listeners](FX#listeners) package provides a [VisualChangeListener](FX#visualchangelistener), which can be used to recognize visual changes of one observed [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) visual relative to an observer visual.
 
-![](GEF4-FX-listeners.png "GEF4-FX-listeners.png")
+![](images/fx/GEF-FX-listeners.png "GEF4-FX-listeners.png")
 
 #### VisualChangeListener
 
@@ -129,9 +129,9 @@ The [Nodes](FX#nodes) package provides
 -   a custom infinite canvas implementation: [InfiniteCanvas](FX#infinitecanvas).
 -   utilities (picking nodes, querying the pointer location, transformations): [NodeUtils](FX#nodeutils), [CursorUtils](FX#cursorutils), [Geometry2Shape, Shape2Geometry](FX#geometry2shape-shape2geometry).
 
-![](GEF4-FX-nodes.png "GEF4-FX-nodes.png")
+![](images/fx/GEF-FX-nodes.png "GEF4-FX-nodes.png")
 
-![](GEF4-FX-nodes-connection.png "GEF4-FX-nodes-connection.png")
+![](images/fx/GEF-FX-nodes-connection.png "GEF4-FX-nodes-connection.png")
 
 #### GeometryNode
 
@@ -210,7 +210,7 @@ The **[FX.SWT](FX#fxswt)** module of [FX](FX) provides enhanced support for inte
 
 The [Canvas](FX#canvas) package provides a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), adding support for various JavaFX/SWT integration functionality.
 
-![](GEF4-FX-SWT-canvas.png "GEF4-FX-SWT-canvas.png")
+![](images/fx/GEF-FX-SWT-canvas.png "GEF4-FX-SWT-canvas.png")
 
 #### FXCanvasEx
 
@@ -228,7 +228,7 @@ The `IFXCanvasFactory` handles the construction of an [javafx.embed.swt.FXCanvas
 
 The [Controls](FX#controls) package provides a counterpart to the JavaFX/SWT integration, i.e. embedding SWT Controls into a JavaFX scene graph.
 
-![](GEF4-FX-SWT-controls.png "GEF4-FX-SWT-controls.png")
+![](images/fx/GEF-FX-SWT-controls.png "GEF4-FX-SWT-controls.png")
 
 #### FXControlAdapter
 
@@ -262,7 +262,7 @@ The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allo
 
 The [Gestures](FX#fxswt:gestures) package provides support for the conversion of SWT GestureEvent (touch events) to corresponding JavaFX events when embedding a JavaFX scene graph into an SWT application (via [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html)).
 
-![](GEF4-FX-SWT-gestures.png "GEF4-FX-SWT-gestures.png")
+![](images/fx/GEF-FX-SWT-gestures.png "GEF4-FX-SWT-gestures.png")
 
 #### SWTToFXGestureConverter
 
@@ -281,7 +281,7 @@ The **[FX.JFace](FX#fxjface)** module of [FX](FX) provides enhanced support for 
 
 The [{Root}](FX#fxjface:root) package provides cell editors and corresponding dialogs to specify JavaFX properties.
 
-![](GEF4-FX-JFace-root.png "GEF4-FX-JFace-root.png")
+![](images/fx/GEF-FX-JFace-root.png "GEF4-FX-JFace-root.png")
 
 #### FXPaintCellEditor
 
@@ -299,6 +299,6 @@ The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http:/
 
 The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
-![](GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
+![](images/fx/GEF-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF4-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
 
 * * *

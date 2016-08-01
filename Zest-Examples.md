@@ -38,13 +38,13 @@ The examples provided by [Examples](Zest-Examples#examples-undeployed) demonstra
 
 -   **class [org.eclipse.gef.zest.examples.CustomNodeExample](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.zest.examples/src/org/eclipse/gef/zest/examples/CustomNodeExample.java)**
 
-![](GEF4-Zest-Examples-CustomNodeExample.png "GEF4-Zest-Examples-CustomNodeExample.png")
+![](images/zest-examples/GEF-Zest-Examples-CustomNodeExample.png "GEF4-Zest-Examples-CustomNodeExample.png")
 
 #### SimpleExample
 
 -   **class [org.eclipse.gef.zest.examples.SimpleExample](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.zest.examples/src/org/eclipse/gef/zest/examples/SimpleExample.java)**
 
-![](GEF4-Zest-Examples-SimpleExample.png "GEF4-Zest-Examples-SimpleExample.png")
+![](images/zest-examples/GEF-Zest-Examples-SimpleExample.png "GEF4-Zest-Examples-SimpleExample.png")
 
 * * *
 
@@ -61,7 +61,7 @@ The examples provided by [Examples.JFace](Zest-Examples#examplesjface-undeployed
 
 The `JFaceColorsExample` demonstrate how an [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html) implementing [org.eclipse.jface.viewers.IColorProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/IColorProvider.html) can be used to set foreground and background colors.
 
-![](GEF4-Zest-Examples-UI-JFaceColorsExample.png "GEF4-Zest-Examples-UI-JFaceColorsExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceColorsExample.png "GEF4-Zest-Examples-UI-JFaceColorsExample.png")
 
 #### JFaceCustomNodeExample
 
@@ -69,7 +69,7 @@ The `JFaceColorsExample` demonstrate how an [org.eclipse.jface.viewers.ILabelPro
 
 The `JFaceCustomNodeExample` demonstrates how a custom visual can be provided by exchanging the [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory) and [ZestFxContentPartFactory](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory).
 
-![](GEF4-Zest-Examples-UI-JFaceCustomNodeExample.png "GEF4-Zest-Examples-UI-JFaceCustomNodeExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceCustomNodeExample.png "GEF4-Zest-Examples-UI-JFaceCustomNodeExample.png")
 
 #### JFaceEdgeDecorationExample
 
@@ -77,7 +77,7 @@ The `JFaceCustomNodeExample` demonstrates how a custom visual can be provided by
 
 The `JFaceEdgeDecorationExample` demonstrates how an [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html) implementing [IGraphAttributesProvider](Zest#igraphattributesprovider) can be used to provide decorations for edges.
 
-![](GEF4-Zest-Examples-UI-JFaceEdgeDecorationExample.png "GEF4-Zest-Examples-UI-JFaceEdgeDecorationExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceEdgeDecorationExample.png "GEF4-Zest-Examples-UI-JFaceEdgeDecorationExample.png")
 
 #### JFaceEdgeRouterExample
 
@@ -85,7 +85,7 @@ The `JFaceEdgeDecorationExample` demonstrates how an [org.eclipse.jface.viewers.
 
 The `JFaceEdgeRouterExample` demonstrates how an [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html) implementing [IGraphAttributesProvider](Zest#igraphattributesprovider) can be used to change the connection router of edges.
 
-![](GEF4-Zest-Examples-UI-JFaceEdgeRouterExample.png "GEF4-Zest-Examples-UI-JFaceEdgeRouterExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceEdgeRouterExample.png "GEF4-Zest-Examples-UI-JFaceEdgeRouterExample.png")
 
 #### JFaceFontsExample
 
@@ -93,7 +93,7 @@ The `JFaceEdgeRouterExample` demonstrates how an [org.eclipse.jface.viewers.ILab
 
 The `JFaceFontsExample` demonstrates how an [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html) implementing [org.eclipse.jface.viewers.IFontProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/IFontProvider.html) can be used to change the label font of nodes.
 
-![](GEF4-Zest-Examples-UI-JFaceFontsExample.png "GEF4-Zest-Examples-UI-JFaceFontsExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceFontsExample.png "GEF4-Zest-Examples-UI-JFaceFontsExample.png")
 
 #### JFaceNestingExample
 
@@ -101,7 +101,7 @@ The `JFaceFontsExample` demonstrates how an [org.eclipse.jface.viewers.ILabelPro
 
 The `JFaceNestingExample` demonstrates how an [org.eclipse.jface.viewers.IContentProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/IContentProvider.html) implementing [IGraphContentProvider](Zest#igraphcontentprovider) can provide nested graphs.
 
-![](GEF4-Zest-Examples-UI-JFaceNestingExample.png "GEF4-Zest-Examples-UI-JFaceNestingExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceNestingExample.png "GEF4-Zest-Examples-UI-JFaceNestingExample.png")
 
 #### JFaceSimpleExample
 
@@ -109,7 +109,7 @@ The `JFaceNestingExample` demonstrates how an [org.eclipse.jface.viewers.IConten
 
 The `JFaceSimpleExample` demonstrates the basic usage of a [ZestContentViewer](Zest#zestcontentviewer).
 
-![](GEF4-Zest-Examples-UI-JFaceSimpleExample.png "GEF4-Zest-Examples-UI-JFaceSimpleExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceSimpleExample.png "GEF4-Zest-Examples-UI-JFaceSimpleExample.png")
 
 #### JFaceTooltipExample
 
@@ -117,4 +117,4 @@ The `JFaceSimpleExample` demonstrates the basic usage of a [ZestContentViewer](Z
 
 The `JFaceTooltipExample` demonstrates how an [org.eclipse.jface.viewers.ILabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/ILabelProvider.html) implementing [org.eclipse.jface.viewers.IToolTipProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/IToolTipProvider.html) can be used to provide tooltips for nodes.
 
-![](GEF4-Zest-Examples-UI-JFaceTooltipExample.png "GEF4-Zest-Examples-UI-JFaceTooltipExample.png")
+![](images/zest-examples/GEF-Zest-Examples-UI-JFaceTooltipExample.png "GEF4-Zest-Examples-UI-JFaceTooltipExample.png")
