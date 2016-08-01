@@ -165,9 +165,9 @@ The `InfiniteCanvas` determines <i>scrollable bounds</i> and <i>content bounds</
 
 The `HoverOverlayImageView` displays a <i>base image</i>, for which a mouse hover effect is realized that displays an <i>overlay image</i> instead of the base image during hovering. Transitioning from one image to the other is done by gradually changing the opacities of both images. In the given example, the base image is the grey X and the overlay image is the red X.
 
-![Base image (grey X)|104px](GEF4-FX-imageviewhoveroverlay-001.png "Base image (grey X)|104px")
+![Base image (grey X)|104px](images/fx/GEF-FX-imageviewhoveroverlay-001.png "Base image (grey X)|104px")
 
-![Overlayed image (red X)|104px](GEF4-FX-imageviewhoveroverlay-002.png "Overlayed image (red X)|104px")
+![Overlayed image (red X)|104px](images/fx/GEF-FX-imageviewhoveroverlay-002.png "Overlayed image (red X)|104px")
 
 #### Connection
 

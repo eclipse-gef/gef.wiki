@@ -189,13 +189,13 @@ The `NodePart` and `EdgePart` assign the following JavaFX CSS classes to its vis
 
 The ` HideHoverHandlePart ` and ` ShowHiddenNeighborsHoverHandlePart ` are complementary [org.eclipse.gef.mvc.fx.parts.AbstractFXSegmentHandlePart](MVC#abstractfxhandlepart-abstractfxsegmenthandlepart-fxcirclesegmenthandlepart-fxrectanglesegmenthandlepart-fxsquaresegmenthandlepart) implementations that are used as hover handles. Being anchored on a respective [NodeParts](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), they react to mouse clicks to perform hiding or showing of nodes.
 
-![Hover handles for hide/show](GEF4Zest-HidingHoverHandles.png "Hover handles for hide/show")
+![Hover handles for hide/show](images/zest/GEFZest-HidingHoverHandles.png "Hover handles for hide/show")
 
 #### HiddenNeighborsFeedbackPart
 
 The ` HiddenNeighborsFeedbackPart ` is a specific [org.eclipse.gef.mvc.fx.parts.AbstractFXFeedbackPart](MVC#abstractfxfeedbackpart-fxhoverfeedbackpart-fxselectionfeedbackpart-fxselectionlinkfeedbackpart) that indicates the number of hidden neighbor nodes via a circle decoration (with a number label).
 
-![Feedback for hidden neighbor nodes](GEF4Zest-HiddenNeighborsFeedback.png "Feedback for hidden neighbor nodes")
+![Feedback for hidden neighbor nodes](images/zest/GEFZest-HiddenNeighborsFeedback.png "Feedback for hidden neighbor nodes")
 
 #### ZestFxSelectionHandlePartFactory
 
