@@ -25,7 +25,7 @@ The [Graph](Graph#graph) module of [Graph](Graph) provides the single [{Root}](G
 
 The [{Root}](Graph#graph:root) package provides a simple graph model and a support class to copy/merge such models.
 
-![](images/graph/GEFGraph-model.png "GEF4Graph-model.png")
+![](images/graph/GEFGraph-model.png "GEFGraph-model.png")
 
 #### Graph, Node, Edge
 

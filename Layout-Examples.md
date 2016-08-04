@@ -12,7 +12,7 @@ The examples provided by [Examples](Layout-Examples#examples-undeployed) demonst
 
 The `CustomLayoutExample` demonstrates how a custom [ILayoutAlgorithm](Layout#ilayoutalgorithm) can be realized.
 
-![](images/layout-examples/GEF-Layout-Examples-CustomLayoutExample.png "GEF4-Layout-Examples-CustomLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-CustomLayoutExample.png "GEF-Layout-Examples-CustomLayoutExample.png")
 
 #### FilterLayoutExample
 
@@ -20,7 +20,7 @@ The `CustomLayoutExample` demonstrates how a custom [ILayoutAlgorithm](Layout#il
 
 The `FilterLayoutExample` demonstrates usage of an [ILayoutFilter](Layout#ilayoutfilter).
 
-![](images/layout-examples/GEF-Layout-Examples-FilterLayoutExample.png "GEF4-Layout-Examples-FilterLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-FilterLayoutExample.png "GEF-Layout-Examples-FilterLayoutExample.png")
 
 #### FullyMeshedLayoutExample
 
@@ -28,7 +28,7 @@ The `FilterLayoutExample` demonstrates usage of an [ILayoutFilter](Layout#ilayou
 
 The `FullyMeshedLayoutExample` demonstrates how the [RadialLayoutAlgorithm](Layout#radiallayoutalgorithm) re-layouts when adding nodes.
 
-![](images/layout-examples/GEF-Layout-Examples-FullyMeshedLayoutExample.png "GEF4-Layout-Examples-FullyMeshedLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-FullyMeshedLayoutExample.png "GEF-Layout-Examples-FullyMeshedLayoutExample.png")
 
 #### RadialLayoutExample
 
@@ -36,7 +36,7 @@ The `FullyMeshedLayoutExample` demonstrates how the [RadialLayoutAlgorithm](Layo
 
 The `RadialLayoutExample` demonstrates the [RadialLayoutAlgorithm](Layout#radiallayoutalgorithm).
 
-![](images/layout-examples/GEF-Layout-Examples-RadialLayoutExample.png "GEF4-Layout-Examples-RadialLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-RadialLayoutExample.png "GEF-Layout-Examples-RadialLayoutExample.png")
 
 #### SpringLayoutExample
 
@@ -44,7 +44,7 @@ The `RadialLayoutExample` demonstrates the [RadialLayoutAlgorithm](Layout#radial
 
 The `SpringLayoutProgressExample` demonstrates the [SpringLayoutAlgorithm](Layout#springlayoutalgorithm).
 
-![](images/layout-examples/GEF-Layout-Examples-SpringLayoutExample.png "GEF4-Layout-Examples-SpringLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-SpringLayoutExample.png "GEF-Layout-Examples-SpringLayoutExample.png")
 
 #### SpringLayoutProgressExample
 
@@ -52,7 +52,7 @@ The `SpringLayoutProgressExample` demonstrates the [SpringLayoutAlgorithm](Layou
 
 The `SpringLayoutProgressExample` demonstrates how the [SpringLayoutAlgorithm](Layout#springlayoutalgorithm) internally computes its layout in succeeding steps.
 
-![](images/layout-examples/GEF-Layout-Examples-SpringLayoutProgressExample.png "GEF4-Layout-Examples-SpringLayoutProgressExample.png")
+![](images/layout-examples/GEF-Layout-Examples-SpringLayoutProgressExample.png "GEF-Layout-Examples-SpringLayoutProgressExample.png")
 
 #### SugiyamaLayoutExample
 
@@ -60,4 +60,4 @@ The `SpringLayoutProgressExample` demonstrates how the [SpringLayoutAlgorithm](L
 
 The `SugiyamaLayoutExample` demonstrates the [SugiyamaLayoutAlgorithm](Layout#sugiyamalayoutalgorithm).
 
-![](images/layout-examples/GEF-Layout-Examples-SugiyamaLayoutExample.png "GEF4-Layout-Examples-SugiyamaLayoutExample.png")
+![](images/layout-examples/GEF-Layout-Examples-SugiyamaLayoutExample.png "GEF-Layout-Examples-SugiyamaLayoutExample.png")

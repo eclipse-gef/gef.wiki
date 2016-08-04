@@ -77,7 +77,7 @@ public static void main(String [] args) {
 
 The result should look similar to this (String positions are assigned by random):
 
-![](Zest_cloudio_snippet1.png "Zest_cloudio_snippet1.png")
+![](images/cloudio/Zest_cloudio_snippet1.png "Zest_cloudio_snippet1.png")
 
 #### TagCloudViewer, ICloudLabelProvider
 
@@ -211,7 +211,7 @@ A `TagCloudViewer` can be used as follows:
 
 The result will look similar to this:
 
-![](Zest_cloudio_snippet2.png "Zest_cloudio_snippet2.png")
+![](images/cloudio/Zest_cloudio_snippet2.png "Zest_cloudio_snippet2.png")
 
 * * *
 

@@ -12,7 +12,7 @@ The examples provided by [Examples.UI](Cloudio-Examples#examplesui-undeployed) d
 
 The `TagCloudSnippet` demonstrates the usage of [TagCloud](Cloudio#tagcloud-word).
 
-![](images/cloudio-examples/GEF-Cloudio-UI-Examples-TagCloudSnippet.png "GEF4-Cloudio-UI-Examples-TagCloudSnippet.png")
+![](images/cloudio-examples/GEF-Cloudio-UI-Examples-TagCloudSnippet.png "GEF-Cloudio-UI-Examples-TagCloudSnippet.png")
 
 #### TagCloudViewerSnippet
 
@@ -20,4 +20,4 @@ The `TagCloudSnippet` demonstrates the usage of [TagCloud](Cloudio#tagcloud-word
 
 The `TagCloudViewerSnippet` demonstrates the usage of [TagCloudViewer](Cloudio#tagcloudviewer-icloudlabelprovider).
 
-![](images/cloudio-examples/GEF-Cloudio-UI-Examples-TagCloudViewerSnippet.png "GEF4-Cloudio-UI-Examples-TagCloudViewerSnippet.png")
+![](images/cloudio-examples/GEF-Cloudio-UI-Examples-TagCloudViewerSnippet.png "GEF-Cloudio-UI-Examples-TagCloudViewerSnippet.png")

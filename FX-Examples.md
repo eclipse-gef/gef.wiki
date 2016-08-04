@@ -12,7 +12,7 @@ The examples provided by [Examples](FX-Examples#examples-undeployed) demonstrate
 
 The `ConnectionSnippet` demonstrates the usage of [Connection](FX#connection), including different [IConnectionRouters](FX#iconnectionrouter-straightrouter-orthogonalrouter), as well as of [GeometryNode](FX#geometrynode).
 
-![](images/fx-examples/GEF-FX-Examples-ConnectionSnippet.png "GEF4-FX-Examples-ConnectionSnippet.png")
+![](images/fx-examples/GEF-FX-Examples-ConnectionSnippet.png "GEF-FX-Examples-ConnectionSnippet.png")
 
 #### DynamicAnchorShapeSnippet
 
@@ -20,7 +20,7 @@ The `ConnectionSnippet` demonstrates the usage of [Connection](FX#connection), i
 
 The ` DynamicAnchorShapeSnippet ` visualizes the point computation of [DynamicAnchor](FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy) for the different [javafx.scene.shape.Shape](http://docs.oracle.com/javafx/2/api/javafx/scene/shape/Shape.html) implementations.
 
-![](images/fx-examples/GEF-FX-Examples-DynamicAnchorShapeSnippet.png "GEF4-FX-Examples-DynamicAnchorShapeSnippet.png")
+![](images/fx-examples/GEF-FX-Examples-DynamicAnchorShapeSnippet.png "GEF-FX-Examples-DynamicAnchorShapeSnippet.png")
 
 #### GeometryNodeSnippet
 
@@ -28,7 +28,7 @@ The ` DynamicAnchorShapeSnippet ` visualizes the point computation of [DynamicAn
 
 The `GeometryNodeSnippet` demonstrates usage of [GeometryNode](FX#geometrynode).
 
-![](images/fx-examples/GEF-FX-Examples-FXGeometryNodeSnippet.png "GEF4-FX-Examples-FXGeometryNodeSnippet.png")
+![](images/fx-examples/GEF-FX-Examples-FXGeometryNodeSnippet.png "GEF-FX-Examples-FXGeometryNodeSnippet.png")
 
 #### MouseDragSnippet
 
@@ -36,7 +36,7 @@ The `GeometryNodeSnippet` demonstrates usage of [GeometryNode](FX#geometrynode).
 
 The `MouseDragSnippet` demonstrates the usage of [IAnchor](FX#ianchor).
 
-![](images/fx-examples/GEF-FX-Examples-FXMouseDragSnippet.png "GEF4-FX-Examples-FXMouseDragSnippet.png")
+![](images/fx-examples/GEF-FX-Examples-FXMouseDragSnippet.png "GEF-FX-Examples-FXMouseDragSnippet.png")
 
 * * *
 
@@ -53,7 +53,7 @@ The examples provided by [Examples.SWT](FX-Examples#examplesswt-undeployed) demo
 
 The `ButtonFXControlAdapterSnippet` demonstrates the usage of [FXControlAdapter](FX#fxcontroladapter).
 
-![](images/fx-examples/GEF-FX-UI-Examples-ButtonFXControlAdapterSnippet.png "GEF4-FX-UI-Examples-ButtonFXControlAdapterSnippet.png")
+![](images/fx-examples/GEF-FX-UI-Examples-ButtonFXControlAdapterSnippet.png "GEF-FX-UI-Examples-ButtonFXControlAdapterSnippet.png")
 
 #### ChangeCursor
 
@@ -61,7 +61,7 @@ The `ButtonFXControlAdapterSnippet` demonstrates the usage of [FXControlAdapter]
 
 The `ChangeCurser` demonstrates how JavaFX cursors can be manipulated.
 
-![](images/fx-examples/GEF-FX-UI-Examples-ChangeCursor.png "GEF4-FX-UI-Examples-ChangeCursor.png")
+![](images/fx-examples/GEF-FX-UI-Examples-ChangeCursor.png "GEF-FX-UI-Examples-ChangeCursor.png")
 
 #### StyledTextFXControlAdapterSnippet
 
@@ -69,7 +69,7 @@ The `ChangeCurser` demonstrates how JavaFX cursors can be manipulated.
 
 The `StyledTextFXControlAdapterSnippet` demonstrates the usage of [FXControlAdapter](FX#fxcontroladapter).
 
-![](images/fx-examples/GEF-FX-UI-Examples-StyledTextFXControlAdapterSnippet.png "GEF4-FX-UI-Examples-StyledTextFXControlAdapterSnippet.png")
+![](images/fx-examples/GEF-FX-UI-Examples-StyledTextFXControlAdapterSnippet.png "GEF-FX-UI-Examples-StyledTextFXControlAdapterSnippet.png")
 
 #### SwtToFXGestureConversionDemo
 
@@ -77,4 +77,4 @@ The `StyledTextFXControlAdapterSnippet` demonstrates the usage of [FXControlAdap
 
 The `SwtToFXGestureConversionDemo` demonstrates the usage of [SwtToFXGestureConverter](FX#swttofxgestureconverter).
 
-![](images/fx-examples/GEF-FX-UI-Examples-SwtToFXGestureConversionDemo.png "GEF4-FX-UI-Examples-SwtToFXGestureConversionDemo.png")
+![](images/fx-examples/GEF-FX-UI-Examples-SwtToFXGestureConversionDemo.png "GEF-FX-UI-Examples-SwtToFXGestureConversionDemo.png")

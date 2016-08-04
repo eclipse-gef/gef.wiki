@@ -27,7 +27,7 @@ The [Layout](Layout#layout) module of [Layout](Layout) provides abstractions and
 
 The [{Root}](Layout#layout:root) package provides support for automatic layout. Automatic layout is performed by [ILayoutAlgorithm](Layout#ilayoutalgorithm) implementations. Each [ILayoutAlgorithm](Layout#ilayoutalgorithm) is bound to a [LayoutContext](Layout#layoutcontext), which provides all necessary information about *what* is to be layouted and *how*. The *what* is described in terms of a [Graph](Graph) input model. An [ILayoutFilter](Layout#ilayoutfilter) can be used to sort out those graph elements that are (currently) not of relevance for layouting. Details about the *what* can be inferred from *properties* ([LayoutProperties](Layout#layoutproperties)) that can be attributed to all layout abstractions. These can also be used to influence *how* the layout algorithm performs the layout.
 
-![](images/layout/GEF-Layout-layout.png "GEF4-Layout-layout.png")
+![](images/layout/GEF-Layout-layout.png "GEF-Layout-layout.png")
 
 #### ILayoutAlgorithm
 
@@ -125,15 +125,15 @@ public static void main(String[] args) {
 
 The [Algorithms](Layout#algorithms) package provides different implementations of concrete layout algorithms. There are a couple of simple algorithms that arrange nodes in a grid ([GridLayoutAlgorithm](Layout#gridlayoutalgorithm)), a single column or row ([BoxLayoutAlgorithm](Layout#boxlayoutalgorithm)), or which simply prevent overlapping of nodes ([HorizontalShiftLayoutAlgorithm](Layout#horizontalshiftlayoutalgorithm)).
 
-![](images/layout/GEF-Layout-algorithms-simple.png "GEF4-Layout-algorithms-simple.png")
+![](images/layout/GEF-Layout-algorithms-simple.png "GEF-Layout-algorithms-simple.png")
 
 There are also tree-based algorithms that arrange nodes in a classical ([TreeLayoutAlgorithm](Layout#treelayoutalgorithm)) or radial tree ([RadialLayoutAlgorithm](Layout#radiallayoutalgorithm)), as well as a dedicated algorithm that optimizes folding and unfolding of sub-trees based on the available size ([SpaceTreeLayoutAlgorithm](Layout#spacetreelayoutalgorithm)).
 
-![](images/layout/GEF-Layout-algorithms-treebased.png "GEF4-Layout-algorithms-treebased.png")
+![](images/layout/GEF-Layout-algorithms-treebased.png "GEF-Layout-algorithms-treebased.png")
 
 Last, there is the implementation ([SugiyamaLayoutAlgorithm](Layout#sugiyamalayoutalgorithm)) of a rank-based algorithm as published by Kozo Sugiyama, Shojiro Tagawa, and Mitsuhiko Toda in their paper about [Methods for Visual Understanding of Hierarchical System Structures](http://ieeexplore.ieee.org/xpl/abstractAuthors.jsp?arnumber=4308636).
 
-![](images/layout/GEF-Layout-algorithms-sugiyama.png "GEF4-Layout-algorithms-sugiyama.png")
+![](images/layout/GEF-Layout-algorithms-sugiyama.png "GEF-Layout-algorithms-sugiyama.png")
 
 #### GridLayoutAlgorithm
 
@@ -145,7 +145,7 @@ A `BoxLayoutAlgorithm` is a simple layout algorithm that places all elements in 
 
 #### SpringLayoutAlgorithm
 
-![](images/layout/GEF-Layout-spring.png "GEF4-Layout-spring.png")
+![](images/layout/GEF-Layout-spring.png "GEF-Layout-spring.png")
 
 #### HorizontalShiftLayoutAlgorithm
 
@@ -155,25 +155,25 @@ A `HorizontalShiftLayoutAlgorithm` is a simple layout algorithm that shifts over
 
 The `TreeLayoutAlgorithm` is a simple algorithm to arrange nodes in a layered, tree-like layout.
 
-![](Zest-tree-layout-dag.png "Zest-tree-layout-dag.png")
+![](images/layout/Zest-tree-layout-dag.png "Zest-tree-layout-dag.png")
 
 #### RadialLayoutAlgorithm
 
 The `RadialLayoutAlgorithm` lays out a tree in a circular fashion, where the roots are located in the center.
 
-![](images/layout/GEF-Layout-radial.png "GEF4-Layout-radial.png")
+![](images/layout/GEF-Layout-radial.png "GEF-Layout-radial.png")
 
 #### SpaceTreeLayoutAlgorithm
 
 The `SpaceTreeLayoutAlgorithm` keeps track of node positions all the time, always trying to form a nice tree structure. This means movement of nodes with the mouse is somehow restricted (you can move a node within its current layer, but only if it doesn't cause nodes to be pushed out of the graph area.
 
-![](Zest-tree-layout-spacetree.png "Zest-tree-layout-spacetree.png")
+![](images/layout/Zest-tree-layout-spacetree.png "Zest-tree-layout-spacetree.png")
 
 #### SugiyamaLayoutAlgorithm
 
 The `SugiyamaLayoutAlgorithm` lays out nodes in ranks. Its an implementation of the algorithm published by Kozo Sugiyama, Shojiro Tagawa, and Mitsuhiko Today in their paper about [Methods for Visual Understanding of Hierarchical System Structures](http://ieeexplore.ieee.org/xpl/abstractAuthors.jsp?arnumber=4308636).
 
-![](images/layout/GEF-Layout-sugiyama.png "GEF4-Layout-sugiyama.png")
+![](images/layout/GEF-Layout-sugiyama.png "GEF-Layout-sugiyama.png")
 
 * * *
 

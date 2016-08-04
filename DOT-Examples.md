@@ -22,6 +22,6 @@ The `DotExportExample` demonstrates how a [Graph](Graph#graph-node-edge) with [D
 
 -   **class [org.eclipse.gef.dot.examples.DotLayoutExample](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.dot.examples/src/org/eclipse/gef/dot/examples/DotLayoutExample.java)**
 
-![](DotLayoutExample.png "DotLayoutExample.png")
+![](images/dot-examples/DotLayoutExample.png "DotLayoutExample.png")
 
 The `DotLayoutExample` is [Zest](Zest)-based example that demonstrates how the DOT native executable can be used to layout a [Graph](Graph#graph) using [DotImport](DOT#dotimport), [DotExport](DOT#dotexport), [DotExecutableUtils](DOT#dotexecutableutils), and [DotAttributes](DOT#dotattributes).
