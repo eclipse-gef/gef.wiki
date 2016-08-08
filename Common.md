@@ -169,11 +169,11 @@ An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementat
 
 The [Adapt.Inject](Common#adaptinject) package contains [Google Guice](https://github.com/google/guice)-based support for injecting adapters into an [IAdaptable](Common#iadaptable-adapterkey). That is, if an [IAdaptable](Common#iadaptable-adapterkey) implementation provides an @InjectAdapters annotation on its <T> setAdapter(TypeToken<T>, T, String) method, and if corresponding adapter (map) bindings qualified with an @AdapterMap annotation are provided within a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), adapter instances can automatically be injected into instances of the [IAdaptable](Common#iadaptable-adapterkey). It needs to be pointed out that respective adapter (map) bindings are evaluated polymorphically, i.e. a concrete adaptable will also be injected with all adapters that registered for super types of it.
 
-![](images/common/GEF-Common-inject-adaptermap.png "GEF-Common-inject-adaptermap.png")
+![](images/common/GEF-Common-adapt-inject-adaptermap.png "GEF-Common-adapt-inject-adaptermap.png")
 
 In addition to basic injection support for adapters, the package also provides support for scoping all objects that are injected in the (transitive) context of an [IAdaptable](Common#iadaptable-adapterkey) by means of a dedicated [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) ([AdaptableScope](Common#adaptablescope-adaptablescopes)).
 
-![](images/common/GEF-Common-inject-adaptablescopes.png "GEF-Common-inject-adaptablescopes.png")
+![](images/common/GEF-Common-adapt-inject-adaptablescopes.png "GEF-Common-inject-adaptablescopes.png")
 
 #### AdapterInjectionSupport, AdaptableTypeListener, AdapterInjector
 
