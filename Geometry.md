@@ -430,7 +430,7 @@ gc.fillPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT
 
 The [Euclidean](Geometry#euclidean) package provides core abstractions ([Vector](Geometry#vector), [Straight](Geometry#straight), and [Angle](Geometry#angle)) to support calculations within 2-dimensional Euclidean space.
 
-![Angle, Vector, and Straight](images/geometry/GEFGeometry-euclidean-overview.png "Angle, Vector, and Straight")
+![Angle, Vector, and Straight](images/geometry/GEFGeometry-euclidean.png "Angle, Vector, and Straight")
 
 #### Angle
 
@@ -468,7 +468,7 @@ Straight diagonal = new Straight(new Vector(1, 1), new Vector(1, 1)); // exactly
 
 The [Projective](Geometry#projective) package provides classes ([Vector3D](Geometry#vector3d), [Straight3D](Geometry#straight3d)) to represent euclidean elements in the projective plane.
 
-![Vector3D and Straight3D](images/geometry/GEFGeometry-projective-overview.png "Vector3D and Straight3D")
+![Vector3D and Straight3D](images/geometry/GEFGeometry-projective.png "Vector3D and Straight3D")
 
 Projective geometry is an interesting perspective to (planar) geometry. A point and a line can both be represented by a (x, y, z) triple. And, in fact, people speak of the duality between points and lines, because for any relation between points and lines, the inverse relation holds if you substitute point by line and vice versa. To retain the semantic distinction of points and lines, both concepts are separated in the [Vector3D](Geometry#vector3d) and [Straight3D](Geometry#straight3d) classes. You may wonder why 2-dimensional objects are specified by three components. This is the case, because a planar projective point is really a three dimensional euclidean line, that passes through the origin of the three dimensional coordinate system. The x, y, and z values are the components of the direction vector of that line. Similarly, a planar projective line is really a three dimensional euclidean plane, that contains the origin of the three dimensional coordinate system. The x, y, and z components specify that plane's normal vector. Notice that the z = 1 plane is considered to be the 2-dimensional plane. Therefore, a [Vector3D](Geometry#vector3d) with the components (x, y, z) represents a [Point](Geometry#point) with components (x/z, y/z).
 
@@ -509,7 +509,7 @@ double one = s.getSignedDistanceCW(new Vector3D(1.5, 2, 1));
 
 The [Convert.AWT](Geometry#convertawt) package contains helper classes to transfer data from AWT/Geometry to one another.
 
-![AWT/Geometry conversions](images/geometry/GEFGeometry-conversions-AWT.png "AWT/Geometry conversions")
+![AWT/Geometry conversions](images/geometry/GEFGeometry-convert-awt.png "AWT/Geometry conversions")
 
 #### Geometry2AWT
 
@@ -545,7 +545,7 @@ The [Geometry.Convert.FX](Geometry#geometryconvertfx) module of [Geometry](Geome
 
 The [Convert.FX](Geometry#convertfx) package contains helper classes to transfer data from JavaFX/Geometry to one another.
 
-![JavaFX/Geometry conversions](images/geometry/GEFGeometry-conversions-FX.png "JavaFX/Geometry conversions")
+![JavaFX/Geometry conversions](images/geometry/GEFGeometry-convert-fx.png "JavaFX/Geometry conversions")
 
 #### Geometry2JavaFX
 
@@ -580,7 +580,7 @@ The [Geometry.Convert.SWT](Geometry#geometryconvertswt) module of [Geometry](Geo
 
 The [Convert.SWT](Geometry#convertswt) package contains helper classes to transfer data from SWT/Geometry to one another and from SWT/AWT to one another.
 
-![SWT/Geometry conversions](images/geometry/GEFGeometry-conversions-SWT.png "SWT/Geometry conversions")
+![SWT/Geometry conversions](images/geometry/GEFGeometry-convert-swt.png "SWT/Geometry conversions")
 
 #### Geometry2SWT
 
