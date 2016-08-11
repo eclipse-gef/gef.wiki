@@ -1,8 +1,8 @@
-The [Eclipse Graphical Editing Framework (GEF)](https://github.com/eclipse/gef#eclipse-graphical-editing-framework-gef) provides framework components to create rich graphical Java client applications, integrated with the Eclipse Workbench UI or standalone, as well as Eclipse-integrated end-user tools. 
+This wiki provides the [user documentation](#user-documentation) for the end-user tools, as well as the [developer documentation](#developer-documentation) for the different framework components offered by the [Eclipse Graphical Editing Framework (GEF)](https://github.com/eclipse/gef). You may also consult the [Further Reading](#further-reading) section if you are interested in the evolution and future plans of this project.
 
-The user documentation for the provided end-user tools can be accessed via the [User Documentation](#user-documentation) section, while the developer documentation for the different framework components can be accessed via the [Developer Documentation](#developer-documentation) section. 
+For a general introduction and guidelines about how to install the end-user tools or how to get started with the framework components, please refer to the [README](https://github.com/eclipse/gef#eclipse-graphical-editing-framework-gef) first. 
 
-You may also consult the [Further Reading](#further-reading) section for further additional information.
+<sub>The documentation for the legacy components [Draw2d 3.x](https://www.eclipse.org/gef/draw2d/index.php), [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), and [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) are located in the [eclipse/gef-legacy wiki](https://github.com/eclipse/gef-legacy/wiki).</sub>
 
 User Documentation
 ------------------
