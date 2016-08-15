@@ -16,7 +16,7 @@ The *DOT Editor* is registered for \*.dot files within the Eclipse Workbench UI.
 
 The editor validates the currently edited .dot file on the fly and issues warnings/errors e.g in case of using deprecated/invalid dot language elements:
 
-![](images/dot-user-guide/dot_editor_warning_detection.png "dot_editor_warning_detection.png") ![](images/dot-user-guide/dot_editor_error_detection.png "dot_editor_error_detection.png")
+![](images/dot-user-guide/Dot_editor_warning_detection.png "Dot_editor_warning_detection.png") ![](images/dot-user-guide/Dot_editor_error_detection.png "Dot_editor_error_detection.png")
 
 The editor also provides a *Sync Graphviz Export* option (toggle button in the toolbar; using the default Graphviz icon), which - if enabled - automatically stores an image file (.pdf, .png, ...) representing the saved state of the edited .dot file to the directory containing the .dot file, and opens it with the associated external image viewer, if one is available. In this example, the export looks like this:
 
@@ -48,12 +48,12 @@ For instance, consider a file with the .dot extension, containing the following 
 
 Loading it in the view will result either in the following representation on the left side in **'native mode**' (when the dot executable is configured, it is used for layouting), or in the following representation on the right side in **'emulated mode**' (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
 
-![](images/dot-user-guide/DOT Graph view native.jpg "DOT Graph view native.jpg") ![](images/dot-user-guide/DOT Graph view emulated.jpg "DOT Graph view emulated.jpg")
+![](images/dot-user-guide/DOT_Graph_view_native.jpg.png "DOT Graph view native") ![](images/dot-user-guide/DOT_Graph_view_emulated.jpg.png "DOT Graph view emulated")
 
 The view can be linked with the *DOT Editor* to visualize the saved state of the currently edited .dot file through the 'Link with DOT Editor' toggle button in the view's toolbar:
 
-![](images/dot-user-guide/tree_native.png "tree_native.png")
+![](images/dot-user-guide/Tree_native.png "tree_native.png")
 
 It can further be used to display embedded DOT in other files, e.g. [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markup](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
 
-![](images/dot-user-guide/embedded_emulated.png "embedded_emulated.png")
+![](images/dot-user-guide/Embedded_emulated.png "embedded_emulated.png")
