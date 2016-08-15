@@ -42,7 +42,7 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
 
 -   [[Zest (Zest.FX / Zest.FX.JFace / Zest.FX.UI)|Zest]] - Provides support for visualization of [[Graph|Graph]]-based models, integrating automated layout based on [[Layout|Layout]]. Internally built on [[FX|FX]] and [[MVC|MVC]].
   
-   [[images/idea.png]] Usage of API is demonstrated by a bundled [[Zest Graph Example|Zest Graph Example]], which is available as a standalone application and an Eclipse Workbench UI integrated view, as well as undeployed [[Zest Examples|Zest Examples]] and [[Zest JFace Examples|Zest JFace Examples]].
+   [[images/idea.png]] Usage of API is demonstrated by a bundled [[Zest Graph Example|Zest-Examples#graph-example-standalone-eclipse-ui]], which is available as a standalone application and an Eclipse Workbench UI integrated view, as well as undeployed [[Zest Examples|Zest-Examples#examples-undeployed]] and [[Zest JFace Examples|Zest-Examples#examplesjface-undeployed]].
 
 -   [[DOT (DOT / DOT.UI)|DOT]] - Provides a basic [GraphViz](http://www.graphviz.org) [DOT](http://www.graphviz.org/content/dot-language)-Editor (Xtext) as well as a [[Zest|Zest]]-based [DOT](http://www.graphviz.org/content/dot-language)-visualization.
   
