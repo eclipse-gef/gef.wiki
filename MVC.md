@@ -877,11 +877,6 @@ The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org
 
 The `DeleteActionHandler` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
-MVC.FX.UI
----------
-
-The **[MVC.FX.UI](MVC#mvcfxui)** module of [FX](FX) provides enhanced support for integrating with the Eclipse UI.
-
 ### Properties
 
 -   **package: org.eclipse.gef.mvc.fx.ui.properties**
