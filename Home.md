@@ -28,7 +28,7 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
   
    [[images/idea.png]] Usage of API is demonstrated by undeployed [[FX Examples|FX Examples]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
 
--   [[Graph|Graph]] - Provides a simply, UI-independent data-model (Graph, Node, Edge) for representing directed graphs. Is used as data model by [[DOT|DOT]] and underlying visualization-model for [[Zest|Zest]].
+-   [[Graph|Graph]] - Provides a simple, UI-independent data-model (Graph, Node, Edge) for representing directed graphs. It is used as the data model for [[DOT|DOT]] and the underlying visualization-model for [[Zest|Zest]].
   
    [[images/idea.png]] Usage of API is demonstrated by undeployed [[Graph Examples|Graph Examples]].
 
@@ -44,11 +44,11 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
   
    [[images/idea.png]] Usage of API is demonstrated by a bundled [[Zest Graph Example|Zest-Examples#graph-example-standalone-eclipse-ui]], which is available as a standalone application and an Eclipse Workbench UI integrated view, as well as undeployed [[Zest Examples|Zest-Examples#examples-undeployed]] and [[Zest JFace Examples|Zest-Examples#examplesjface-undeployed]].
 
--   [[DOT (DOT / DOT.UI)|DOT]] - Provides a basic [GraphViz](http://www.graphviz.org) [DOT](http://www.graphviz.org/content/dot-language)-Editor (Xtext) as well as a [[Zest|Zest]]-based [DOT](http://www.graphviz.org/content/dot-language)-visualization.
+-   [[DOT (DOT / DOT.UI)|DOT]] - Provides a basic [Graphviz](http://www.graphviz.org) [DOT](http://www.graphviz.org/content/dot-language)-Editor (Xtext) as well as a [[Zest|Zest]]-based [DOT](http://www.graphviz.org/content/dot-language)-visualization.
   
    [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[DOT Examples|DOT Examples]].
 
--   [[Cloudio (Coudio.UI)|Cloudio]] - Provides support for visualizing tag clouds. Is based on SWT/JFace, integrated in the Eclipse UI, and will (at least for now) not be ported to JavaFX.
+-   [[Cloudio (Coudio.UI)|Cloudio]] - Provides support for visualizing tag clouds. It is based on SWT/JFace, integrated in the Eclipse UI, and will (at least for now) not be ported to JavaFX.
   
    [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]].
 
