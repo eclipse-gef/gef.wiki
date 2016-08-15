@@ -57,7 +57,8 @@ The screenshot below represents the [Tag Cloud View](Cloudio-User-Guide#tag-clou
 
 **Scale:** allows the user to set the scaling factor that are used to visualize the differences (to determine the "drawing weight" of each words) on the tag cloud. The predefined values are "linear" (the differences are spreaded evenly among the word weights) and "logarithmic" (the differences are spreaded logaritmically among the word weights). The following two screenshots represent the differences between the logaritmic and the linear scale settings, respectively.
 
-![](images/cloudio-user-guide/GEF_TagCloud_12_scale_logaritmic.png "GEF_TagCloud_12_scale_logaritmic.png") ![](images/cloudio-user-guide/GEF_TagCloud_13_scale_linear.png "GEF_TagCloud_13_scale_linear.png")
+<img src="images/cloudio-user-guide/GEF_TagCloud_12_scale_logaritmic.png" alt="GEF_TagCloud_12_scale_logaritmic.png" width="150" />
+<img src="images/cloudio-user-guide/GEF_TagCloud_13_scale_linear.png" alt="GEF_TagCloud_13_scale_linear.png" width="150" />
 
 **X Axis Variation:** allows the user to set the percentage of the x axis variation. By default, searching for free space is started in the center of the available area. By increasing this value the start point will be moved on the x axis.
 
