@@ -24,4 +24,4 @@ The `DotExportExample` demonstrates how a [Graph](Graph#graph-node-edge) with [D
 
 ![](images/dot-examples/DotLayoutExample.png "DotLayoutExample.png")
 
-The `DotLayoutExample` is [Zest](Zest)-based example that demonstrates how the DOT native executable can be used to layout a [Graph](Graph#graph) using [DotImport](DOT#dotimport), [DotExport](DOT#dotexport), [DotExecutableUtils](DOT#dotexecutableutils), and [DotAttributes](DOT#dotattributes).
+The `DotLayoutExample` is a [Zest](Zest)-based example that demonstrates how the DOT native executable can be used to layout a [Graph](Graph#graph) using [DotImport](DOT#dotimport), [DotExport](DOT#dotexport), [DotExecutableUtils](DOT#dotexecutableutils), and [DotAttributes](DOT#dotattributes).
