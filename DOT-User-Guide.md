@@ -20,7 +20,7 @@ The editor validates the currently edited .dot file on the fly and issues warnin
 
 The editor also provides a *Sync Graphviz Export* option (toggle button in the toolbar; using the default Graphviz icon), which - if enabled - automatically stores an image file (.pdf, .png, ...) representing the saved state of the edited .dot file to the directory containing the .dot file, and opens it with the associated external image viewer, if one is available. In this example, the export looks like this:
 
-![](images/dot-user-guide/DotZestM2Rendered.png "DotZestM2Rendered.png")
+<img src="images/dot-user-guide/DotZestM2Rendered.png" alt="DotZestM2Rendered.png" width="250" />
 
 The export relies on executing the native Graphviz dot binary, which can be configured under 'Windows -\> Preferences -\> Dot -\> Graphviz' preference page. The following two screenshots represent the Graphviz preference page before/after the path to the dot executable is defined.
 
