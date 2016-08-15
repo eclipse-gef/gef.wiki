@@ -39,7 +39,7 @@ Besides, a [TranslateSelectedAndRelocateLabelsOnDragPolicy](Zest#transformlabelp
 
 The [{Root}](Zest#zestfx:root) package provides a [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) ([ZestFxModule](Zest#zestfxmodule)) with bindings, as well as a utility class ([ZestProperties](Zest#zestproperties)) to work with the visualization and layout attributes/properties recognized by [Zest](Zest).
 
-![](images/zest/GEF-Zest-FX-root.jpg.png "GEF-Zest-FX-root.jpg")
+![](images/zest/GEF-Zest-FX-root.png "GEF-Zest-FX-root.png")
 
 #### ZestFxModule
 
