@@ -32,19 +32,21 @@ The *DOT Graph View* ('Window -\> Show View -\> Other... -\> Visualization -\> D
 
 For instance, consider a file with the .dot extension, containing the following DOT graph definition:
 
-`digraph {`
-`    edge[dir="both"]`
-`    1;`
-`    2 [shape="diamond"];`
-`    3 `
-`    4 [shape="circle", xlabel="external node label"];`
-`    5 [shape=box, label="internal node label"];`
-`    1 -> 2 [style=dashed, headlabel="head label", taillabel="tail label"]`
-`    3 -> 2 [style=dotted, label="edge label"]`
-`    2 -> 4 [arrowtail="box"]`
-`    4 -> 5 [arrowhead="tee"]`
-`    2 -> 5 [arrowhead = "open", xlabel="external edge label"]`
-`}`
+~~~dot
+digraph {
+    edge[dir="both"]
+    1;
+    2 [shape="diamond"];
+    3 
+    4 [shape="circle", xlabel="external node label"];
+    5 [shape=box, label="internal node label"];
+    1 -> 2 [style=dashed, headlabel="head label", taillabel="tail label"]
+    3 -> 2 [style=dotted, label="edge label"]
+    2 -> 4 [arrowtail="box"]
+    4 -> 5 [arrowhead="tee"]
+    2 -> 5 [arrowhead = "open", xlabel="external edge label"]
+}
+~~~
 
 Loading it in the view will result either in the following representation on the left side in **'native mode**' (when the dot executable is configured, it is used for layouting), or in the following representation on the right side in **'emulated mode**' (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
 
