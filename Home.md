@@ -57,6 +57,7 @@ Further Reading
 
 Further information about the history and current plans, as well as on technical details can be inferred from the following presentations/articles/posts:
 
+-   [Alexander Nyßen (2016): GEF(4) Dot Oh Dot Oh, EclipseCon Europe, Ludwidgsburg, 2016](http://www.slideshare.net/AlexanderNyssen/gef4-dot-oh-dot-oh)
 -   [Alexander Nyßen (2016): GEF4 Common Collections and Properties - Guava goes FX, ANy's Argument (Blog)](http://nyssen.blogspot.de/2016/04/gef4-common-collections-and-properties.html)
 -   [Alexander Nyßen (2015): GEF4 - Sightseeing Mars, EclipseCon Europe, Ludwigsburg, 2015](http://de.slideshare.net/AlexanderNyssen/gef4-sightseeing-mars)
 -   [Alexander Nyßen (2015): GEF4 - Mission to Mars Accomplished!, ANy's Argument (Blog)](http://nyssen.blogspot.de/2015/06/gef4-mission-to-mars-accomplished.html)
