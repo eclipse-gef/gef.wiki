@@ -72,67 +72,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 #### DotExecutableUtils
 
-`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View'.
-
-In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample):
-
-~~~java
-@Override
-public void applyLayout(boolean clean) {
-  // convert a Graph with LayoutAttributes (input model to ILayoutAlgorithm) into one with DotAttributes, which can be
-  // exported to a DOT string; keep track of converted nodes (as a side-effect)
-  final Map<Node, String> nodesToNameMap = new HashMap<>();
-  IAttributeCopier layout2DotAttributesConverter = new IAttributeCopier() {
-    int nodeIndex = 0;
-
-    @Override
-    public void copy(IAttributeStore source, IAttributeStore target) {
-      if (source instanceof Node && target instanceof Node) {
-        // convert LayoutProperties#location to DotAttributes#pos (both refer to center locations)
-        Point location = LayoutProperties.getLocation((Node) source);
-        org.eclipse.gef.dot.internal.parser.point.Point posParsed = PointFactory.eINSTANCE.createPoint();
-        posParsed.setX(location.x);
-        posParsed.setY(location.y);
-        DotAttributes.setPosParsed((Node) target, posParsed);
-        // provide unique names and keep track of the mapped nodes
-        DotAttributes._setName((Node) target, Integer.toString(++nodeIndex));
-        nodesToNameMap.put((Node) source, DotAttributes._getName((Node) target));
-      }
-    }                   
-  };                     
-  Graph dotGraph = new GraphCopier(layout2DotAttributesConverter).copy(context.getGraph());
-
-  // set graph type
-  DotAttributes._setType(dotGraph, DotAttributes._TYPE__G__DIGRAPH);
-
-  // specify layout algorithm
-  DotAttributes.setLayout(dotGraph, Layout.CIRCO.toString());
-
-  // export the dot string and call the dot executable to add layout info to it.
-  DotExport dotExport = new DotExport();
-  String dot = dotExport.exportDot(dotGraph);
-  File tmpFile = DotFileUtils.write(dot);
-  String[] dotResult = DotExecutableUtils.executeDot(new File(dotExecutablePath), true, tmpFile, null, null);
-  if (!dotResult[1].isEmpty()) {
-    System.err.println(dotResult[1]);
-  }
-  tmpFile.delete();
-  Graph layoutedDotGraph = new DotImport().importDot(dotResult[0]);
-
-  // transfer the DOT provided position information back to the input Graph
-  for (Node target : context.getGraph().getNodes()) {
-    String nodeName = nodesToNameMap.get(target);
-    for (Node source : layoutedDotGraph.getNodes()) {
-      if (nodeName.equals(DotAttributes._getName(source))) {
-        // convert back DotAttributes#pos to LayoutProperties#location
-        org.eclipse.gef.dot.internal.parser.point.Point posParsed = DotAttributes.getPosParsed(source);
-        LayoutProperties.setLocation(target, new Point(posParsed.getX(), posParsed.getY()));
-        break;
-      }
-    }
-  }
-}
-~~~
+`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View'. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
 
 * * *
 
