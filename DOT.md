@@ -5,8 +5,8 @@ Introduction
 
 The <span style="color:#561D8E">[DOT](DOT)</span> component provides support for [Graphviz](http://www.graphviz.org/) [DOT](http://www.graphviz.org/doc/info/lang.html), in terms of
 
--   an Xtext-based .dot file editor
--   support for Graphviz-based generation of PDF-output for .dot files
+-   an Xtext-based *.dot file editor
+-   support for Graphviz-based generation of different image formats (such as PDF, PNG, ...) for *.dot files
 -   a [Zest](Zest)-based DOT Graph Viewer
 
 It is internally decomposed into two modules, namely [DOT](DOT#dot) and [DOT.UI](DOT#dotui). There are also a couple of undeployed [DOT Examples](DOT-Examples#examples-undeployed) that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [DOT User Guide](DOT-User-Guide).
@@ -42,7 +42,7 @@ Graph graph = dotImport.importDot("graph { 1--2 ; 1--3 }");
 Graph digraph = dotImport.importDot("digraph { 1->2 ; 1->3 }");
 ~~~
 
-Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser. It uses the generated Xtext switch API to dynamically create [Graph](Graph) graphs from the DOT abstract syntax tree (represented as an EMF model).
+Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser and uses the [Xtend](https://www.eclipse.org/xtend/) dispatch functionality to dynamically create [Graph](Graph) graphs from the DOT abstract syntax tree (represented as an EMF model).
 
 #### DotExport
 
@@ -51,16 +51,13 @@ Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-ba
 ~~~java
 /* Set up a directed graph with a single connection: */
 Graph graph = new Graph.Builder()
-.attr(DotAttributes._TYPE__G, DotAttributes._TYPE__G__GRAPH)
-.node("n1")
-.attr(DotAttributes._NAME__GNE, "1")
-.attr(DotAttributes.LABEL__GNE, "Node 1")
-.node("n2")
-.attr(DotAttributes._NAME__GNE, "2")
-.attr(DotAttributes.LABEL__GNE, "Node 2")
-.edge("n1", "n2")
-.attr(DotAttributes.LABEL__GNE, "A dotted edge")
-.attr(DotAttributes.STYLE__GNE, EdgeStyle.DOTTED.toString())
+	.attr(DotAttributes::_setType, GraphType.DIGRAPH).node("n1")
+	.attr(DotAttributes::_setName, "1")
+	.attr(DotAttributes::setLabel, "Node 1")//
+	.node("n2").attr(DotAttributes::_setName, "2")
+	.attr(DotAttributes::setLabel, "Node 2")//
+	.edge("n1", "n2").attr(DotAttributes::setLabel, "A dotted edge")
+	.attr(DotAttributes::setStyle, EdgeStyle.DOTTED.toString())
 .build();
 
 /* Export the graph to a DOT string or a DOT file: */
