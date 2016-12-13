@@ -78,7 +78,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 #### DotExecutableUtils
 
-`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View'. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
+`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View' and by the 'Sync Graphviz Export' functionality. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
 
 * * *
 
