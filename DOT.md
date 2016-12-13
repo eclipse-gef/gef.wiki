@@ -36,10 +36,13 @@ The [{Root}](DOT#dot:root) package provides an importer ([DotImport](DOT#dotimpo
 `DotImport` provides support for importing a Graphviz DOT into a [Graph](Graph) data model, using the attributes defined in [DotAttributes](DOT#dotattributes).
 
 ~~~java
-/* We can create Graphs based on Graphviz Dot files and strings */
+/* Create Graphs based on Graphviz Dot strings */
 DotImport dotImport = new DotImport();
 Graph graph = dotImport.importDot("graph { 1--2 ; 1--3 }");
 Graph digraph = dotImport.importDot("digraph { 1->2 ; 1->3 }");
+
+System.out.println(graph);
+System.out.println(digraph);
 ~~~
 
 Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-based parser and uses the [Xtend](https://www.eclipse.org/xtend/) dispatch functionality to dynamically create [Graph](Graph) graphs from the DOT abstract syntax tree (represented as an EMF model).
@@ -49,18 +52,21 @@ Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-ba
 `DotExport` can be used to serialize a [Graph](Graph)-model, which uses the attributes defined in [DotAttributes](DOT#dotattributes) to a Graphviz DOT as follows:
 
 ~~~java
-/* Set up a directed graph with a single connection: */
+/* Set up a directed graph with a single connection */
 Graph graph = new Graph.Builder()
-	.attr(DotAttributes::_setType, GraphType.DIGRAPH).node("n1")
+	.attr(DotAttributes::_setType, GraphType.DIGRAPH)
+	.node("n1")
 	.attr(DotAttributes::_setName, "1")
-	.attr(DotAttributes::setLabel, "Node 1")//
-	.node("n2").attr(DotAttributes::_setName, "2")
-	.attr(DotAttributes::setLabel, "Node 2")//
-	.edge("n1", "n2").attr(DotAttributes::setLabel, "A dotted edge")
+	.attr(DotAttributes::setLabel, "Node 1")
+	.node("n2")
+	.attr(DotAttributes::_setName, "2")
+	.attr(DotAttributes::setLabel, "Node 2")
+	.edge("n1", "n2")
+	.attr(DotAttributes::setLabel, "A dotted edge")
 	.attr(DotAttributes::setStyle, EdgeStyle.DOTTED.toString())
 .build();
 
-/* Export the graph to a DOT string or a DOT file: */
+/* Export the graph to a DOT string */
 System.out.println(new DotExport().exportDot(graph));
 ~~~
 
