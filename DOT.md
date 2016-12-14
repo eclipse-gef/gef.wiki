@@ -21,7 +21,7 @@ DOT
 -   **feature: org.eclipse.gef.dot**
 -   **bundle: org.eclipse.gef.dot**
 
-The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for the 'DOT Editor' as well as import/export functionality used by the 'DOT Graph View' and the 'Sync Graphviz Export' end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
+The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for the *DOT Editor* as well as import/export functionality used by the *DOT Graph View* and the *Sync Graphviz Export* end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
 
 <div id="DOT:Root">
 </div>
@@ -78,7 +78,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 #### DotExecutableUtils
 
-`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the 'DOT Graph View' and by the 'Sync Graphviz Export' functionality. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` can e.g. be used to use the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
+`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the *DOT Graph View* and by the *Sync Graphviz Export* functionality. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` provides support for using the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
 
 * * *
 
@@ -88,7 +88,7 @@ DOT.UI
 -   **feature: org.eclipse.gef.dot.internal.ui**
 -   **bundle: org.eclipse.gef.dot.internal.ui**
 
-The [DOT.UI](DOT#dotui) module of [DOT](DOT) realizes the DOT editor as well as the DOT Graph View as end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
+The [DOT.UI](DOT#dotui) module of [DOT](DOT) realizes the *DOT Editor* as well as the *DOT Graph View* as end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
 
 <div id="DOT.UI:Root">
 </div>
@@ -100,7 +100,7 @@ The [{Root}](DOT#dotui:root) package provides [org.eclipse.gef.common.attributes
 
 #### Dot2ZestAttributesConverter, Zest2DotAttributesConverter
 
-`Dot2ZestAttributesConverter` and `Zest2DotAttributesConverter` are [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that allow to convert between attributes defined by [DotAttributes](DOT#dotattributes) and [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties). This is internally used by the 'DOT Graph View' to render a DOT input based on [Zest](Zest).
+`Dot2ZestAttributesConverter` and `Zest2DotAttributesConverter` are [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that allow to convert between attributes defined by [DotAttributes](DOT#dotattributes) and [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties). This is internally used by the *DOT Graph View* to render a DOT input based on [Zest](Zest).
 
 #### DotBSplineInterpolator
 
