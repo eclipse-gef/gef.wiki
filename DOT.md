@@ -49,7 +49,7 @@ Internally, `DotImport` is based on an [Xtext](http://wiki.eclipse.org/Xtext)-ba
 
 #### DotExport
 
-`DotExport` can be used to serialize a [Graph](Graph)-model, which uses the attributes defined in [DotAttributes](DOT#dotattributes) to a Graphviz DOT as follows:
+`DotExport` can be used to serialize a [Graph](Graph)-model, which uses the attributes defined in [DotAttributes](DOT#dotattributes) to a Graphviz DOT.
 
 ~~~java
 /* Set up a directed graph with a single connection */
@@ -78,7 +78,7 @@ Internally, `DotExport` is based on [Xtend](https://www.eclipse.org/xtend/) to k
 
 #### DotExecutableUtils
 
-`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the *DOT Graph View* and by the *Sync Graphviz Export* functionality. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` provides support for using the native Graphviz DOT executable for layout, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
+`DotExecutableUtils` is a utility class that can be used to execute the native Graphviz DOT executable, which is internally used by the *DOT Graph View* and by the *Sync Graphviz Export* functionality. In combination with [DotAttributes](DOT#dotattributes), `DotExecutableUtils` provides support for using the native Graphviz DOT executable for layouting, as depicted in the [DotLayoutExample](DOT-Examples#dotlayoutexample).
 
 * * *
 
