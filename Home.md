@@ -56,7 +56,7 @@ Further Reading
 ---------------
 
 Further information about the history and current plans, as well as on technical details can be inferred from the following presentations/articles/posts:
-
+-   [Alexander Nyßen (2017): The Next Generation Eclipse Graphical Editing Framework, EclipseConverge, San Jose (CA), 2017](https://de.slideshare.net/AlexanderNyssen/the-next-generation-eclipse-graphical-editing-framework-73423135)
 -   [Alexander Nyßen (2016): GEF(4) Dot Oh Dot Oh, EclipseCon Europe, Ludwidgsburg, 2016](http://www.slideshare.net/AlexanderNyssen/gef4-dot-oh-dot-oh)
 -   [Alexander Nyßen (2016): GEF4 Common Collections and Properties - Guava goes FX, ANy's Argument (Blog)](http://nyssen.blogspot.de/2016/04/gef4-common-collections-and-properties.html)
 -   [Alexander Nyßen (2015): GEF4 - Sightseeing Mars, EclipseCon Europe, Ludwigsburg, 2015](http://de.slideshare.net/AlexanderNyssen/gef4-sightseeing-mars)
