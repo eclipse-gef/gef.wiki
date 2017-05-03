@@ -36,7 +36,7 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
   
    [[images/idea.png]] Usage of API is demonstrated by undeployed [[Layout Examples|Layout Examples]].
 
--   [[MVC (MVC / MVC.UI / MVC.FX / MVC.FX.UI)|MVC]] - Provides the core model-view-controller framework to build up graphical editors and views. Provides an UI toolkit independent and a JavaFX specific layer, as well as Eclipse-UI integration for both. Can be used to build standalone and Eclipse-integrated editors and views.
+-   [[MVC (MVC.FX / MVC.FX.UI)|MVC]] - Provides the core model-view-controller framework to build up graphical editors and views. Provides an Eclipse UI independent (JavaFX specific) and an Eclipse UI integration layer (based on the Eclipse 3.x compatibility layer). Can be used to build standalone and Eclipse-integrated editors and views.
   
    [[images/idea.png]] Usage of API is demonstrated by a bundled [[MVC Logo Example|MVC Logo Example]], which is available as a standalone application, an Eclipse Workbench UI integrated view, as well as a JNLP-based web application.
 
