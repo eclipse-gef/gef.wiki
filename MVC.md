@@ -27,6 +27,14 @@ The handling of an interaction is not performed directly by the target visual pa
 
 The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [ContentModel](MVC#contentmodel) or [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
 
+MVC.FX
+------
+
+-   **feature: org.eclipse.gef.mvc.fx**
+-   **bundle: org.eclipse.gef.mvc.fx**
+
+The [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides specializations of the abstractions and implementations provided by [MVC](MVC#mvc), which are bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm)-based visualizations.
+
 * * *
 
 <div id="MVC:Root">
@@ -39,9 +47,23 @@ The [{Root}](MVC#mvc:root) package contains a [com.google.inject.Module](http://
 
 ![](images/mvc/GEF-MVC-root.png "GEF-MVC-root.png")
 
+<div id="MVC.FX:Root">
+</div>
+### {Root}
+
+-   **package: org.eclipse.gef.mvc.fx**
+
+The [{Root}](MVC#mvcfx:root) package contains a Guice Module with default bindings for [MVC.FX](MVC#mvcfx).
+
+![](images/mvc/GEF-MVC-FX-root.png "GEF-MVC-FX-root.png")
+
 #### MvcModule
 
 The `MvcModule` defines methods that register certain default bindings, which can be refined (overridden) by sub-classes. It also defines a couple of (empty) hook methods for bindings that subclasses should define.
+
+#### MvcFxModule
+
+The `MvcFxModule` extends [MvcModule](MVC#mvcmodule). It defines methods to register bindings for the JavaFX-specific extensions to [MVC](MVC#mvc) and adds respective default bindings.
 
 * * *
 
@@ -54,6 +76,16 @@ The `MvcModule` defines methods that register certain default bindings, which ca
 The [Behaviors](MVC#mvc:behaviors) package contains the [IBehavior](MVC#ibehavior-abstractbehavior) and [AbstractBehavior](MVC#ibehavior-abstractbehavior) definitions. Additionally, it provides various [IBehavior](MVC#ibehavior-abstractbehavior) implementations and a related utility class.
 
 ![](images/mvc/GEF-MVC-behaviors.png "GEF-MVC-behaviors.png")
+
+<div id="MVC.FX:Behaviors">
+</div>
+### Behaviors
+
+-   **package: org.eclipse.gef.mvc.fx.behaviors**
+
+The [Behaviors](MVC#mvcfx:behaviors) package contains JavaFX/[MVC.FX](MVC#mvcfx)-specific [IBehavior](MVC#ibehavior-abstractbehavior) implementations.
+
+![](images/mvc/GEF-MVC-FX-behaviors.png "GEF-MVC-FX-behaviors.png")
 
 #### IBehavior, AbstractBehavior
 
@@ -81,6 +113,22 @@ The `HoverBehavior` reacts to [HoverModel](MVC#hovermodel) changes. It can be bo
 
 The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It can be bound to all content parts that should generate feedback/handles when the part is selected.
 
+#### FXConnectionClickableAreaBehavior
+
+The ` FXConnectionClickableAreaBehavior ` controls the size of the connection's curve node visible area dependent on the zoom level.
+
+#### FXFocusBehavior
+
+The `FXFocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and transfers them over to JavaFX.
+
+#### FXGridBehavior
+
+The `FXGridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer-abstractviewer).
+
+#### FXHoverBehavior
+
+The `FXHoverBehavior` is listening for [HoverModel](MVC#hovermodel) changes in order to generate feedback/handles when hovering a part.
+
 * * *
 
 <div id="MVC:Domain">
@@ -93,9 +141,23 @@ The [Domain](MVC#mvc:domain) package contains the [IDomain](MVC#idomain-abstract
 
 ![](images/mvc/GEF-MVC-domain.png "GEF-MVC-domain.png")
 
+<div id="MVC.FX:Domain">
+</div>
+### Domain
+
+-   **package: org.eclipse.gef.mvc.fx.domain**
+
+The [Domain](MVC#mvcfx:domain) package contains a JavaFX-specific [IDomain](MVC#idomain-abstractdomain) implementation, which does not provide own logic but is used as a target for adapter map bindings within [MVC.FX](MVC#mvcfx).
+
+![](images/mvc/GEF-MVC-FX-domain.png "GEF-MVC-FX-domain.png")
+
 #### IDomain, AbstractDomain
 
 The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [ITools](MVC#itool-abstracttool). Additionally, the `IDomain` provides an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html), which are used by policies to change the state of the application.
+
+#### FXDomain
+
+The `FXDomain` parameterizes the [AbstractDomain](MVC#mvc:domain) with [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html), but does not extend it further. It is basically intended to provide a target for adapter bindings and adapter scoping (see [Common](Common#adaptinject)).
 
 * * *
 
@@ -146,6 +208,16 @@ The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentp
 The [Operations](MVC#mvc:operations) package contains implementations of [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) which can be used to manipulate the default models, especially content creation and removal.
 
 ![](images/mvc/GEF-MVC-operations.png "GEF-MVC-operations.png")
+
+<div id="MVC.FX:Operations">
+</div>
+### Operations
+
+-   **package: org.eclipse.gef.mvc.fx.operations**
+
+The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
+
+![](images/mvc/GEF-MVC-FX-operations.png "GEF-MVC-FX-operations.png")
 
 #### ITransactionalOperation
 
@@ -219,6 +291,26 @@ The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisua
 
 The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
 
+#### FXBendConnectionOperation
+
+The `FXBendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+
+#### FXChangeViewportOperation
+
+The `FXChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
+
+#### FXResizeOperation
+
+The `FXResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
+
+#### FXRevealOperation
+
+The `FXRevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer-abstractviewer).
+
+#### FXTransformOperation
+
+The `FXTransformOperation` can be used to manipulate the transformation associated with an [IVisualPart](MVC#ivisualpart-abstractvisualpart) due to [FXTransformProvider](MVC#fxtransformprovider).
+
 * * *
 
 <div id="MVC:Parts">
@@ -230,6 +322,14 @@ The `TransformContentOperation` can be used to transform the content of an [ITra
 The [Parts](MVC#mvc:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. For each abstraction, a corresponding (abstract) realization is provided, from which specific controllers can be sub-classed.
 
 ![](images/mvc/GEF-MVC-parts-abstractions.png "GEF-MVC-parts-abstractions.png")
+
+<div id="MVC.FX:Parts">
+</div>
+### Parts
+
+-   **package: org.eclipse.gef.mvc.fx.parts**
+
+The [Parts](MVC#mvcfx:parts) package contains all [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, and [IHandlePart](MVC#ihandlepart-abstracthandlepart) implementations and related classes.
 
 #### IVisualPart, AbstractVisualPart
 
@@ -290,200 +390,6 @@ The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mv
 
 The `PartUtils` class is a collection of utility methods when working with visual parts.
 
-* * *
-
-<div id="MVC:Policies">
-</div>
-### Policies
-
--   **package: org.eclipse.gef.mvc.policies**
-
-The [Policies](MVC#mvc:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete implementations for the manipulation of the [ContentModel](MVC#contentmodel), namely [ContentPolicy](MVC#contentpolicy), [CreationPolicy](MVC#creationpolicy), and [DeletionPolicy](MVC#deletionpolicy).
-
-![](images/mvc/GEF-MVC-policies.png "GEF-MVC-policies.png")
-
-#### IPolicy, AbstractPolicy
-
-An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
-
-An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, behaviors are active by themselves (they actively listen to changes), while policies are always called from the outside (they are passive). Further, the response of an `IPolicy` is meant to be undoable, whereas the response of an [IBehavior](MVC#ibehavior-abstractbehavior) is not.
-
-#### AbstractTransactionPolicy
-
-The ` AbstractTransactionPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
-
-#### AbstractInteractionPolicy
-
-The `AbstractInteractionPolicy` is the base class for all policies that response to an interaction gesture. They usually delegate to some transactional policies to perform a visual or content relevant reaction.
-
-#### ContentPolicy
-
-The `ContentPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) to handle content changes, i.e. adding/removing of content children, as well as attaching/detaching to/from content anchorages. Therefore, it can be used to retrieve an operation which performs the desired content changes.
-
-#### CreationPolicy
-
-The `CreationPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that handles the creation of new content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired creations.
-
-#### DeletionPolicy
-
-The `DeletionPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
-
-#### AbstractTransformPolicy
-
-The `AbstractTransformPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
-
-#### AbstractResizePolicy
-
-The `AbstractResizePolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
-
-#### AbstractBendPolicy
-
-The `AbstractBendPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content bending of [IBendableContentParts](MVC#ibendablecontentpart).
-
-* * *
-
-<div id="MVC:Tools">
-</div>
-### Tools
-
--   **package: org.eclipse.gef.mvc.tools**
-
-The [Tools](MVC#mvc:tools) package contains the [ITool](MVC#itool-abstracttool) abstraction and its related [AbstractTool](MVC#itool-abstracttool) realization.
-
-![](images/mvc/GEF-MVC-tools.png "GEF-MVC-tools.png")
-
-#### ITool, AbstractTool
-
-An `ITool` delegates input events to corresponding (interaction) [IPolicies](MVC#ipolicy-abstractpolicy), which are responsible of handling the interaction.
-
-* * *
-
-<div id="MVC:Viewer">
-</div>
-### Viewer
-
--   **package: org.eclipse.gef.mvc.viewer**
-
-The [Viewer](MVC#mvc:viewer) package contains the [IViewer](MVC#iviewer-abstractviewer) abstraction and the related [AbstractViewer](MVC#iviewer-abstractviewer) realization.
-
-![](images/mvc/GEF-MVC-viewer.png "GEF-MVC-viewer.png")
-
-#### IViewer, AbstractViewer
-
-An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-abstractdomain).
-
-* * *
-
-MVC.FX
-------
-
--   **feature: org.eclipse.gef.mvc.fx**
--   **bundle: org.eclipse.gef.mvc.fx**
-
-The [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides specializations of the abstractions and implementations provided by [MVC](MVC#mvc), which are bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm)-based visualizations.
-
-* * *
-
-<div id="MVC.FX:Root">
-</div>
-### {Root}
-
--   **package: org.eclipse.gef.mvc.fx**
-
-The [{Root}](MVC#mvcfx:root) package contains a Guice Module with default bindings for [MVC.FX](MVC#mvcfx).
-
-![](images/mvc/GEF-MVC-FX-root.png "GEF-MVC-FX-root.png")
-
-#### MvcFxModule
-
-The `MvcFxModule` extends [MvcModule](MVC#mvcmodule). It defines methods to register bindings for the JavaFX-specific extensions to [MVC](MVC#mvc) and adds respective default bindings.
-
-* * *
-
-<div id="MVC.FX:Behaviors">
-</div>
-### Behaviors
-
--   **package: org.eclipse.gef.mvc.fx.behaviors**
-
-The [Behaviors](MVC#mvcfx:behaviors) package contains JavaFX/[MVC.FX](MVC#mvcfx)-specific [IBehavior](MVC#ibehavior-abstractbehavior) implementations.
-
-![](images/mvc/GEF-MVC-FX-behaviors.png "GEF-MVC-FX-behaviors.png")
-
-#### FXConnectionClickableAreaBehavior
-
-The ` FXConnectionClickableAreaBehavior ` controls the size of the connection's curve node visible area dependent on the zoom level.
-
-#### FXFocusBehavior
-
-The `FXFocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and transfers them over to JavaFX.
-
-#### FXGridBehavior
-
-The `FXGridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer-abstractviewer).
-
-#### FXHoverBehavior
-
-The `FXHoverBehavior` is listening for [HoverModel](MVC#hovermodel) changes in order to generate feedback/handles when hovering a part.
-
-* * *
-
-<div id="MVC.FX:Domain">
-</div>
-### Domain
-
--   **package: org.eclipse.gef.mvc.fx.domain**
-
-The [Domain](MVC#mvcfx:domain) package contains a JavaFX-specific [IDomain](MVC#idomain-abstractdomain) implementation, which does not provide own logic but is used as a target for adapter map bindings within [MVC.FX](MVC#mvcfx).
-
-![](images/mvc/GEF-MVC-FX-domain.png "GEF-MVC-FX-domain.png")
-
-#### FXDomain
-
-The `FXDomain` parameterizes the [AbstractDomain](MVC#mvc:domain) with [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html), but does not extend it further. It is basically intended to provide a target for adapter bindings and adapter scoping (see [Common](Common#adaptinject)).
-
-* * *
-
-<div id="MVC.FX:Operations">
-</div>
-### Operations
-
--   **package: org.eclipse.gef.mvc.fx.operations**
-
-The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
-
-![](images/mvc/GEF-MVC-FX-operations.png "GEF-MVC-FX-operations.png")
-
-#### FXBendConnectionOperation
-
-The `FXBendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
-
-#### FXChangeViewportOperation
-
-The `FXChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
-
-#### FXResizeOperation
-
-The `FXResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
-
-#### FXRevealOperation
-
-The `FXRevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer-abstractviewer).
-
-#### FXTransformOperation
-
-The `FXTransformOperation` can be used to manipulate the transformation associated with an [IVisualPart](MVC#ivisualpart-abstractvisualpart) due to [FXTransformProvider](MVC#fxtransformprovider).
-
-* * *
-
-<div id="MVC.FX:Parts">
-</div>
-### Parts
-
--   **package: org.eclipse.gef.mvc.fx.parts**
-
-The [Parts](MVC#mvcfx:parts) package contains all [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, and [IHandlePart](MVC#ihandlepart-abstracthandlepart) implementations and related classes.
-
 #### AbstractFXContentPart
 
 The `AbstractFXContentPart` is a specialization of the AbstractContentPart which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register its whole visual hierarchy at the visual-part-map.
@@ -534,6 +440,18 @@ The `FXRootPart` provides a content layer, a feedback layer, and a handle layer 
 
 ![](images/mvc/GEF-MVC-FX-parts-utils.png "GEF-MVC-FX-parts-utils.png")
 
+* * *
+
+<div id="MVC:Policies">
+</div>
+### Policies
+
+-   **package: org.eclipse.gef.mvc.policies**
+
+The [Policies](MVC#mvc:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete implementations for the manipulation of the [ContentModel](MVC#contentmodel), namely [ContentPolicy](MVC#contentpolicy), [CreationPolicy](MVC#creationpolicy), and [DeletionPolicy](MVC#deletionpolicy).
+
+![](images/mvc/GEF-MVC-policies.png "GEF-MVC-policies.png")
+
 <div id="MVC.FX:Policies">
 </div>
 ### Policies
@@ -545,6 +463,44 @@ The [Policies](MVC#mvcfx:policies) package contains all [IPolicy](MVC#ipolicy-ab
 ![](images/mvc/GEF-MVC-FX-policies-interaction.png "GEF-MVC-FX-policies-interaction.png")
 
 ![](images/mvc/GEF-MVC-FX-policies-transactional.png "GEF-MVC-FX-policies-transactional.png")
+
+#### IPolicy, AbstractPolicy
+
+An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
+
+An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, behaviors are active by themselves (they actively listen to changes), while policies are always called from the outside (they are passive). Further, the response of an `IPolicy` is meant to be undoable, whereas the response of an [IBehavior](MVC#ibehavior-abstractbehavior) is not.
+
+#### AbstractTransactionPolicy
+
+The ` AbstractTransactionPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
+
+#### AbstractInteractionPolicy
+
+The `AbstractInteractionPolicy` is the base class for all policies that response to an interaction gesture. They usually delegate to some transactional policies to perform a visual or content relevant reaction.
+
+#### ContentPolicy
+
+The `ContentPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) to handle content changes, i.e. adding/removing of content children, as well as attaching/detaching to/from content anchorages. Therefore, it can be used to retrieve an operation which performs the desired content changes.
+
+#### CreationPolicy
+
+The `CreationPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that handles the creation of new content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired creations.
+
+#### DeletionPolicy
+
+The `DeletionPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
+
+#### AbstractTransformPolicy
+
+The `AbstractTransformPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
+
+#### AbstractResizePolicy
+
+The `AbstractResizePolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
+
+#### AbstractBendPolicy
+
+The `AbstractBendPolicy` is an [AbstractTransactionPolicy](MVC#abstracttransactionpolicy) that supports content bending of [IBendableContentParts](MVC#ibendablecontentpart).
 
 #### IFXOnClickPolicy
 
@@ -700,6 +656,16 @@ The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual 
 
 * * *
 
+<div id="MVC:Tools">
+</div>
+### Tools
+
+-   **package: org.eclipse.gef.mvc.tools**
+
+The [Tools](MVC#mvc:tools) package contains the [ITool](MVC#itool-abstracttool) abstraction and its related [AbstractTool](MVC#itool-abstracttool) realization.
+
+![](images/mvc/GEF-MVC-tools.png "GEF-MVC-tools.png")
+
 <div id="MVC.FX:Tools">
 </div>
 ### Tools
@@ -709,6 +675,10 @@ The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual 
 The [Tools](MVC#mvcfx:tools) package contains JavaFX-specific ITool implementations for different interactions (e.g. mouse drag).
 
 ![](images/mvc/GEF-MVC-FX-tools.png "GEF-MVC-FX-tools.png")
+
+#### ITool, AbstractTool
+
+An `ITool` delegates input events to corresponding (interaction) [IPolicies](MVC#ipolicy-abstractpolicy), which are responsible of handling the interaction.
 
 #### FXClickDragTool
 
@@ -736,6 +706,16 @@ The `FXTypeTool` registers listeners for keyboard interaction. The currently foc
 
 * * *
 
+<div id="MVC:Viewer">
+</div>
+### Viewer
+
+-   **package: org.eclipse.gef.mvc.viewer**
+
+The [Viewer](MVC#mvc:viewer) package contains the [IViewer](MVC#iviewer-abstractviewer) abstraction and the related [AbstractViewer](MVC#iviewer-abstractviewer) realization.
+
+![](images/mvc/GEF-MVC-viewer.png "GEF-MVC-viewer.png")
+
 <div id="MVC.FX:Viewer">
 </div>
 ### Viewer
@@ -746,9 +726,16 @@ The [Viewer](MVC#mvcfx:viewer) package contains a JavaFX-specific [IViewer](MVC#
 
 ![](images/mvc/GEF-MVC-FX-viewer.png "GEF-MVC-FX-viewer.png")
 
+#### IViewer, AbstractViewer
+
+An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-abstractdomain).
+
 #### FXViewer
 
 The `FXViewer` is a JavaFX-specific [IViewer](MVC#iviewer-abstractviewer) implementation. It provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [FXRootPart](MVC#fxrootpart) adds respective top-level children.
+
+
+
 
 * * *
 
@@ -763,6 +750,14 @@ The [MVC.UI](MVC#mvcui) module of [MVC](MVC) provides aspects for an integration
 -   Binding the operation history from the Eclipse Workbench.
 -   An [UndoablePropertySheetPage](MVC#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
 
+MVC.FX.UI
+---------
+
+-   **feature: org.eclipse.gef.mvc.fx.ui**
+-   **bundle: org.eclipse.gef.mvc.fx.ui**
+
+The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides JavaFX-specific aspects for an integration into the Eclipse UI.
+
 * * *
 
 <div id="MVC.UI:Root">
@@ -773,9 +768,25 @@ The [MVC.UI](MVC#mvcui) module of [MVC](MVC) provides aspects for an integration
 
 ![](images/mvc/GEF-MVC-UI-root.png "GEF-MVC-UI-root.png")
 
+<div id="MVC.FX.UI:Root">
+</div>
+### {Root}
+
+-   **package: org.eclipse.gef.mvc.fx.ui**
+
+The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
+
+![](images/mvc/GEF-MVC-FX-UI-root.png "GEF-MVC-FX-UI-root.png")
+
 #### MvcUiModule
 
 The `MvcUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
+
+#### MvcFxUiModule
+
+The `MvcFxUiModule` contains bindings for the JavaFX/Eclipse integration.
+
+* * * 
 
 <div id="MVC.UI:Parts">
 </div>
@@ -785,6 +796,18 @@ The `MvcUiModule` contains bindings for the Eclipse integration. Currently, only
 
 ![](images/mvc/GEF-MVC-UI-parts.png "GEF-MVC-UI-parts.png")
 
+<div id="MVC.FX.UI:Parts">
+</div>
+### Parts
+
+-   **package: org.eclipse.gef.mvc.fx.ui.parts**
+
+The [Parts](MVC#mvcfxui:parts) package contains spcific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
+
+![](images/mvc/GEF-MVC-FX-UI-parts.png "GEF-MVC-FX-UI-parts.png")
+
+<small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
+
 #### ISelectionProviderFactory
 
 The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html).
@@ -792,6 +815,22 @@ The `ISelectionProviderFactory` interface can be used to implement a factory tha
 #### ContentSelectionProvider
 
 The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
+
+#### FXEditor
+
+The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
+
+#### FXEditorActionBarContributor
+
+The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
+
+#### FXView
+
+The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
+
+#### DeleteActionHandler
+
+The `DeleteActionHandler` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
 * * *
 
@@ -802,6 +841,14 @@ The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.vi
 -   **package: org.eclipse.gef.mvc.ui.properties**
 
 ![](images/mvc/GEF-MVC-UI-properties.png "GEF-MVC-UI-properties.png")
+
+### Properties
+
+-   **package: org.eclipse.gef.mvc.fx.ui.properties**
+
+The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
+
+![](images/mvc/GEF-MVC-FX-UI-properties.png "GEF-MVC-FX-UI-properties.png")
 
 #### IPropertySheetPageFactory
 
@@ -820,70 +867,6 @@ The `SetPropertyValueOperation` can be used to set or reset the value of a prope
 #### ContentPropertySourceAdapterFactory
 
 The `ContentPropertySourceAdapterFactory` adapts the content model objects of [IContentPart](MVC#icontentpart-abstractcontentpart) to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html).
-
-* * *
-
-MVC.FX.UI
----------
-
--   **feature: org.eclipse.gef.mvc.fx.ui**
--   **bundle: org.eclipse.gef.mvc.fx.ui**
-
-The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides JavaFX-specific aspects for an integration into the Eclipse UI.
-
-* * *
-
-<div id="MVC.FX.UI:Root">
-</div>
-### {Root}
-
--   **package: org.eclipse.gef.mvc.fx.ui**
-
-The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
-
-![](images/mvc/GEF-MVC-FX-UI-root.png "GEF-MVC-FX-UI-root.png")
-
-#### MvcFxUiModule
-
-The `MvcFxUiModule` contains bindings for the JavaFX/Eclipse integration.
-
-* * *
-
-<div id="MVC.FX.UI:Parts">
-</div>
-### Parts
-
--   **package: org.eclipse.gef.mvc.fx.ui.parts**
-
-The [Parts](MVC#mvcfxui:parts) package contains spcific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
-
-![](images/mvc/GEF-MVC-FX-UI-parts.png "GEF-MVC-FX-UI-parts.png")
-
-<small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
-
-#### FXEditor
-
-The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
-
-#### FXEditorActionBarContributor
-
-The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
-
-#### FXView
-
-The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
-
-#### DeleteActionHandler
-
-The `DeleteActionHandler` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
-
-### Properties
-
--   **package: org.eclipse.gef.mvc.fx.ui.properties**
-
-The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
-
-![](images/mvc/GEF-MVC-FX-UI-properties.png "GEF-MVC-FX-UI-properties.png")
 
 #### FXPaintPropertyDescriptor
 
