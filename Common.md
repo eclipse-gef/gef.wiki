@@ -60,8 +60,6 @@ public class MyActivatable implements IActivatable {
 }
 ~~~
 
-In case the [IActivatable](Common#iactivatable), by which it is used as a delegate, is also [IAdaptable](Common#iadaptable-adapterkey), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when the [IActivatable](Common#iactivatable) is activated or deactivated (it will not activate/deactivate adapters when being registered; this is supported by [AdaptableSupport](Common#adaptablesupport)).
-
 * * *
 
 ### Adapt
@@ -154,8 +152,6 @@ public class MyAdaptable implements IAdaptable {
   ...
 }
 ~~~
-
-In case the [IAdaptable](Common#iadaptable-adapterkey), by which it is used as a delegate, is also [IActivatable](Common#iactivatable), it will ensure that all [IActivatable](Common#iactivatable) adapters are properly activated/deactivated when being registered/unregistered dependent on the active state of the adaptable at that moment (it will not activate/deactivate adapters when the adaptable is activated or deactivated; this is supported by [ActivatableSupport](Common#activatablesupport)).
 
 #### AdapterStore
 
