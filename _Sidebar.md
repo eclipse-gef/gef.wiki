@@ -1,4 +1,4 @@
-* [README](https://github.com/eclipse/gef/blob/master/README.md#eclipse-graphical-editing-framework-gef)
+* [README](https://github.com/eclipse/gef/blob/master/README.md#eclipse-graphical-editing-framework-gef)  
 * [User Documentation](https://github.com/eclipse/gef/wiki#user-documentation)
   * [DOT User Guide](https://github.com/eclipse/gef/wiki/DOT-User-Guide)
   * [Cloudio User Guide](https://github.com/eclipse/gef/wiki/Cloudio-User-Guide)
@@ -12,3 +12,4 @@
   * [DOT](https://github.com/eclipse/gef/wiki/DOT)
   * [Cloudio](https://github.com/eclipse/gef/wiki/Cloudio)
 * [CHANGELOG](https://github.com/eclipse/gef/blob/master/CHANGELOG.md)
+* [CONTRIBUTING](https://github.com/eclipse/gef/blob/master/CONTRIBUTING.md)
