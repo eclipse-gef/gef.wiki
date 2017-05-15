@@ -21,36 +21,28 @@ GEF is constituted of nine loosely coupled framework components, each broken dow
 -   [[Common|Common]] - Provides basic abstractions and infrastructure used by (potentially) all other components, including an enhanced [adaptable pattern](http://nyssen.blogspot.de/2014/11/iadaptable-gef4s-interpretation-of.html) and notification support.
 
 -   [[Geometry (Geometry / Geometry.Convert.SWT / Geometry.Convert.FX)|Geometry]] - Provides different abstractions (Euclidean, Projective, Planar) for 2D geometric calculations, and conversions of planar geometries (curves, shapes, poly shapes) to/from respective SWT, AWT, and JavaFX equivalents (as well as conversions between SWT and AWT geometries).
-
-   [[images/idea.png]] Usage of API is demonstrated by undeployed [[Geometry Examples|Geometry Examples]].
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by undeployed [[Geometry Examples|Geometry Examples]].</sub>
 
 -   [[FX (FX / FX.SWT / FX.JFace)|FX]] - Provides support for rendering [[Geometry|Geometry]]-based shapes, as well as abstractions that are needed in the context of graphical editors and views, i.e. visual anchor implementations and a connection abstraction. Also enhances the JavaFX-SWT-Integration with forwarding of touch gestures and provides proper support for embedding SWT Controls via a generic adapter into a JavaFX scene graph (within the context of the JavaFX SWT integration).
-  
-   [[images/idea.png]] Usage of API is demonstrated by undeployed [[FX Examples|FX Examples]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by undeployed [[FX Examples|FX Examples]] and [[FX SWT Examples|FX-Examples#examplesswt-undeployed]].</sub>
 
 -   [[Graph|Graph]] - Provides a simple, UI-independent data-model (Graph, Node, Edge) for representing directed graphs. It is used as the data model for [[DOT|DOT]] and the underlying visualization-model for [[Zest|Zest]].
-  
-   [[images/idea.png]] Usage of API is demonstrated by undeployed [[Graph Examples|Graph Examples]].
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by undeployed [[Graph Examples|Graph Examples]].</sub>
 
 -   [[Layout|Layout]] - Provides layout algorithm implementations as well as a model facade to adapt layout model data for these algorithms.
-  
-   [[images/idea.png]] Usage of API is demonstrated by undeployed [[Layout Examples|Layout Examples]].
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by undeployed [[Layout Examples|Layout Examples]].</sub>
 
 -   [[MVC (MVC.FX / MVC.FX.UI)|MVC]] - Provides the core model-view-controller framework to build up graphical editors and views. It provides an Eclipse UI independent (JavaFX specific) and an Eclipse UI integration layer (based on the Eclipse 3.x compatibility layer) and can be used to build standalone and Eclipse-integrated editors and views.
-  
-   [[images/idea.png]] Usage of API is demonstrated by a bundled [[MVC Logo Example|MVC Logo Example]], which is available as a standalone application, an Eclipse Workbench UI integrated view, as well as a JNLP-based web application.
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by a bundled [[MVC Logo Example|MVC Logo Example]], which is available as a standalone application, an Eclipse Workbench UI integrated view, as well as a JNLP-based web application.</sub>
 
 -   [[Zest (Zest.FX / Zest.FX.JFace / Zest.FX.UI)|Zest]] - Provides support for visualization of [[Graph|Graph]]-based models, integrating automated layout based on [[Layout|Layout]]. Internally built on [[FX|FX]] and [[MVC|MVC]].
-  
-   [[images/idea.png]] Usage of API is demonstrated by a bundled [[Zest Graph Example|Zest-Examples#graph-example-standalone-eclipse-ui]], which is available as a standalone application and an Eclipse Workbench UI integrated view, as well as undeployed [[Zest Examples|Zest-Examples#examples-undeployed]] and [[Zest JFace Examples|Zest-Examples#examplesjface-undeployed]].
+<sub><br>[[images/idea.png]] Usage of API is demonstrated by a bundled [[Zest Graph Example|Zest-Examples#graph-example-standalone-eclipse-ui]], which is available as a standalone application and an Eclipse Workbench UI integrated view, as well as undeployed [[Zest Examples|Zest-Examples#examples-undeployed]] and [[Zest JFace Examples|Zest-Examples#examplesjface-undeployed]].</sub>
 
 -   [[DOT (DOT / DOT.UI)|DOT]] - Provides a basic [Graphviz](http://www.graphviz.org) [DOT](http://www.graphviz.org/content/dot-language)-Editor (Xtext) as well as a [[Zest|Zest]]-based [DOT](http://www.graphviz.org/content/dot-language)-visualization.
-  
-   [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[DOT Examples|DOT Examples]].
+<sub><br>[[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[DOT Examples|DOT Examples]].</sub>
 
 -   [[Cloudio (Coudio.UI)|Cloudio]] - Provides support for visualizing tag clouds. It is based on SWT/JFace, integrated in the Eclipse UI, and will (at least for now) not be ported to JavaFX.
-  
-   [[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]].
+<sub><br>[[images/idea.png]] Usage of (still internal) API is demonstrated by undeployed [[Cloudio UI Examples|Cloudio-Examples#examplesui-undeployed]].</sub>
 
 Further Reading
 ---------------
