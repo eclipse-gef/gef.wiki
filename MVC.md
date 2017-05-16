@@ -31,6 +31,7 @@ The viewer state (e.g. the current selection), which might be manipulated as the
 
 <div id="MVC.FX:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.mvc.fx**
@@ -48,6 +49,7 @@ The `MvcFxModule` defines methods that register certain default bindings, which 
 
 <div id="MVC.FX:Behaviors">
 </div>
+
 ### Behaviors
 
 -   **package: org.eclipse.gef.mvc.fx.behaviors**
@@ -103,6 +105,7 @@ The `HoverBehavior` is listening for [HoverModel](MVC.FX#hovermodel) changes in 
 
 <div id="MVC.FX:Domain">
 </div>
+
 ### Domain
 
 -   **package: org.eclipse.gef.mvc.fx.domain**
@@ -122,6 +125,7 @@ The `HistorizingDomain` is the default implementation of IDomain that internally
 
 <div id="MVC.FX:Gestures">
 </div>
+
 ### Gestures
 
 -   **package: org.eclipse.gef.mvc.fx.gestures**
@@ -161,10 +165,9 @@ The `TypeStrokeGesture` registers listeners for keyboard interaction. The curren
 
 * * *
 
-* * *
-
 <div id="MVC.FX:Handlers">
 </div>
+
 ### Handlers
 
 -   **package: org.eclipse.gef.mvc.fx.handlers**
@@ -277,6 +280,7 @@ The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC.FX#iontypehandler) t
 
 <div id="MVC.FX:Models">
 </div>
+
 ### Models
 
 -   **package: org.eclipse.gef.mvc.fx.models**
@@ -315,6 +319,7 @@ The `SelectionModel` stores all currently selected [IContentParts](MVC.FX#iconte
 
 <div id="MVC.FX:Operations">
 </div>
+
 ### Operations
 
 -   **package: org.eclipse.gef.mvc.fx.operations**
@@ -420,6 +425,7 @@ The `TransformOperation` can be used to manipulate the transformation associated
 
 <div id="MVC.FX:Parts">
 </div>
+
 ### Parts
 
 -   **package: org.eclipse.gef.mvc.fx.parts**
@@ -541,6 +547,7 @@ The `FXRootPart` provides a content layer, a feedback layer, and a handle layer 
 
 <div id="MVC.FX:Policies">
 </div>
+
 ### Policies
 
 -   **package: org.eclipse.gef.mvc.fx.policies**
@@ -615,6 +622,7 @@ The `FXTransformConnectionPolicy` is a specialization of [\#FXTransformPolicy](M
 
 <div id="MVC.FX:Providers">
 </div>
+
 ### Providers
 
 -   **package: org.eclipse.gef.mvc.fx.providers**
@@ -645,6 +653,7 @@ The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual 
 
 <div id="MVC.FX:Viewer">
 </div>
+
 ### Viewer
 
 -   **package: org.eclipse.gef.mvc.viewer**
@@ -696,6 +705,7 @@ The [MVC.FX.UI](MVC.FX#mvcfxui) module of [MVC](MVC) provides JavaFX-specific as
 
 <div id="MVC.UI:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.mvc.ui**
@@ -724,6 +734,7 @@ The `MvcFxUiModule` contains bindings for the JavaFX/Eclipse integration.
 
 <div id="MVC.UI:Parts">
 </div>
+
 ### Parts
 
 -   **package: org.eclipse.gef.mvc.ui.parts**
@@ -770,6 +781,7 @@ The `DeleteActionHandler` handles deletion based on the selected [IContentParts]
 
 <div id="MVC.UI:Properties">
 </div>
+
 ### Properties
 
 -   **package: org.eclipse.gef.mvc.ui.properties**
