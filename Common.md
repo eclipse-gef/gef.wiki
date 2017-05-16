@@ -229,6 +229,24 @@ When adapter map injection is properly enabled in the [com.google.inject.Module]
 
 To this extend, the `@AdapterMap`-bindings can be compared to the Guice [@Named](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/name/Named.html)-bindings, only that a [java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) instead of a [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) key is used. However, `@AdapterMap`-bindings are more powerful, as they are evaluated polymorphically. That is, if a binding is specified for a specific [IAdaptable](Common#iadaptable-adapterkey), let's say 'A', it will be evaluated for instances of all subtypes of 'A' as well, as long as they are suitable for injection (i.e. they directly or via inheritance provide a respective method eligible for adapter injection). This is a very powerful mechanism that is used intensively by the [MVC](MVC) component. It allows to register certain adapters already for some abstract base type, so that each concrete sub-type will be injected with a respective adapter instance.
 
+In addition, adapter map bindings can be conditional, by qualifying them with a (transitive) adaptable type and role. The respective binding will then only be evaluated in case an adaptable of specified type (which is itself adapted under a specific role) exists in the adaptable-adapter chain of the adaptable that is to be injected. A potential use case is to bind different behaviors and policies for visual parts within respective viewers:
+
+~~~java
+  // bindings related to GeometricShapePart within content viewer
+  bindGeometricShapePartAdaptersInContentViewerContext(AdapterMaps.getAdapterMapBinder(
+    binder(), 
+    GeometricShapePart.class,
+    AdapterKey.get(IViewer.class, CONTENT_VIEWER_ROLE)));
+    
+  // bindings related to GeometricShapePart within palette viewer  
+  bindGeometricShapePartAdapterInPaletteViewerContext(AdapterMaps.getAdapterMapBinder(
+    binder(), 
+    GeometricShapePart.class, 
+    AdapterKey.get(IViewer.class, PALETTE_VIEWER_ROLE)));
+~~~
+
+In case an adapter map binding is conditional, the AdapterInjector defers its injection until the complete adaptable-adapter chain has been established.
+
 #### AdaptableScope, AdaptableScopes
 
 An `AdaptableScope` is a Guice [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) that is bound to an [IAdaptable](Common#iadaptable-adapterkey) instance. It can be used to scope the object instances (not limited to adapters) during injection. To enable this, bindings have to be 'scoped' and the scope has to be entered for the respective [IAdaptable](Common#iadaptable-adapterkey) instance before injection of adapters is triggered (which is supported best by using the `AdaptableScopes` support class).
