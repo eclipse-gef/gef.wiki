@@ -123,6 +123,8 @@ The `IDomain` represents the collective state of a graphical application, i.e. i
 
 The `HistorizingDomain` is the default implementation of IDomain that internally uses an IOperationHistory to execute transactions in an undoable way.
 
+* * *
+
 <div id="MVC.FX:Gestures">
 </div>
 
