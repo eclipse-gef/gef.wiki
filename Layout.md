@@ -21,6 +21,7 @@ The [Layout](Layout#layout) module of [Layout](Layout) provides abstractions and
 
 <div id="Layout:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.layout**
