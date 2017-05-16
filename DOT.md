@@ -25,6 +25,7 @@ The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for t
 
 <div id="DOT:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.dot.internal**
@@ -92,6 +93,7 @@ The [DOT.UI](DOT#dotui) module of [DOT](DOT) realizes the *DOT Editor* as well a
 
 <div id="DOT.UI:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.dot.internal.ui**
