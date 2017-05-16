@@ -675,24 +675,15 @@ The `FXViewer` is a JavaFX-specific [IViewer](MVC.FX#iviewer-abstractviewer) imp
 
 * * *
 
-MVC.UI
-------
-
--   **feature: org.eclipse.gef.mvc.ui**
--   **bundle: org.eclipse.gef.mvc.ui**
-
-The [MVC.UI](MVC.FX#mvcui) module of [MVC](MVC) provides aspects for an integration into the Eclipse UI:
-
--   Binding the operation history from the Eclipse Workbench.
--   An [UndoablePropertySheetPage](MVC.FX#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
-
 MVC.FX.UI
----------
+------
 
 -   **feature: org.eclipse.gef.mvc.fx.ui**
 -   **bundle: org.eclipse.gef.mvc.fx.ui**
 
-The [MVC.FX.UI](MVC.FX#mvcfxui) module of [MVC](MVC) provides JavaFX-specific aspects for an integration into the Eclipse UI.
+The [MVC.FX.UI](MVC.FX#mvcfxui) module of [MVC](MVC) provides aspects for an integration into the Eclipse UI:
+-   Binding the operation history from the Eclipse Workbench.
+-   An [UndoablePropertySheetPage](MVC.FX#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
 
 * * *
 
