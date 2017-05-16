@@ -18,6 +18,7 @@ The **[FX](FX#fx)** module of [FX](FX) provides enhancements for JavaFX, which c
 
 <div id="FX:Root">
 </div>
+
 ### {Root}
 
 The [{Root}](FX#fx:root) package only provides the bundle activator, [FxBundle](FX#fxbundle).
@@ -72,32 +73,6 @@ The `IComputationStrategy`'s position computation can be based on an arbitrary n
 ~~~
 
 There are three concrete computation strategies, which may be used in different scenarios. The `ProjectionStrategy` computes the closest projection of a given anchored reference point to a reference anchorage geometry outline (usually the geometric or visual outline). The `ChopBoxStrategy` is a specific projection strategy that computes the intersection between a line through the center of the anchorage reference geometry and the given anchored reference point and the outline of the anchorage reference geometry. The `OrthogonalProjectionStrategy` is another specialization that computes the closest horizontal or vertical projection of the anchored reference point to the anchorage geometry outline.
-
-* * *
-
-### Gestures
-
--   **package: org.eclipse.gef.fx.gestures**
-
-The [Gestures](FX#gestures) package provides abstractions to compose related atomic JavaFX events into gestures, i.e. [AbstractMouseDragGesture](FX#abstractmousedraggesture), [AbstractPinchSpreadGesture](FX#abstractpinchspreadgesture), [AbstractRotateGesture](FX#abstractrotategesture), and [AbstractScrollGesture](FX#abstractscrollgesture). A gesture is implemented as an abstract class, with different abstract methods for the various parts of the gesture, i.e. `press()`, `drag()`, and `release()` in the case of an [AbstractMouseDragGesture](FX#abstractmousedraggesture). Besides, every gesture provides a `setScene()` method to register/unregister JavaFX event listeners.
-
-![](images/fx/GEF-FX-gestures.png "GEF-FX-gestures.png")
-
-#### AbstractMouseDragGesture
-
-This `AbstractMouseDragGesture` reports mouse press, drag, and release events.
-
-#### AbstractPinchSpreadGesture
-
-This `AbstractPinchSpreadGesture` reports touch pinch and spread events, i.e. moving two fingers towards each other or away from each other.
-
-#### AbstractRotateGesture
-
-This `AbstractRotateGesture` reports touch rotate events, i.e. dragging two fingers around each other.
-
-#### AbstractScrollGesture
-
-This `AbstractScrollGesture` reports scroll events.
 
 * * *
 
@@ -254,22 +229,6 @@ The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allo
 
 * * *
 
-<div id="FX.SWT:Gestures">
-</div>
-### Gestures
-
--   **package: org.eclipse.gef.fx.ui.gestures**
-
-The [Gestures](FX#fxswt:gestures) package provides support for the conversion of SWT GestureEvent (touch events) to corresponding JavaFX events when embedding a JavaFX scene graph into an SWT application (via [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html)).
-
-![](images/fx/GEF-FX-SWT-gestures.png "GEF-FX-SWT-gestures.png")
-
-#### SWTToFXGestureConverter
-
-The `SWTToFXGestureConverter` can be used to register listeners on an [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html) for an automatic conversion of SWT GestureEvents to corresponding JavaFX events ([javafx.scene.input.RotateEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/RotateEvent.html), [javafx.scene.input.ScrollEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ScrollEvent.html), [javafx.scene.input.SwipeEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/SwipeEvent.html), [javafx.scene.input.ZoomEvent](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/input/ZoomEvent.html)). It is internally used by [FXCanvasEx](FX#fxcanvasex) to transfer gesture events from SWT to JavaFX.
-
-* * *
-
 FX.JFace
 --------
 
@@ -277,6 +236,7 @@ The **[FX.JFace](FX#fxjface)** module of [FX](FX) provides enhanced support for 
 
 <div id="FX.JFace:Root">
 </div>
+
 ### {Root}
 
 The [{Root}](FX#fxjface:root) package provides cell editors and corresponding dialogs to specify JavaFX properties.
