@@ -252,28 +252,7 @@ public class MyModule extends AbstractModule {
 }
 ~~~
 
-In order for the scoping to work properly, the scope has to be bound to a certain adaptable before performing injection of objects:
-
-~~~java
-// enter scope for IAdaptable 'a1'
-AdaptableScopes.enter(a1);
-
-// all injections are now performed in the context of 'a1'
-B b1 = injector.getInstance(B.class);
-
-// switch scope to IAdaptable 'a2'
-AdaptableScopes.enter(a2);
-
-// all injections are now performed in the context of 'a2'
-B b2 = injector.getInstance(B.class); // b2 != b1
-
-// switch back context to 'a1'
-AdaptableScopes.switchTo(a1);
-
-B b3 = injector.getInstance(B.class); // b1 == b3
-~~~
-
-This mechanism is e.g. used by [MVC](MVC) to scope the content models, which are adapters on a respective viewer. For instance, within the context of an IViewer, only one selection model instance should be used, no matter where it is injected; if an IBehavior e.g. uses members injection to obtain a reference to the selection model via a field, it should get the instance that is registered at its viewer.
+Entering the respective AdaptableScope is internally performed by the AdapterInjector.
 
 * * *
 
