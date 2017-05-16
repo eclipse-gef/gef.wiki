@@ -75,7 +75,7 @@ The motivation behind this extension and a short overview is given in [IAdaptabl
 
 Besides the [IAdaptable](Common#iadaptable-adapterkey), [IAdaptable.Bound](Common#iadaptablebound), and [AdapterKey](Common#iadaptable-adapterkey) abstractions that formalize the modernized adaptable pattern, the package also provides a supporting class ([AdaptableSupport](Common#adaptablesupport)) to implement [IAdaptable](Common#iadaptable-adapterkey) in compliance with its contract, as well as a standalone implementation ([AdapterStore](Common#adapterstore)).
 
-#### [IAdaptable](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adaptable/IAdaptable.java), [AdapterKey](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adaptable/AdapterKey.java)
+#### [IAdaptable](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/IAdaptable.java), [AdapterKey](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/AdapterKey.java)
 
 An `IAdaptable` provides facilities to register adapters and to retrieve them via a combination of a type key ([java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) or [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html)) and an (optional) [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) role, which are combined in an `AdapterKey`. Having the option to use a [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html) instead of a simple [java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) key, enables the type-safe retrieval of adapters with parameterized types. The combination with an additional (optional) role enables that multiple adapters of the same type may be registered at an `IAdaptable`.
 
@@ -131,7 +131,7 @@ public class MyAdaptable implements IAdaptable {
 }
 ~~~
 
-#### [AdaptableSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adaptable/AdaptableSupport.java)
+#### [AdaptableSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/AdaptableSupport.java)
 
 To enforce that implementers of [IAdaptable](Common#iadaptable-adapterkey) properly follow the above outlined contract, `AdaptableSupport` may be used. It does not formally implement the [IAdaptable](Common#iadaptable-adapterkey) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
