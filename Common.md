@@ -51,7 +51,7 @@ public class MyActivatable implements IActivatable {
   private ActivatableSupport acs = new ActivatableSupport(this);
 
   public void activate() {
-    acs.activate(null /* pre-activation hook* /, this::doActivate /* post-activation hook */);
+    acs.activate(null /* pre-activation hook */, this::doActivate /* post-activation hook */);
   }
   
   ...
