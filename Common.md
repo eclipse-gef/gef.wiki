@@ -276,7 +276,7 @@ Entering the respective AdaptableScope is internally performed by the AdapterInj
 
 -   **package: org.eclipse.gef.common.attributes**
 
-the [Attributes](Common#attributes) package provides abstractions around string-key based (object) properties.
+The [Attributes](Common#attributes) package provides abstractions around string-key based (object) properties.
 
 #### [IAttributeStore](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/attributes/IAttributeStore.java)
 
