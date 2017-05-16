@@ -658,20 +658,11 @@ The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual 
 
 ### Viewer
 
--   **package: org.eclipse.gef.mvc.viewer**
-
-The [Viewer](MVC.FX#MVC.FX:viewer) package contains the [IViewer](MVC.FX#iviewer-abstractviewer) abstraction and the related [AbstractViewer](MVC.FX#iviewer-abstractviewer) realization.
-
-![](images/mvc/GEF-MVC-viewer.png "GEF-MVC-viewer.png")
-
-<div id="MVC.FX:Viewer">
-</div>
-### Viewer
-
 -   **package: org.eclipse.gef.mvc.fx.viewer**
 
-The [Viewer](MVC.FX#mvcfx:viewer) package contains a JavaFX-specific [IViewer](MVC.FX#iviewer-abstractviewer) implementation.
+The [Viewer](MVC.FX#MVC.FX:viewer) package contains the [IViewer](MVC.FX#iviewer-abstractviewer) abstraction and a related default implementation.
 
+![](images/mvc/GEF-MVC-viewer.png "GEF-MVC-viewer.png")
 ![](images/mvc/GEF-MVC-FX-viewer.png "GEF-MVC-FX-viewer.png")
 
 #### IViewer, AbstractViewer
@@ -705,55 +696,37 @@ The [MVC.FX.UI](MVC.FX#mvcfxui) module of [MVC](MVC) provides JavaFX-specific as
 
 * * *
 
-<div id="MVC.UI:Root">
-</div>
-
-### {Root}
-
--   **package: org.eclipse.gef.mvc.ui**
-
-![](images/mvc/GEF-MVC-UI-root.png "GEF-MVC-UI-root.png")
-
 <div id="MVC.FX.UI:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.mvc.fx.ui**
 
 The [{Root}](MVC.FX#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
 
+![](images/mvc/GEF-MVC-UI-root.png "GEF-MVC-UI-root.png")
 ![](images/mvc/GEF-MVC-FX-UI-root.png "GEF-MVC-FX-UI-root.png")
-
-#### MvcUiModule
-
-The `MvcUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC.FX#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
 
 #### MvcFxUiModule
 
-The `MvcFxUiModule` contains bindings for the JavaFX/Eclipse integration.
+The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC.FX#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
 
 * * * 
 
-<div id="MVC.UI:Parts">
-</div>
-
-### Parts
-
--   **package: org.eclipse.gef.mvc.ui.parts**
-
-![](images/mvc/GEF-MVC-UI-parts.png "GEF-MVC-UI-parts.png")
-
 <div id="MVC.FX.UI:Parts">
 </div>
+
 ### Parts
 
 -   **package: org.eclipse.gef.mvc.fx.ui.parts**
 
-The [Parts](MVC.FX#mvcfxui:parts) package contains spcific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
+The [Parts](MVC.FX#mvcfxui:parts) package contains specific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
 
+![](images/mvc/GEF-MVC-UI-parts.png "GEF-MVC-UI-parts.png")
 ![](images/mvc/GEF-MVC-FX-UI-parts.png "GEF-MVC-FX-UI-parts.png")
 
-<small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC.FX#mvcui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
+<small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC.FX#mvcfxui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
 
 #### ISelectionProviderFactory
 
@@ -781,14 +754,8 @@ The `DeleteActionHandler` handles deletion based on the selected [IContentParts]
 
 * * *
 
-<div id="MVC.UI:Properties">
+<div id="MVC.FX.UI:Properties">
 </div>
-
-### Properties
-
--   **package: org.eclipse.gef.mvc.ui.properties**
-
-![](images/mvc/GEF-MVC-UI-properties.png "GEF-MVC-UI-properties.png")
 
 ### Properties
 
@@ -796,6 +763,7 @@ The `DeleteActionHandler` handles deletion based on the selected [IContentParts]
 
 The [Properties](MVC.FX#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
 
+![](images/mvc/GEF-MVC-UI-properties.png "GEF-MVC-UI-properties.png")
 ![](images/mvc/GEF-MVC-FX-UI-properties.png "GEF-MVC-FX-UI-properties.png")
 
 #### IPropertySheetPageFactory
