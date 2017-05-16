@@ -275,10 +275,6 @@ The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC.FX#iontypehandler) t
 
 The [Models](MVC.FX#MVC.FX:models) package contains all viewer models, i.e. the data constituting a viewer state.
 
-#### ContentModel
-
-The `ContentModel` stores the viewer's contents, i.e. the data that is processed by your application.
-
 #### FocusModel
 
 The `FocusModel` stores the [IVisualPart](MVC.FX#ivisualpart-abstractvisualpart) with keyboard focus, i.e. the part that will receive all keyboard input.
