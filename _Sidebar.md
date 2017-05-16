@@ -4,6 +4,7 @@
   * [Cloudio User Guide](https://github.com/eclipse/gef/wiki/Cloudio-User-Guide)
 * [Developer Documentation](https://github.com/eclipse/gef/wiki#developer-documentation)
   * [Common](https://github.com/eclipse/gef/wiki/Common)
+  * [Geometry](https://github.com/eclipse/gef/wiki/Geometry)
   * [FX](https://github.com/eclipse/gef/wiki/FX)
   * [MVC](https://github.com/eclipse/gef/wiki/MVC)
   * [Graph](https://github.com/eclipse/gef/wiki/Graph)
