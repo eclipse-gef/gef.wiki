@@ -36,13 +36,11 @@ The [Common](Common#common) module of [Common](Common) provides basic abstractio
 
 The [Activate](Common#activate) package provides a general abstraction for objects that maintain an active state ([IActivatable](Common#iactivatable)) as well as a support-class ([ActivatableSupport](Common#activatablesupport)) that can be used as a delegate to simply implement [IActivatable](Common#iactivatable) conferment to its contract.
 
-![](images/common/GEF-Common-activate.png "GEF-Common-activate.png")
-
-#### IActivatable
+#### [IActivatable](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/activate/IActivatable.java)
 
 An `IActivatable` maintains an 'active' state and can be activated and deactivated. The active state of an `IActivatable` is exposed via an (observable) [javafx.beans.property.ReadOnlyBooleanProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyBooleanProperty.html), so listeners can easily observe the active state.
 
-#### ActivatableSupport
+#### [ActivatableSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/activate/ActivatableSupport.java)
 
 To enforce that implementers of [IActivatable](Common#iactivatable) properly follow the above outlined contract, `ActivatableSupport` may be used. It does not formally implement the [IActivatable](Common#iactivatable) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
