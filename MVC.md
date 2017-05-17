@@ -61,19 +61,15 @@ An `IBehavior` is similar to an [IPolicy](MVC#ipolicy-abstractpolicy) in that it
 
 The `AbstractBehavior` handles activation and deactivation and provides methods to add/remove feedback and handle parts using the [IFeedbackPartFactory](MVC#ifeedbackpartfactory) and [IHandlePartFactory](MVC#ihandlepartfactory) of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### BehaviorUtils
-
-The `BehaviorUtils` class provides utility methods for establishing/unestablishing anchored-anchorage relations. These methods are used by the [AbstractBehavior](MVC#ibehavior-abstractbehavior) when adding/removing feedback or handles.
-
 #### ContentBehavior, ContentPartPool
 
 Conceptually, the content parts manifest a 'projection' of the contents towards its visualization. Content parts are created for the 'root' content elements set as contents of the viewer. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) these parts indicate for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
 
 A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
 
-#### HoverBehavior
+#### HoverBehavior, HoverIntentBehavior
 
-The `HoverBehavior` reacts to [HoverModel](MVC#hovermodel) changes. It can be bound to all content parts that should generate feedback/handles when the mouse hovers the part.
+The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
 
 #### SelectionBehavior
 
@@ -91,9 +87,13 @@ The `FocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and tr
 
 The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### HoverBehavior
+#### SnappingBehavior ####
 
-The `HoverBehavior` is listening for [HoverModel](MVC#hovermodel) changes in order to generate feedback/handles when hovering a part.
+The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
+
+#### RevealPrimarySelectionBehavior
+
+The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
 
 * * *
 
@@ -108,7 +108,7 @@ The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idoma
 
 #### IDomain
 
-The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [ITools](MVC#itool-abstracttool). Additionally, the `IDomain` provides an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html), which are used by policies to change the state of the application.
+The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html), which are used by policies to change the state of the application.
 
 #### HistorizingDomain
 
