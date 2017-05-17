@@ -67,7 +67,7 @@ The `BehaviorUtils` class provides utility methods for establishing/unestablishi
 
 #### ContentBehavior, ContentPartPool
 
-The `ContentBehavior` is listening for [ContentModel](MVC#contentmodel) changes to initiate a content synchronization upon changes. During a content synchronization, the currently active content parts are checked against the current content objects, i.e. content parts are created or removed based on the parent-child and anchored-anchorage relations between the content objects as defined by the content parts.
+Conceptually, the content parts manifest a 'projection' of the contents towards its visualization. Content parts are created for the 'root' content elements set as contents of the viewer. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) these parts indicate for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
 
 A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
 
@@ -283,7 +283,6 @@ The `FocusModel` stores the [IVisualPart](MVC#ivisualpart-abstractvisualpart) wi
 
 The `GridModel` stores the viewer's background grid settings:
 
--   *snap-to-grid*, `true` or `false`, indicates whether the visualization should snap to grid points.
 -   *show-grid*, `true` or `false`, indicates whether to show the grid, or not.
 -   *zoom-grid*, `true` or `false`, indicates whether to zoom the grid, or not.
 -   *grid-cell-width*, `Double`, specifies the width of grid cells.
