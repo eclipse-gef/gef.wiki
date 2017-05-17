@@ -196,6 +196,14 @@ An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStroke
 
 An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#fxtypestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
+#### BendFirstAnchorageOnSegmentHandleDragHandler
+
+The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) which can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to bend the host's first anchorage, i.e. manipulate the [org.eclipse.gef.fx.nodes.Connection](FX#connection) visual of the first anchorage of the host [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart). It uses the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the first anchorage.
+
+#### BendOnSegmentDragHandler
+
+The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
+
 #### FocusAndSelectOnClickHandler
 
 The `FocusAndSelectOnClickHandler` is an [IOnClickHandler](MVC#ionclickhandler) that focusses and selects the host part upon mouse click. It manipulates the [FocusModel](MVC#focusmodel) and [SelectionModel](MVC#selectionmodel).
@@ -208,17 +216,11 @@ The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can b
 
 The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [FXTransformPolicy](MVC#fxtransformpolicy) of its host.
 
-#### BendOnSegmentDragHandler
-
-The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
-
 #### NormalizeConnectedOnDragHandler
 
 The `NormalizeConnectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) used to remove superfluous segments of outgoing or incoming [org.eclipse.gef.fx.connection.Connections](FX#connection) with an orthogonal [OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter) when dragging the source or target element. It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the connected parts.
 
-#### BendFirstAnchorageOnSegmentHandleDragHandler
 
-The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) which can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to bend the host's first anchorage, i.e. manipulate the [org.eclipse.gef.fx.nodes.Connection](FX#connection) visual of the first anchorage of the host [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart). It uses the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the first anchorage.
 
 #### ResizeTransformSelectedOnHandleDragHandler
 
