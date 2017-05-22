@@ -563,13 +563,13 @@ The `ViewportPolicy` is a transaction policy that can be used to manipulate [org
 
 -   **package: org.eclipse.gef.mvc.fx.providers**
 
-The [Providers](MVC#mvcfx:providers) package provides a number of [com.google.inject.Provider](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Provider.html), which are used by several mechanisms:
+The [Providers](MVC#mvcfx:providers) package provides a number of [com.google.inject.Provider](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Provider.html) or similar interfaces, which are used by several mechanisms:
 
--   [FXBendConnectionPolicy](MVC#fxbendconnectionpolicy) uses a `Provider&lt;IAnchor&gt;` to find an [org.eclipse.gef.fx.anchors.IAnchor](FX#ianchor-abstractanchor-anchorkey) for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) at which a point of an [org.eclipse.gef.fx.nodes.Connection](FX#connection) can be attached.
--   [FXTransformPolicy](MVC#fxtransformpolicy) uses a `Provider&lt;Affine&gt;` to transform the visual of an [IVisualPart](MVC#ivisualpart-abstractvisualpart).
--   [FXDefaultFocusFeedbackPartFactory, FXDefaultHoverFeebackPartFactory, FXDefaultSelectionFeedbackPartFactory](MVC#fxdefaultfocusfeedbackpartfactory-fxdefaulthoverfeebackpartfactory-fxdefaultselectionfeedbackpartfactory) and [FXDefaultHoverHandlePartFactory, FXDefaultSelectionHandlePartFactory](MVC#fxdefaulthoverhandlepartfactory-fxdefaultselectionhandlepartfactory) use a `Provider&lt;IGeometry&gt;` to determine the position and shape of feedback and handle visuals.
+-   [IBendableContentPart](MVC#ibendablecontentpart) uses an `IAnchorProvider` to find an [org.eclipse.gef.fx.anchors.IAnchor](FX#ianchor-abstractanchor-anchorkey) for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) at which a point of an [org.eclipse.gef.fx.nodes.Connection](FX#connection) can be attached.
+-   [ITransformableContentPart](MVC#itransformablecontentpart) uses a `Provider<Affine>` to transform the visual of an [IVisualPart](MVC#ivisualpart-abstractvisualpart).
+-   [DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory](MVC#defaultfocusfeedbackpartfactory-defaulthoverfeebackpartfactory-defaultselectionfeedbackpartfactory) and [DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory](MVC#defaulthoverintenthandlepartfactory-defaultselectionhandlepartfactory) use a `Provider<IGeometry>` to determine the position and shape of feedback and handle visuals.
 
-#### DefaultAnchorProvider
+#### IAnchorProvider, DefaultAnchorProvider
 
 The ` DefaultAnchorProvider ` provides an anchor for a given (anchorage) [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
@@ -582,6 +582,10 @@ The `TransformProvider` adds an [javafx.scene.transform.Affine](http://docs.orac
 The `GeometricOutlineProvider` and `GeometricBoundsProvider` return the core geometry and related bounds of the visual of the part to which they are bound as an adapter.
 
 The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual (shape) outline and bounds.
+
+#### ISnappingLocationProvider, BoundsSnappingLocationProvider, CenterSnappingLocationProvider, TopLeftSnappingLocationProvider
+
+The `ISnappingLocationProvider` provides snapping locations for alignment feedback. The `BoundsSnappingLocationProvider`, `CenterSnappingLocationProvider`, and `TopLeftSnappingLocationProvider` provide different default behaviors.
 
 * * *
 
