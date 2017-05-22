@@ -131,7 +131,7 @@ The [Gestures](MVC#mvc.fx:gestures) package contains the [IGesture](MVC#igesture
 
 #### IGesture, AbstractGesture
 
-An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are responsible of handling the interaction. Gestures may interleave during an interaction. The initiating gesture will resolve the handler(s) based on an IHandlerResolver.
+An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are actually responsible of handling the interaction. An interaction usually consists of more than one gesture, so gestures may be interleaving. While each gesture maintains a list of active handlers, by default, a gesture resolves handlers by first checking the active handlers of already running gestures. All those handlers, which can also handle the new gesture (i.e. they implement the flag interface) will be considered as active handlers also by the new gesture. If at least one active handler has been resolved this way, no additional handlers will be resolved. Otherwise active handlers for the new scene are resolved as by the initial gesture).
 
 #### ClickDragGesture
 
