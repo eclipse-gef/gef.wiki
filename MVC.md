@@ -635,6 +635,21 @@ The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, on
 
 * * * 
 
+<div id="MVC.FX.UI:Actions">
+</div>
+
+### Actions
+
+-   **package: org.eclipse.gef.mvc.fx.ui.actions**
+
+The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) implementations, e.g. for deleting, scrolling, and zooming.
+
+#### DeleteAction
+
+The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
+
+* * * 
+
 <div id="MVC.FX.UI:Parts">
 </div>
 
@@ -648,13 +663,21 @@ The [Parts](MVC#mvcfxui:parts) package contains specific [org.eclipse.ui.part.Vi
 
 #### ISelectionProviderFactory
 
-The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html).
+The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used in assisted injection.
 
 #### ContentSelectionProvider
 
 The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
 
-#### FXEditor
+#### IDirtyStateProvider, IDirtyStateProviderFactory
+
+The `IDirtyStateProvider` defines an interface that can be used by an AbstractFXEditor to determine and mark the editor state. The `IDirtyStateProviderFactory` can be used to create an `IDirtyStateProvider` for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used for assisted injection.
+
+#### HistoryBasedDirtyStateProvider
+
+A specific IDirtyStateProvider that depends on an IOperationHistory.
+
+#### AbstractFXEditor
 
 The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
@@ -662,13 +685,9 @@ The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse
 
 The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
 
-#### FXView
+#### AbstractFXView
 
 The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
-
-#### DeleteActionHandler
-
-The `DeleteActionHandler` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
 * * *
 
@@ -694,10 +713,6 @@ The `UndoablePropertySheetEntry` provides undo support for changes made to [org.
 #### SetPropertyValueOperation
 
 The `SetPropertyValueOperation` can be used to set or reset the value of a property. It is used by the [UndoablePropertySheetEntry](MVC#undoablepropertysheetpage-undoablepropertysheetentry).
-
-#### ContentPropertySourceAdapterFactory
-
-The `ContentPropertySourceAdapterFactory` adapts the content model objects of [IContentPart](MVC#icontentpart-abstractcontentpart) to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html).
 
 #### FXPaintPropertyDescriptor
 
