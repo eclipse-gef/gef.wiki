@@ -514,9 +514,17 @@ An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), r
 
 An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, behaviors are active by themselves (they actively listen to changes), while policies are always called from the outside (they are passive). Further, the response of an `IPolicy` is meant to be undoable, whereas the response of an [IBehavior](MVC#ibehavior-abstractbehavior) is not.
 
-#### AbstractPolicy
-
 The ` AbstractPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
+
+#### BendConnectionPolicy
+
+The `BendConnectionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that can be used to manipulate the points constituting an [org.eclipse.gef.fx.nodes.Connection](FX#connection), i.e. its start point, way points, and end point. When moving a point the policy takes care of:
+
+-   Removing overlaid neighbor points.
+-   Re-adding temporarily removed neighbor points.
+-   Reconnecting points to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+
+Per default, the `BendConnectionPolicy` can only be applied to those [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. This can be adjusted by sub-classing and overriding the corresponding `#getConnection()` method.
 
 #### ContentPolicy
 
@@ -530,43 +538,21 @@ The `CreationPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the
 
 The `DeletionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
 
-#### AbstractTransformPolicy
+#### FocusTraversalPolicy
 
-The `AbstractTransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
+The `FocusTraversalPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports changing the focus part according to a defined but exchangeable strategy.
 
-#### AbstractResizePolicy
+#### ResizePolicy
 
-The `AbstractResizePolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
+The `ResizePolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
 
-#### AbstractBendPolicy
+#### TransformPolicy
 
-The `AbstractBendPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content bending of [IBendableContentParts](MVC#ibendablecontentpart).
+The `TransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
 
-#### FXChangeViewportPolicy
+#### ViewportPolicy
 
-The `FXChangeViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer).
-
-#### FXTransformPolicy
-
-The `FXTransformPolicy` is a transaction policy that can be used to transform the visual of its host.
-
-#### FXResizePolicy
-
-The `FXResizePolicy` is a transaction policy that can be used to resize the visual of its host.
-
-#### FXBendConnectionPolicy
-
-The `FXBendConnectionPolicy` is a transaction policy that can be used to manipulate the points constituting an [org.eclipse.gef.fx.nodes.Connection](FX#connection), i.e. its start point, way points, and end point. When moving a point the policy takes care of:
-
--   Removing overlaid neighbor points.
--   Re-adding temporarily removed neighbor points.
--   Reconnecting points to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
-
-Per default, the `FXBendConnectionPolicy` can only be applied to those [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. This can be adjusted by sub-classing and overriding the corresponding `#getConnection()` method.
-
-#### FXTransformConnectionPolicy
-
-The `FXTransformConnectionPolicy` is a specialization of [\#FXTransformPolicy](MVC#fxtransformpolicy) that can be applied to [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. Per default, it transforms only those points of a connection that are not bound to an anchorage.
+The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer).
 
 ***
 
