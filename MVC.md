@@ -323,11 +323,11 @@ The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.
 
 #### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
 
-The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations: [ForwardUndoCompositeOperation](MVC#forwardundocompositeoperation) and [ReverseUndoCompositeOperation](MVC#reverseundocompositeoperation).
+The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations:
 
-The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
+* The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
 
-The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
+* The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
 
 #### AddContentChildOperation
 
