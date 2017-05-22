@@ -720,15 +720,15 @@ An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.
 
 * * *
 
-Migration from GEF4 1.x to GEF 5.0.0
-------------------------------------
+Migration from GEF MVC 4.x to GEF MVC 5.x
+-----------------------------------------
 
-Within GEF4 MVC, we took much care of separating generic, rendering-toolkit independent concepts (MVC) from JavaFX-specific aspects (MVC.FX). The motivation behind was to enable a potential reuse of generic concepts also for other rendering toolkits than JavaFX. As it turned out, this was not a wise decision, which is why in GEF 5.0.0 MVC has been merged with MVC.FX and MVC.UI with MVC.FX.UI. There is no longer a separation of JavaFX-independent and specific code. As a consequence, several indirections have been removed and several implementation classes were merged. 
+When rewriting MVC we initially took much care of separating generic, rendering-toolkit independent concepts (MVC) from JavaFX-specific aspects (MVC.FX). The motivation behind was to enable a potential reuse of generic concepts also for other rendering toolkits than JavaFX. As it turned out, this was not a wise decision, which is why we merged MVC with MVC.FX (and MVC.UI with MVC.FX.UI). As a consequence, several indirections have been removed and several implementation classes were merged. The 'FX'-prefix, which was used to differentiate JavaFX-specific implementations from core abstractions, was removed as well.
 
 * * *
 
-Migration from GEF (MVC) 3.x to GEF4 1.x
-----------------------------------------
+Migration from GEF (MVC) 3.x to GEF MVC 4.x (GEF4 MVC)
+------------------------------------------------------
 
 [MVC](MVC) was written completely from scratch. While some proven concepts have been transferred from GEF (MVC) 3.x, central concepts and mechanisms have been reworked. The most notable differences are:
 
