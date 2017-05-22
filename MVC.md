@@ -110,11 +110,9 @@ The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes an
 
 The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idomain-abstractdomain) abstraction and a related default realization.
 
-#### IDomain
+#### Domain, HistorizingDomain
 
 The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
-
-#### HistorizingDomain
 
 The `HistorizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
 
@@ -135,27 +133,27 @@ An `IGesture` delegates input events to corresponding (interaction) [IHandlers](
 
 #### ClickDragGesture
 
-The `ClickDragGesture` registers listeners for mouse click and drag interactions. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was pressed, until a part is found that supports at least one [IFXOnClickHandler](MVC#ifxonclickhandler) or [IFXOnDragHandler](MVC#ifxondraghandler), respectively.
+The `ClickDragGesture` registers listeners for mouse click and drag interactions. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was pressed, until a part is found that supports at least one [IOnClickHandler](MVC#ionclickhandler) or [IOnDragHandler](MVC#iondraghandler), respectively.
 
 #### HoverGesture
 
-The `HoverGesture` registers listeners for mouse hover interaction, i.e. mouse enter and mouse exit events for visuals. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was hovered, until a part is found that supports at least one [IFXOnHoverHandler](MVC#ifxonhoverhandler).
+The `HoverGesture` registers listeners for mouse hover interaction, i.e. mouse enter and mouse exit events for visuals. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was hovered, until a part is found that supports at least one [IOnHoverHandler](MVC#ionhoverhandler).
 
 #### PinchSpreadGesture
 
-The `PinchSpreadGesture` registers listeners for touch pinch/spread gesture interaction, i.e. moving two fingers apart or bringing them together (the default zoom gesture on many touch displays). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IFXOnPinchSpreadHandler](MVC#ifxonpinchspreadhandler).
+The `PinchSpreadGesture` registers listeners for touch pinch/spread gesture interaction, i.e. moving two fingers apart or bringing them together (the default zoom gesture on many touch displays). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler).
 
 #### RotateGesture
 
-The `RotateGesture` registers listeners for touch rotate gesture interaction, i.e. moving two fingers around each other (or moving one finger around another). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IFXOnRotateHandler](MVC#ifxonrotatehandler).
+The `RotateGesture` registers listeners for touch rotate gesture interaction, i.e. moving two fingers around each other (or moving one finger around another). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnRotateHandler](MVC#ionrotatehandler).
 
 #### ScrollGesture
 
-The `ScrollGesture` registers listeners for scroll interaction, which may either be mouse wheel scrolling, or touch scrolling, i.e. dragging two fingers up or down. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was scrolled or touched, until a part is found that supports at least one [IFXOnScrollHandler](MVC#ifxonscrollhandler).
+The `ScrollGesture` registers listeners for scroll interaction, which may either be mouse wheel scrolling, or touch scrolling, i.e. dragging two fingers up or down. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was scrolled or touched, until a part is found that supports at least one [IOnScrollHandler](MVC#ionscrollhandler).
 
 #### TypeStrokeGesture
 
-The `TypeStrokeGesture` registers listeners for keyboard interaction. The currently focused (see [FocusModel](MVC#focusmodel)) [IVisualPart](MVC#ivisualpart-abstractvisualpart) is used as the target part for keyboard interaction if it supports at least one [IFXOnTypeHandler](MVC#ifxontypehandler) and [IFXOnStrokeHandler](MVC#ifxonstrokehandler).
+The `TypeStrokeGesture` registers listeners for keyboard interaction. When resolving [IOnTypeHandler](MVC#iontypehandler) and [IOnStrokeHandler](MVC#ionstrokehandler), the content part controlling the current focus figure will be used as a starting point (it should correspond to the current focus part of the [FocusModel](MVC#focusmodel), as the focus figure is synchronized with it).
 
 * * *
 
@@ -190,19 +188,19 @@ An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the 
 
 #### IOnRotateHandler
 
-An `IOnRotateHandler` is called during a rotate touch gesture by the [RotateGesture](MVC#fxrotategesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which rotate touch interaction is desired.
+An `IOnRotateHandler` is called during a rotate touch gesture by the [RotateGesture](MVC#rotategesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which rotate touch interaction is desired.
 
 #### IOnScrollHandler
 
-An `IOnScrollHandler` is called upon mouse wheel scrolling or during a touch scroll gesture by the [ScrollGesture](MVC#fxscrollgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which scroll interaction is desired.
+An `IOnScrollHandler` is called upon mouse wheel scrolling or during a touch scroll gesture by the [ScrollGesture](MVC#scrollgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which scroll interaction is desired.
 
 #### IOnStrokeHandler
 
-An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#fxtypestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
+An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
 #### IOnTypeHandler
 
-An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#fxtypestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
+An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
 #### BendFirstAnchorageOnSegmentHandleDragHandler
 
@@ -212,67 +210,65 @@ The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#io
 
 The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
 
+#### DeleteSelectedOnTypeHandler
+
+The `DeleteSelectedOnTypeHandler` is an [IOnTypePolicy](MVC#iontypepolicy) that deletes the selected parts when pressing the \<Delete\> key.
+
 #### FocusAndSelectOnClickHandler
 
 The `FocusAndSelectOnClickHandler` is an [IOnClickHandler](MVC#ionclickhandler) that focusses and selects the host part upon mouse click. It manipulates the [FocusModel](MVC#focusmodel) and [SelectionModel](MVC#selectionmodel).
+
+#### HoverOnHoverHandler
+
+The `HoverOnHoverHandler` is an [IOnHoverHandler](MVC#ionhoverhandler) that hovers the host part upon mouse hover. It manipulates the [HoverModel](MVC#hovermodel).
 
 #### MarqueeOnDragHandler
 
 The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to span a marquee selection area covering multiple parts using mouse drag. It manipulates the [SelectionModel](MVC#selectionmodel).
 
-#### TranslateSelectedOnDragHandler
+#### PanOnStrokeHandler
 
-The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [FXTransformPolicy](MVC#fxtransformpolicy) of its host.
+The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
-#### NormalizeConnectedOnDragHandler
+#### PanOrZoomOnScrollHandler
 
-The `NormalizeConnectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) used to remove superfluous segments of outgoing or incoming [org.eclipse.gef.fx.connection.Connections](FX#connection) with an orthogonal [OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter) when dragging the source or target element. It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the connected parts.
-
-
+The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
 #### ResizeTransformSelectedOnHandleDragHandler
 
 The `ResizeTransformSelectedOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and relocate the first anchorage of its host on mouse drag. It is based on [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-#### FXRotateSelectedOnHandleDragHandler
+#### ResizeTranslateFirstAnchorageOnHandleDragHandler
 
-The `FXRotateSelectedOnHandleDragPolicy` is an [IFXOnDragPolicy](MVC#ifxondragpolicy) that that can be applied to [FXSegmentHandlePart](MVC#abstractfxhandlepart-abstractfxsegmenthandlepart-fxcirclesegmenthandlepart-fxrectanglesegmenthandlepart-fxsquaresegmenthandlepart) to rotate the selected parts on mouse drag. It is based on the [FXTransformPolicy](MVC#fxtransformpolicy) of the selected parts.
+The `ResizeTranslageFirstAnchorageOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and transform the visual of its host's first anchorage on mouse drag. It is based on the [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the host's first anchorage.
 
-#### ResizeTransformFirstAnchorageOnHandleDragHandler
+#### RotateSelectedOnHandleDragHandler
 
-The `ResizeTransformFirstAnchorageOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and transform the visual of its host's first anchorage on mouse drag. It is based on the [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the host's first anchorage.
-
-#### FXHoverOnHoverHandler
-
-The `FXHoverOnHoverHandler` is an [IOnHoverHandler](MVC#ionhoverhandler) that hovers the host part upon mouse hover. It manipulates the [HoverModel](MVC#hovermodel).
-
-#### ZoomOnPinchSpreadHandler
-
-The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
+The `RotateSelectedOnHandleDragPolicy` is an [IFXOnDragPolicy](MVC#ifxondragpolicy) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to rotate the selected parts on mouse drag. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
 #### RotateSelectedOnRotateHandler
 
 The `RotateSelectedOnRotateHandler` is an is an [IOnRotateHandler](MVC#ionrotatehandler) that rotates the selected parts with a touch rotate gesture. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-#### PanOrZoomOnScrollHandler
+#### SelectAllOnTypeHandler
 
-The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [FXRootPart](MVC#fxrootpart).
-
-#### DeleteSelectedOnTypeHandler
-
-The `DeleteSelectedOnTypeHandler` is an [IOnTypePolicy](MVC#iontypepolicy) that deletes the selected parts when pressing the \<Delete\> key. It manipulates the [ContentModel](MVC#contentmodel).
-
-#### PanOnTypeHandler
-
-The `PanOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) upon arrow key presses. It is based on the [FXChangeViewportPolicy](MVC#fxchangeviewportpolicy) of the [FXRootPart](MVC#fxrootpart).
+The `SelectAllOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects all content parts of the viewer.
 
 #### SelectFocusedOnTypeHandler
 
 The `SelectFocusedOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects/deselects the focus element on (select) key type. It manipulates the [FocusModel](MVC#focusmodel).
 
+#### TranslateSelectedOnDragHandler
+
+The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [TransformPolicy](MVC#transformpolicy) of its host.
+
 #### TraverseFocusOnTypeHandler
 
 The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that traverses the focus element on (tab) key type. It manipulates the [FocusModel](MVC#focusmodel).
+
+#### ZoomOnPinchSpreadHandler
+
+The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
 
 * * *
 
@@ -306,6 +302,10 @@ The `HoverModel` stores the currently hovered [IVisualPart](MVC#ivisualpart-abst
 
 The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
+#### SnappingModel
+
+The `SnappingModel` stores all currently available snapping locations, which is used to indicate alignment feedback.
+
 * * *
 
 <div id="MVC.FX:Operations">
@@ -321,9 +321,13 @@ The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation]
 
 The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html), which further supports querying for content relevance and effect of the encapsulated operation.
 
-#### AbstractCompositeOperation
+#### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
 
 The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations: [ForwardUndoCompositeOperation](MVC#forwardundocompositeoperation) and [ReverseUndoCompositeOperation](MVC#reverseundocompositeoperation).
+
+The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
+
+The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
 
 #### AddContentChildOperation
 
@@ -337,6 +341,10 @@ The `AttachToContentAnchorageOperation` can be used to attach an [IContentPart](
 
 This operation is the counterpart of the [DetachFromContentAnchorageOperation](MVC#detachfromcontentanchorageoperation).
 
+#### BendConnectionOperation
+
+The `BendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+
 #### BendContentOperation
 
 The `BendContentOperation` allows to bend the content of an [BendableContentPart](MVC#ibendablecontentpart).
@@ -349,6 +357,14 @@ The `ChangeContentsOperation` allows to exchange the contents hold by the [Conte
 
 The `ChangeFocusOperation` can be used to set the currently focused part by manipulating the [FocusModel](MVC#focusmodel).
 
+#### ChangeSelectionOperation
+
+The `ChangeSelectionOperation` can be used to set the currently selected part8s) by manipulating the [SelectionModel](MVC#selectionmodel).
+
+#### ChangeViewportOperation
+
+The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
+
 #### DeselectOperation
 
 The ` DeselectOperation ` can be used to clear the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
@@ -358,10 +374,6 @@ The ` DeselectOperation ` can be used to clear the currently selected parts by m
 The `DetachFromContentAnchorageOperation` can be used to detach an [IContentPart](MVC#icontentpart-abstractcontentpart) from a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `detachFromContentAnchorage()` method for doing this.
 
 This operation is the counterpart of the [AttachToContentAnchorageOperation](MVC#attachtocontentanchorageoperation).
-
-#### ForwardUndoCompositeOperation
-
-The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
 
 #### RemoveContentChildOperation
 
@@ -373,9 +385,13 @@ This operation is the counterpart of the [AddContentChildOperation](MVC#addconte
 
 The `ResizeContentOperation` allows to resize the contents of an [ResizableContentPart](MVC#iresizablecontentpart).
 
-#### ReverseUndoCompositeOperation
+#### ResizeOperation
 
-The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
+The `ResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
+
+#### RevealOperation
+
+The `RevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer-abstractviewer).
 
 #### SelectOperation
 
@@ -389,25 +405,9 @@ The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisua
 
 The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
 
-#### BendConnectionOperation
+#### TransformVisualOperation
 
-The `BendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
-
-#### ChangeViewportOperation
-
-The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
-
-#### ResizeOperation
-
-The `ResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
-
-#### RevealOperation
-
-The `RevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer-abstractviewer).
-
-#### TransformOperation
-
-The `TransformOperation` can be used to manipulate the transformation associated with an [IVisualPart](MVC#ivisualpart-abstractvisualpart) due to [FXTransformProvider](MVC#transformprovider).
+The `TransformVisualOperation` can be used to manipulate the visual associated with an [ITransformableContentPart](MVC#itransformablecontentpart).
 
 * * *
 
@@ -630,9 +630,9 @@ The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual 
 
 The [Viewer](MVC#MVC.FX:viewer) package contains the [IViewer](MVC#iviewer-abstractviewer) abstraction and a related default implementation.
 
-#### IViewer, AbstractViewer
+#### IViewer, InfiniteCanvasViewer
 
-An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-abstractdomain).
+An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historizingdomain).
 
 #### InfiniteCanvasViewer
 
