@@ -15,13 +15,13 @@ MVC.FX
 -   **feature: org.eclipse.gef.mvc.fx**
 -   **bundle: org.eclipse.gef.mvc.fx**
 
-As indicated by its name, the [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides a model-view-controller architecture that can be used to build up graphical editors and views. It is bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm) and provides abstractions and implementations that are independent of the Eclipse UI. 
+As indicated by its name, the [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides a model-view-controller architecture that can be used to build up graphical editors and views. It is bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm) but provides abstractions and implementations that are independent of the Eclipse UI. 
 
-In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts' (while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone). A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer-abstractviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-abstractrootpart)).
+In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts', while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone. A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer-abstractviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-abstractrootpart)).
 
 Besides the *parent-child* relationship that establishes the hierarchy, *visual parts* may also be related to each other by means of an *anchorage-anchor* relationship. That is, a *visual part* that is placed at an arbitrary location within the hierarchy may be *anchored* on another *anchorage* part. As the visual part hierarchy has to correspond to the visual hierarchy, this mechanism is very useful when parts that control visuals that are placed in arbitrary places within the visual hierarchy have to be related to each other. In a graphical application that usually organizes visuals into layers, it can for instance be used to update feedback or handles. By explicitly anchoring a *feedback part* on an underlying (*anchorage*) target *content part*, the *feedback part* inter alia obtains the necessary hooks to listen for changes of the *content part* visual (e.g. position changes) and to update its own feedback visual accordingly.
 
-A user interaction is comprised of one or more (interleaving) gestures like mouse-based press-drag-release or touch-based pinch/spread. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. It comprises a continuous sequence of relevated events a user produces via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacts with these handlers instead of the  part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler, and interleaving gestures will forward their events to this handler in case it is capable of handling the interaction (or discard the events otherwise). A handler may thus handle multiple (interleaving) gestures (e.g. what to do on click/drag) or most likely a complete interaction. 
+A user interaction is comprised of one or more (interleaving) gestures like mouse-based press-drag-release or touch-based pinch/spread. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. Each gesture comprises a continuous sequence of relevated events a user produces via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacts with these handlers instead of the  part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler(s), and interleaving gestures will forward their events to this/these handler(s) in case it is/they are capable of handling the interaction (or discard the events otherwise). A handler may thus handle multiple (interleaving) gestures (e.g. what to do on click/drag). 
 
 The response to an interaction is encapsulated into a (compound) operation, which is locally executed during the interaction to indicate 'live' feedback to the user. The active handler may handle the response to an interaction directly, e.g. by providing an operation that manipulates the viewer state (e.g. changing the current selection when the target part gets clicked), or it can delegate it to certain *policies* ([IPolicy](MVC#ipolicy-abstractbehavior)). They are attached ot parts as well and encapsulate certain 'shared' logic. The gesture that concludes the interaction is responsible of executing the (compound) operation in a single (undoable) transaction. As an interaction may span several viewers (e.g. a drag/drop operation), gestures are bound to a *domain* ([IDomain](MVC#idomain-abstractdomain)), to which also all viewers that make up a graphical application are bound. The *domain* maintains a global operation history and facilities to initialize and commit transactions.  
 
@@ -37,6 +37,10 @@ The viewer state (e.g. the current selection), which might be manipulated as the
 -   **package: org.eclipse.gef.mvc.fx**
 
 The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)]) with default bindings for [MVC.FX](MVC#mvcfx).
+
+#### MvcFxBundle
+
+The `MvcFxBundle` is the bundle activator of the MVC.FX bundle.
 
 #### MvcFxModule
 
@@ -55,29 +59,21 @@ The [Behaviors](MVC#MVC.FX:behaviors) package contains the [IBehavior](MVC#ibeha
 
 #### IBehavior, AbstractBehavior
 
-An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel) or [ContentModel](MVC#contentmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering listeners can thus be performed during the activation and deactivation respectively.
+An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering listeners can thus be performed during the activation and deactivation respectively.
 
 An `IBehavior` is similar to an [IPolicy](MVC#ipolicy-abstractpolicy) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, policies are not active by themselves (they are always called from the outside). Further, the response of an `IBehavior` is not meant to be undoable, whereas the response of an [IPolicy](MVC#ipolicy-abstractpolicy) is.
 
 The `AbstractBehavior` handles activation and deactivation and provides methods to add/remove feedback and handle parts using the [IFeedbackPartFactory](MVC#ifeedbackpartfactory) and [IHandlePartFactory](MVC#ihandlepartfactory) of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### ContentBehavior, ContentPartPool
-
-Conceptually, the content parts manifest a 'projection' of the contents towards its visualization. Content parts are created for the 'root' content elements set as contents of the viewer. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) these parts indicate for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
-
-A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
-
-#### HoverBehavior, HoverIntentBehavior
-
-The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
-
-#### SelectionBehavior
-
-The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It can be bound to all content parts that should generate feedback/handles when the part is selected.
-
 #### ConnectionClickableAreaBehavior
 
-The ` ConnectionClickableAreaBehavior ` controls the size of the connection's curve node visible area dependent on the zoom level.
+The ` ConnectionClickableAreaBehavior ` controls the size of the connection's curve node (invisible) clickable area dependent on the zoom level. This allows to 'hit' connections even when the zoom level is very low.
+
+#### ContentBehavior, ContentPartPool
+
+Conceptually, the content parts manifest a 'projection' of the contents of a viewer towards its visualization. They are created recursively, beginning with those contents elements referred to by the viewer's contents property. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) each content part indicates for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
+
+A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
 
 #### FocusBehavior
 
@@ -87,13 +83,21 @@ The `FocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and tr
 
 The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### SnappingBehavior ####
+#### HoverBehavior, HoverIntentBehavior
 
-The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
+The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
 
 #### RevealPrimarySelectionBehavior
 
-The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
+The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
+
+#### SelectionBehavior
+
+The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It generates feedback/handles when the part is selected.
+
+#### SnappingBehavior ####
+
+The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
 
 * * *
 
@@ -108,11 +112,11 @@ The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idoma
 
 #### IDomain
 
-The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html), which are used by policies to change the state of the application.
+The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
 
 #### HistorizingDomain
 
-The `HistorizingDomain` is the default implementation of IDomain that internally uses an IOperationHistory to execute transactions in an undoable way.
+The `HistorizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
 
 * * *
 
@@ -127,7 +131,7 @@ The [Gestures](MVC#mvc.fx:gestures) package contains the [IGesture](MVC#igesture
 
 #### IGesture, AbstractGesture
 
-An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler), which are responsible of handling the interaction.
+An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are responsible of handling the interaction. Gestures may interleave during an interaction. The initiating gesture will resolve the handler(s) based on an IHandlerResolver.
 
 #### ClickDragGesture
 
@@ -163,6 +167,10 @@ The `TypeStrokeGesture` registers listeners for keyboard interaction. The curren
 -   **package: org.eclipse.gef.mvc.fx.handlers**
 
 The [Handlers](MVC#mvcfx:handlers) package contains contains the [IHandler](MVC#ihandler) abstractions for various supported gestures as well as related default implementations.
+
+#### IHandler, AbstractHandler
+
+An `IHandler` encapsulates the response to an interaction gesture into a transactional operation. The operation may be directly constructed or a policy may be used for this purpose.
 
 #### IOnClickHandler
 
