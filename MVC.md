@@ -465,7 +465,7 @@ The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#m
 
 The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
 
-### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
+#### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
 
 `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
 
