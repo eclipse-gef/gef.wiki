@@ -435,25 +435,15 @@ Moreover, an `IVisualPart` exposes observable properties for:
 -   `"anchorages"`: The anchorages of this visual part changed.
 -   `"anchoreds"`: The anchoreds of this visual part changed.
 
-#### IRootPart, AbstractRootPart
+#### IRootPart, LayeredRootPart
 
 The `IRootPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. There is exactly one `IRootPart` per [IViewer](MVC#iviewer-abstractviewer). It contains all [IContentParts](MVC#icontentpart-abstractcontentpart), [IFeedbackParts](MVC#ifeedbackpart-abstractfeedbackpart), and [IHandleParts](MVC#ihandlepart-abstracthandlepart) as children and manages the root visuals.
+
+The `LayeredRootPart` is the default implementation, which provides a content layer, a feedback layer, and a handle layer in which the visuals of the corresponding parts are displayed. The feedback layer is above the content layer, and the handle layer is above the feedback layer.
 
 #### IContentPart, AbstractContentPart
 
 The `IContentPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Content parts are bound to content model elements, i.e. they provide a link to the model, and allow manipulations of the model via `addContentChild()`, `removeContentChild()`, `attachToContentAnchorage()`, and `detachFromContentAnchorage()`.
-
-#### IFeedbackPart, AbstractFeedbackPart
-
-The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
-
-#### IHandlePart, AbstractHandlePart
-
-The `IHandlePart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Handle parts are used for visual handles, which can be used for interaction, i.e. to manipulate elements. They are usually rendered on top of the feedback parts.
-
-#### IContentPartFactory
-
-The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
 
 #### ITransformableContentPart
 
@@ -467,57 +457,45 @@ The ` IResizableContentPart ` interface is to be implemented by [IContentParts](
 
 The ` IBendableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support bending of their content (i.e. manipulation throw inserting or moving of bend points). This is e.g. used to persist a bend operation.
 
-#### IFeedbackPartFactory
+#### IContentPartFactory
+
+The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
+
+#### IFeedbackPart, AbstractFeedbackPart
+
+The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
+
+### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
+
+`FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
+
+#### IFeedbackPartFactory, DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory, DefaultSnappingFeedbackPartFactory
 
 The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
-#### IHandlePartFactory
+The ` DefaultFocusFeedbackPartFactory `, `DefaultHoverFeebackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
+
+#### IHandlePart, AbstractHandlePart
+
+The `IHandlePart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Handle parts are used for visual handles, which can be used for interaction, i.e. to manipulate elements. They are usually rendered on top of the feedback parts.
+
+#### AbstractSegmentHandlePart, CircleSegmentHandlePart, RectangleSegmentHandlePart, SquareSegmentHandlePart
+
+The `AbstractSegmentHandlePart` is a specialization of the `AbstractHandlePart` which is bound to a segment of a poly-bezier handle geometry, represented by an array of BezierCurves. A segment index identifies that segment (0, 1, 2, ...). A segment parameter specifies the position of this handle part on the segment (0 = start, 0.5 = mid, 1 = end).
+
+The `CircleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Circle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Circle.html) for the handle visualization.
+
+The `RectangleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
+
+#### IHandlePartFactory, DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory
 
 The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
+
+The ` DefaultHoverIntentHandlePartFactory ` and ` DefaultSelectionHandlePartFactory ` use `CircleSegmentHandlePart`, `RectangleSegmentHandlePart`, and `SquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
 
 #### PartUtils
 
 The `PartUtils` class is a collection of utility methods when working with visual parts.
-
-#### AbstractFXContentPart
-
-The `AbstractFXContentPart` is a specialization of the AbstractContentPart which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register its whole visual hierarchy at the visual-part-map.
-
-#### AbstractFXFeedbackPart, FXHoverFeedbackPart, FXSelectionFeedbackPart, FXSelectionLinkFeedbackPart
-
-The `AbstractFXFeedbackPart` is a specialization of the [AbstractFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart) which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register a [org.eclipse.gef.fx.listeners.VisualChangeListener](FX#visualchangelistener) upon attachment to an anchorage which refreshes the feedback visual upon anchorage visual changes.
-
-The `FXHoverFeedbackPart` displays a feedback geometry in response to [HoverModel](MVC#hovermodel) changes.
-
-The `FXSelectionFeedbackPart` displays a feedback geometry in response to [SelectionModel](MVC#selectionmodel) changes and [FocusModel](MVC#focusmodel) changes.
-
-The `FXSelectionLinkFeedbackPart` is a specialization of the `FXSelectionFeedbackPart` which displays a dashed feedback geometry in response to [SelectionModel](MVC#selectionmodel) changes and [FocusModel](MVC#focusmodel) changes.
-
-#### FXDefaultFocusFeedbackPartFactory, FXDefaultHoverFeebackPartFactory, FXDefaultSelectionFeedbackPartFactory
-
-The ` FXDefaultFocusFeedbackPartFactory `, `FXDefaultHoverFeebackPartFactory` and ` FXDefaultSelectionFeedbackPartFactory` use `FXHoverFeedbackPart`, `FXSelectionFeedbackPart`, and `FXSelectionLinkFeedbackPart` for generating feedback if the associated geometry provider is bound as an adapter on the hovered/selected part.
-
-#### AbstractFXHandlePart, AbstractFXSegmentHandlePart, FXCircleSegmentHandlePart, FXRectangleSegmentHandlePart, FXSquareSegmentHandlePart
-
-The `AbstractFXHandlePart` is a specialization of the [AbstractHandlePart](MVC#ihandlepart-abstracthandlepart) which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register a [org.eclipse.gef.fx.listeners.VisualChangeListener](FX#visualchangelistener) upon attachment to an anchorage which refreshes the handle visual upon anchorage visual changes.
-
-The `AbstractFXSegmentHandlePart` is a specialization of the `AbstractFXHandlePart` which is bound to a segment of a poly-bezier handle geometry, represented by an array of BezierCurves. A segment index identifies that segment (0, 1, 2, ...). A segment parameter specifies the position of this handle part on the segment (0 = start, 0.5 = mid, 1 = end).
-
-The `FXCircleSegmentHandlePart` is a specialization of the `AbstractFXSegmentHandlePart` which uses a [javafx.scene.shape.Circle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Circle.html) for the handle visualization.
-
-The `FXRectangleSegmentHandlePart` is a specialization of the `AbstractFXSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
-
-The `AbstractFXRootPart` is a specialization of the [AbstractRootPart](MVC#irootpart-abstractrootpart) which establishes [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) as the visual root type. It does also register the part as soon as a link to the [IViewer](MVC#iviewer-abstractviewer) is obtained.
-
-#### FXDefaultHoverHandlePartFactory, FXDefaultSelectionHandlePartFactory
-
-The ` FXDefaultHoverHandlePartFactory ` and ` FXDefaultSelectionHandlePartFactory ` use `FXCircleSegmentHandlePart`, `FXRectangleSegmentHandlePart`, and `FXSquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
-
-#### FXRootPart
-
-The `FXRootPart` provides a content layer, a feedback layer, and a handle layer in which the visuals of the corresponding parts are displayed. The feedback layer is above the content layer, and the handle layer is above the feedback layer.
-
-#### FXPartUtils
 
 * * *
 
