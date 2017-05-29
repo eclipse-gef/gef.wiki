@@ -28,11 +28,9 @@ The [Layout](Layout#layout) module of [Layout](Layout) provides abstractions and
 
 The [{Root}](Layout#layout:root) package provides support for automatic layout. Automatic layout is performed by [ILayoutAlgorithm](Layout#ilayoutalgorithm) implementations. Each [ILayoutAlgorithm](Layout#ilayoutalgorithm) is bound to a [LayoutContext](Layout#layoutcontext), which provides all necessary information about *what* is to be layouted and *how*. The *what* is described in terms of a [Graph](Graph) input model. An [ILayoutFilter](Layout#ilayoutfilter) can be used to sort out those graph elements that are (currently) not of relevance for layouting. Details about the *what* can be inferred from *properties* ([LayoutProperties](Layout#layoutproperties)) that can be attributed to all layout abstractions. These can also be used to influence *how* the layout algorithm performs the layout.
 
-![](images/layout/GEF-Layout-layout.png "GEF-Layout-layout.png")
-
 #### ILayoutAlgorithm
 
-`ILayoutAlgorithm` is the base abstraction for all layout algorithm implementations. An `ILayoutAlgorithm` needs a reference to a [LayoutContext](Layout#layoutcontext), which provides information about what is to be layouted in terms of a [Graph](Graph#graph-node-edge), which will have to be attributed in addition with respective properties that are required by the algorithm.
+`ILayoutAlgorithm` is the base abstraction for all layout algorithm implementations. To perform a layout pass, an `ILayoutAlgorithm` needs a reference to a [LayoutContext](Layout#layoutcontext), which provides information about what is to be layouted in terms of a [Graph](Graph#graph-node-edge), which will have to be attributed in addition with respective properties that are required by the algorithm.
 
 #### LayoutContext
 
