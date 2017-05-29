@@ -124,15 +124,9 @@ public static void main(String[] args) {
 
 The [Algorithms](Layout#algorithms) package provides different implementations of concrete layout algorithms. There are a couple of simple algorithms that arrange nodes in a grid ([GridLayoutAlgorithm](Layout#gridlayoutalgorithm)), a single column or row ([BoxLayoutAlgorithm](Layout#boxlayoutalgorithm)), or which simply prevent overlapping of nodes ([HorizontalShiftLayoutAlgorithm](Layout#horizontalshiftlayoutalgorithm)).
 
-![](images/layout/GEF-Layout-algorithms-simple.png "GEF-Layout-algorithms-simple.png")
-
 There are also tree-based algorithms that arrange nodes in a classical ([TreeLayoutAlgorithm](Layout#treelayoutalgorithm)) or radial tree ([RadialLayoutAlgorithm](Layout#radiallayoutalgorithm)), as well as a dedicated algorithm that optimizes folding and unfolding of sub-trees based on the available size ([SpaceTreeLayoutAlgorithm](Layout#spacetreelayoutalgorithm)).
 
-![](images/layout/GEF-Layout-algorithms-treebased.png "GEF-Layout-algorithms-treebased.png")
-
 Last, there is the implementation ([SugiyamaLayoutAlgorithm](Layout#sugiyamalayoutalgorithm)) of a rank-based algorithm as published by Kozo Sugiyama, Shojiro Tagawa, and Mitsuhiko Toda in their paper about [Methods for Visual Understanding of Hierarchical System Structures](http://ieeexplore.ieee.org/xpl/abstractAuthors.jsp?arnumber=4308636).
-
-![](images/layout/GEF-Layout-algorithms-sugiyama.png "GEF-Layout-algorithms-sugiyama.png")
 
 #### GridLayoutAlgorithm
 
