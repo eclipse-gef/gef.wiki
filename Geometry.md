@@ -430,8 +430,6 @@ gc.fillPath(new org.eclipse.swt.graphics.Path(Display.getCurrent(), Geometry2SWT
 
 The [Euclidean](Geometry#euclidean) package provides core abstractions ([Vector](Geometry#vector), [Straight](Geometry#straight), and [Angle](Geometry#angle)) to support calculations within 2-dimensional Euclidean space.
 
-![Angle, Vector, and Straight](images/geometry/GEFGeometry-euclidean.png "Angle, Vector, and Straight")
-
 #### Angle
 
 Considering rotation and the angular relationship of two straight lines, `Angle` objects come into play. They abstract over the two commonly used angle units, degrees and radians. The user has to specify the unit of the value an `Angle` object is constructed from. Moreover, the user can read the value of an `Angle` object in either degrees or radians. Therefore, the use of `Angle` objects assures that correct values are used in calculations. This indirection is done due to an inconsistency of several APIs, for example, org.eclipse.swt.graphics.Transform vs. org.eclipse.draw2d.geometry.Transform.
