@@ -319,7 +319,7 @@ The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation]
 
 #### ITransactionalOperation
 
-The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html), which further supports querying for content relevance and effect of the encapsulated operation.
+The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html), which further supports querying for content relevance of a change. Each `ITransactionalOperation` should be safe against repeated execution. That is, execute() and redo() should always transfer from a given 'current' state to a 'final' state, while undo() should always transfer from a 'current' state back to the 'initial' state. In order to check whether an 'ITransactionalOperation' had an effect, is provides an isNoop() callback. This is to test the 'initial' against the 'final' state, after the operation already has been executed/redo/undone.
 
 #### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
 
