@@ -647,9 +647,21 @@ The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.
 #### AbstractViewerAction, AbstractViewerContributionItem
 The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
 
+#### AbstractViewerActionGroup
+
+The `AbstractViewerActionGroup` is an extension of [org.eclipse.ui.actions.ActionGroup](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html), which can group AbstractViewerActions and AbstractViewerContributionsItems.
+
 #### DeleteAction
 
-The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart).
+The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
+
+#### SelectAllAction
+
+The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
+
+#### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, Zoom ActionGroup
+
+#### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup
 
 * * * 
 
