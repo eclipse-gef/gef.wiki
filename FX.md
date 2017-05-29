@@ -23,8 +23,6 @@ The **[FX](FX#fx)** module of [FX](FX) provides enhancements for JavaFX, which c
 
 The [{Root}](FX#fx:root) package only provides the bundle activator, [FxBundle](FX#fxbundle).
 
-![](images/fx/GEF-FX-root.png "GEF-FX-root.png")
-
 #### FxBundle
 
 The `FxBundle` is the bundle activator.
@@ -36,8 +34,6 @@ The `FxBundle` is the bundle activator.
 -   **package: org.eclipse.gef.fx.anchors**
 
 The [Anchors](FX#anchors) package provides a visual anchor abstraction ([IAnchor](FX#ianchor-abstractanchor-anchorkey)), a related abstract base implementation ([AbstractAnchor](FX#ianchor-abstractanchor-anchorkey)), as well as concrete anchor implementations ([StaticAnchor](FX#staticanchor), [DynamicAnchor](FX#dynamicanchor-icomputationstrategy-projectionstrategy-orthogonalprojectionstrategy-chopboxstrategy)) to manage dynamic positioning of visuals in dependence of others.
-
-![](images/fx/GEF-FX-anchors.png "GEF-FX-anchors.png")
 
 #### IAnchor, AbstractAnchor, AnchorKey
 
@@ -54,8 +50,6 @@ The `StaticAnchor` is, conceivably, the most simple anchor implementation. It pr
 #### DynamicAnchor, IComputationStrategy, ProjectionStrategy, OrthogonalProjectionStrategy, ChopBoxStrategy
 
 The `DynamicAnchor` support calculation of 'dynamic' positions for anchored visuals, delegating the calculation to a respective `IComputationStrategy`, which can be exchanged.
-
-![](images/fx/GEF-FX-anchors-chopbox.png "GEF-FX-anchors-chopbox.png")
 
 The `IComputationStrategy`'s position computation can be based on an arbitrary number of `Parameter`s, which may either depend on the anchorage visual (static) or on the anchored visual (dynamic). These parameters are maintained by the `DynamicAnchor` and need to be provided by clients. As they are implemented as object properties, their values may simply by provided through JavaFX bindings:
 
@@ -82,8 +76,6 @@ There are three concrete computation strategies, which may be used in different 
 
 The [Listeners](FX#listeners) package provides a [VisualChangeListener](FX#visualchangelistener), which can be used to recognize visual changes of one observed [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html) visual relative to an observer visual.
 
-![](images/fx/GEF-FX-listeners.png "GEF-FX-listeners.png")
-
 #### VisualChangeListener
 
 A `VisualChangeListener` examines a visual's bounds-in-local and local-to-parent-transform properties (JavaFX Properties) and reports all related visual changes. A bounds-in-local change occurs when the observed visual's effect, clip, stroke, local transformations, or geometric bounds change. A local-to-parent-transform change occurs when the observed visual undergoes a transformation change. Transformation listeners are registered for all visuals in the hierarchy up to (but excluding) the common parent of observed and a respective observer visual, so that all changes relative to the observer visual are recognized.
@@ -103,10 +95,6 @@ The [Nodes](FX#nodes) package provides
 -   a visual to display an image which is overlayed by another image on mouse hover: [HoverOverlayImageView](FX#hoveroverlayimageview).
 -   a custom infinite canvas implementation: [InfiniteCanvas](FX#infinitecanvas).
 -   utilities (picking nodes, querying the pointer location, transformations): [NodeUtils](FX#nodeutils), [CursorUtils](FX#cursorutils), [Geometry2Shape, Shape2Geometry](FX#geometry2shape-shape2geometry).
-
-![](images/fx/GEF-FX-nodes.png "GEF-FX-nodes.png")
-
-![](images/fx/GEF-FX-nodes-connection.png "GEF-FX-nodes-connection.png")
 
 #### GeometryNode
 
@@ -185,8 +173,6 @@ The **[FX.SWT](FX#fxswt)** module of [FX](FX) provides enhanced support for inte
 
 The [Canvas](FX#canvas) package provides a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), adding support for various JavaFX/SWT integration functionality.
 
-![](images/fx/GEF-FX-SWT-canvas.png "GEF-FX-SWT-canvas.png")
-
 #### FXCanvasEx
 
 The `FXCanvasEx` is a replacement for the [javafx.embed.swt.FXCanvas](http://docs.oracle.com/javafx/2/api/index.html?javafx/embed/swt/FXCanvas.html), providing support for various functionality which is missing. The `FXCanvasEx` forwards SWT GestureEvents (touch events) to JavaFX, notifies all SWT FocusListeners (additional to forwarding them to JavaFX), and supports changing the SWT Cursor based on the [javafx.scene.Cursor](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Cursor.html).
@@ -203,15 +189,9 @@ The `IFXCanvasFactory` handles the construction of an [javafx.embed.swt.FXCanvas
 
 The [Controls](FX#controls) package provides a counterpart to the JavaFX/SWT integration, i.e. embedding SWT Controls into a JavaFX scene graph.
 
-![](images/fx/GEF-FX-SWT-controls.png "GEF-FX-SWT-controls.png")
-
 #### FXControlAdapter
 
-The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) and allows to embed an SWT Control into a JavaFX scene graph. The control will automatically be re-created using an [IControlFactory](FX#icontrolfactory) whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
-
-#### IControlFactory
-
-An `IControlFactory` is responsible for creating an SWT Control (for an [FXControlAdapter](FX#fxcontroladapter)).
+The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/layout/Region.html) and allows to embed an SWT Control into a JavaFX scene graph. The control will automatically be re-created using an FXControlAdapter.IControlFactory whenever the JavaFX scene graph changes, and its bounds will be updated whenever the `FXControlAdapter` is resized or relocated.
 
 #### FXColorPicker, FXSimpleLinearGradientPicker, FXAdvancedLinearGradientPicker
 
@@ -240,8 +220,6 @@ The **[FX.JFace](FX#fxjface)** module of [FX](FX) provides enhanced support for 
 ### {Root}
 
 The [{Root}](FX#fxjface:root) package provides cell editors and corresponding dialogs to specify JavaFX properties.
-
-![](images/fx/GEF-FX-JFace-root.png "GEF-FX-JFace-root.png")
 
 #### FXPaintCellEditor
 
