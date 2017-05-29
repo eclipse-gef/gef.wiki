@@ -642,7 +642,7 @@ The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, on
 
 -   **package: org.eclipse.gef.mvc.fx.ui.actions**
 
-The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) implementations, e.g. for deleting, scrolling, and zooming.
+The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html) implementations for deleting, scrolling, and zooming, as well as specific related [org.eclipse.ui.actions.ActionGroups](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html).
 
 #### AbstractViewerAction, AbstractViewerContributionItem
 The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
