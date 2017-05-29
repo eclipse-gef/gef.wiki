@@ -659,9 +659,13 @@ The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#ic
 
 The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-#### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, Zoom ActionGroup
+#### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, ZoomActionGroup
 
-#### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup
+The `AbstractZoomAction` is an abstract base implementation for all actions that are related to zooming of the content viewer. `ZoomInAction`, `ZoomOutAction`, and `ZoomResetAction` provide concrete implementations based on it. The `ZoomComboContributionItem` and `ZoomScaleContributionItem` provide SWT combo and scales for adjusting the zoom level. The `ZoomActionGroup` combines the different zoom-related actions and contribution items into a single action group.
+
+#### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup.
+
+The `AbstractScrollAction` is an abstract base implementation for all actions that are related to scrolling of the content viewer's viewport. `ScrollBottomLeftAction`, `ScrollBottomRightAction`, `ScrollCenterAction`, `ScrollTopLeftAction`, and `ScrollTopRightAction` provide concrete implementations based on it. The `ScrollActionGroup` combines the different scroll-related actions into a single action group.
 
 * * * 
 
