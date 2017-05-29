@@ -319,7 +319,9 @@ The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation]
 
 #### ITransactionalOperation
 
-The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html), which further supports querying for content relevance of a change. Each `ITransactionalOperation` should be safe against repeated execution. That is, execute() and redo() should always transfer from a given 'current' state to a 'final' state, while undo() should always transfer from a 'current' state back to the 'initial' state. In order to check whether an 'ITransactionalOperation' had an effect, is provides an isNoop() callback. This is to test the 'initial' against the 'final' state, after the operation already has been executed/redo/undone.
+The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html). It supports querying for content relevance of a change via isContentRelevant(). This allows to filter out non-content related operations in the operation history (if this is intended). 
+
+All `ITransactionalOperation` implementations should be safe against repeated execution. This is required, as they are continuously executed during an interaction to indicate 'live feedback'. Therefore, execute() and redo() should always transfer a given 'current' state to a dedicated 'final' state, while undo() should always transfer a 'current' state back to the 'initial' state (when the operation was created). After having been executed, an `ITransactionalOperation` will only be added to the operation history, if it actually had an effect. An isNoop() callback is provided to compare the 'initial' against the 'final' state in order to decide this.
 
 #### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
 
