@@ -19,6 +19,7 @@ The [Graph](Graph#graph) module of [Graph](Graph) provides the single [{Root}](G
 
 <div id="Graph:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.graph**
