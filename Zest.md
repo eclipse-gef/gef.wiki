@@ -395,5 +395,3 @@ You can find examples on how to use the different providers in the [JFace-API ex
 #### Zooming
 
 Basic support for zooming, which is specifically implemented within [org.eclipse.zest.core.viewers.GraphViewer](http://help.eclipse.org/topic/org.eclipse.zest.doc.isv/reference/api/org/eclipse/zest/core/viewers/GraphViewer.html), is already provided as a base feature of [MVC.FX](MVC#mvcfx), on which [Zest.FX](Zest#zestfx) and thus also [Zest.FX.JFace](Zest#zestfxjface) are based. Within [MVC](MVC), a ViewportModel maintains a content transformation which can be modified to zoom in/out of a visualization. [Zest.FX](Zest#zestfx) adds a semantic zoom that allows to zoom into nested graphs. That is, when zooming into a nesting node, it will - from a certain zoom level onwards - show the nested contents and will eventually replace the viewer contents with the nested graph.
-
-[Category: GEF](Category:-GEF)
