@@ -238,5 +238,3 @@ The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http:/
 The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
 ![](images/fx/GEF-FX-JFace-FXPaintSelectionDialog.png "FXPaintSelectionDialog")
-
-* * *
