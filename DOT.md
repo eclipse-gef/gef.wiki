@@ -9,7 +9,7 @@ The <span style="color:#561D8E">[DOT](DOT)</span> component provides support for
 -   support for Graphviz-based generation of different image formats (such as PDF, PNG, ...) for *.dot files
 -   a [Zest](Zest)-based DOT Graph Viewer
 
-It is internally decomposed into two modules, namely [DOT](DOT#dot) and [DOT.UI](DOT#dotui). There are also a couple of undeployed [DOT Examples](DOT-Examples#examples-undeployed) that demonstrate usage of the (still internal) API. The user documentation is provided in terms of the [DOT User Guide](DOT-User-Guide).
+It is internally decomposed into two modules, namely [DOT](DOT#dot) and [DOT.UI](DOT#dotui). There are also a couple of undeployed [DOT Examples](DOT-Examples#examples-undeployed) that demonstrate usage of the (**still internal**) API. The user documentation is provided in terms of the [DOT User Guide](DOT-User-Guide).
 
 ![](images/dot/components.dot.jpeg)
 
@@ -21,7 +21,7 @@ DOT
 -   **feature: org.eclipse.gef.dot**
 -   **bundle: org.eclipse.gef.dot**
 
-The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for the *DOT Editor* as well as import/export functionality used by the *DOT Graph View* and the *Sync Graphviz Export* end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive).
+The [DOT](DOT#dot) module of [DOT](DOT) realizes the serializer and parser for the *DOT Editor* as well as import/export functionality used by the *DOT Graph View* and the *Sync Graphviz Export* end-user features, as outlined in the [DOT User Guide](DOT-User-Guide). **It does not provide any public API (yet), but exposes its internal API (guarded by an x-friends directive)**.
 
 <div id="DOT:Root">
 </div>
@@ -98,7 +98,7 @@ The [DOT.UI](DOT#dotui) module of [DOT](DOT) realizes the *DOT Editor* as well a
 
 -   **package: org.eclipse.gef.dot.internal.ui**
 
-The [{Root}](DOT#dotui:root) package provides [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that can be used to transfer attributes defined by [DotAttributes](DOT#dotattributes) into those defined by [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties).
+The [{Root}](DOT#dotui:root) package provides [org.eclipse.gef.common.attributes.IAttributeCopier](Common#iattributecopier) implementations that can be used to transfer attributes defined by [DotAttributes](DOT#dotattributes) into those defined by [org.eclipse.gef.zest.fx.ZestProperties](Zest#zestproperties), as well as other utility classes that are used to render DOT artifacts within a [Zest](Zest) viewer.
 
 #### Dot2ZestAttributesConverter, Zest2DotAttributesConverter
 
