@@ -33,6 +33,7 @@ Besides, a [TranslateSelectedAndRelocateLabelsOnDragPolicy](Zest#transformlabelp
 
 <div id="Zest.FX:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.zest.fx**
@@ -209,6 +210,7 @@ The `OpenNestedGraphOnDoubleClickPolicy` and `OpenParentGraphOnDoubleClickPolicy
 
 <div id="Zest.FX:Providers">
 </div>
+
 ### Providers
 
 -   **package: org.eclipse.gef.zest.fx.providers**
@@ -233,6 +235,7 @@ The [Zest.FX.JFace](Zest#zestfxjface) module of [Zest](Zest) provides a JFace-ba
 
 <div id="Zest.FX.JFace:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.zest.fx.jface**
@@ -271,6 +274,7 @@ The [Zest.FX.UI](Zest#zestfxui) module of [Zest](Zest) contains Eclipse Workbenc
 
 <div id="Zest.FX.UI:Root">
 </div>
+
 ### {Root}
 
 -   **package: org.eclipse.gef.zest.fx.ui**
@@ -283,6 +287,7 @@ The `ZestFxUiModule` extends [org.eclipse.gef.mvc.ui.MvcUiModule](MVC#mvcuimodul
 
 <div id="Zest.FX.UI:Parts">
 </div>
+
 ### Parts
 
 -   **package: org.eclipse.gef.zest.fx.ui.parts**
