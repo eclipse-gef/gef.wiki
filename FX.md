@@ -197,11 +197,11 @@ The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.c
 
 The `FXColorPicker` provides an SWT control which uses the system's [org.eclipse.swt.widgets.ColorDialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.swt.widgets.ColorDialog.html) to pick a new JavaFX color.
 
-![](images/fx/GEF-MVC-FX-UI-FXColorPicker-control.jpg "GEF-FX-SWT-FXColorPicker.png")
+![](images/fx/GEF-FX-SWT-FXColorPicker.png "FXColorPicker")
 
 The `FXSimpleLinearGradientPicker` provides an SWT control which displays two `FXColorPicker` to specify a simple JavaFX linear gradient.
 
-![](images/fx/GEF-MVC-FX-UI-FXSimpleLinearGradientPicker-control.jpg "FXSimpleLinearGradientPicker")
+![](images/fx/GEF-FX-SWT-FXSimpleLinearGradientPicker.png "FXSimpleLinearGradientPicker")
 
 The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allows the manipulation of an advanced linear gradient (i.e. more than 2 stops).
 
@@ -225,7 +225,7 @@ The [{Root}](FX#fxjface:root) package provides cell editors and corresponding di
 
 The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [FXPaintSelectionDialog](FX#fxpaintselectiondialog).
 
-![](images/fx/GEF-FX-SWT-FXFillCellEditor.png "FXFillCellEditor")
+![](images/fx/GEF-FX-JFace-FXPaintCellEditor.png "FXPaintCellEditor")
 
 #### FXPaintLabelProvider
 
@@ -237,6 +237,6 @@ The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http:/
 
 The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
-![](images/fx/GEF-FX-SWT-FXFillSelectionDialog.png "FXPaintSelectionDialog")
+![](images/fx/GEF-FX-JFace-FXPaintSelectionDialog.png "FXPaintSelectionDialog")
 
 * * *
