@@ -128,9 +128,9 @@ The `InfiniteCanvas` determines <i>scrollable bounds</i> and <i>content bounds</
 
 The `HoverOverlayImageView` displays a <i>base image</i>, for which a mouse hover effect is realized that displays an <i>overlay image</i> instead of the base image during hovering. Transitioning from one image to the other is done by gradually changing the opacities of both images. In the given example, the base image is the grey X and the overlay image is the red X.
 
-![Base image (grey X)|104px](images/fx/GEF-FX-imageviewhoveroverlay-001.png "Base image (grey X)|104px")
+![Base image (grey X)|104px](images/fx/GEF-FX-HoverOverlayImageView-1.png "Base image (grey X)|104px")
 
-![Overlayed image (red X)|104px](images/fx/GEF-FX-imageviewhoveroverlay-002.png "Overlayed image (red X)|104px")
+![Overlayed image (red X)|104px](images/fx/GEF-FX-HoverOverlayImageView-2.png "Overlayed image (red X)|104px")
 
 #### Connection
 
@@ -197,15 +197,15 @@ The `FXControlAdapter` extends [javafx.scene.layout.Region](http://docs.oracle.c
 
 The `FXColorPicker` provides an SWT control which uses the system's [org.eclipse.swt.widgets.ColorDialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.swt.widgets.ColorDialog.html) to pick a new JavaFX color.
 
-![](images/fx/GEF-MVC-FX-UI-FXColorPicker-control.jpg "GEF-MVC-FX-UI-FXColorPicker-control.jpg")
+![](images/fx/GEF-MVC-FX-UI-FXColorPicker-control.jpg "GEF-FX-SWT-FXColorPicker.png")
 
 The `FXSimpleLinearGradientPicker` provides an SWT control which displays two `FXColorPicker` to specify a simple JavaFX linear gradient.
 
-![](images/fx/GEF-MVC-FX-UI-FXSimpleGradientPicker-control.jpg "GEF-MVC-FX-UI-FXSimpleGradientPicker-control.jpg")
+![](images/fx/GEF-MVC-FX-UI-FXSimpleLinearGradientPicker-control.jpg "FXSimpleLinearGradientPicker")
 
 The `FXAdvancedLinearGradientPicker` provides an SWT control which displays/allows the manipulation of an advanced linear gradient (i.e. more than 2 stops).
 
-![](images/fx/GEF-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg "GEF-MVC-FX-UI-FXAdvancedGradientPicker-control.jpg")
+![](images/fx/GEF-FX-SWT-FXAdvancedGradientPicker.png "FXAdvancedGradientPicker")
 
 * * *
 
@@ -225,18 +225,18 @@ The [{Root}](FX#fxjface:root) package provides cell editors and corresponding di
 
 The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [FXPaintSelectionDialog](FX#fxpaintselectiondialog).
 
-![](images/fx/GEF-MVC-FX-UI-FXFillCellEditor-control.jpg "GEF-MVC-FX-UI-FXFillCellEditor-control.jpg")
+![](images/fx/GEF-FX-SWT-FXFillCellEditor.png "FXFillCellEditor")
 
 #### FXPaintLabelProvider
 
 The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [FXPaintPropertyDescriptor](MVC#fxpaintpropertydescriptor).
 
-![](images/fx/GEF-FX-JFace-FXPaintLabelProvider-control.jpg "GEF-FX-JFace-FXPaintLabelProvider-control.jpg")
+![](images/fx/GEF-FX-JFace-FXPaintLabelProvider.üng "FXPaintLabelProvider")
 
 #### FXPaintSelectionDialog
 
 The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
-![](images/fx/GEF-MVC-FX-UI-FXFillSelectionDialog-advanced.png "GEF-MVC-FX-UI-FXFillSelectionDialog-advanced.png")
+![](images/fx/GEF-FX-SWT-FXFillSelectionDialog.png "FXPaintSelectionDialog")
 
 * * *
