@@ -231,7 +231,7 @@ The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http:/
 
 The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/LabelProvider.html) extension, which can be used to display a JavaFX Paint (color or gradient) value. It is used by the [FXPaintPropertyDescriptor](MVC#fxpaintpropertydescriptor).
 
-![](images/fx/GEF-FX-JFace-FXPaintLabelProvider.üng "FXPaintLabelProvider")
+![](images/fx/GEF-FX-JFace-FXPaintLabelProvider.png "FXPaintLabelProvider")
 
 #### FXPaintSelectionDialog
 
