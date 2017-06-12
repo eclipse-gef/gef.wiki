@@ -625,13 +625,13 @@ The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides aspects for an integr
 <div id="MVC.FX.UI:Root">
 </div>
 
-### [{Root}](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui)
+### [{Root}](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui)
 
 -   **package: org.eclipse.gef.mvc.fx.ui**
 
 The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
 
-#### [MvcFxUiModule](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/MvcFxUiModule.java)
+#### [MvcFxUiModule](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/MvcFxUiModule.java)
 
 The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
 
@@ -640,33 +640,33 @@ The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, on
 <div id="MVC.FX.UI:Actions">
 </div>
 
-### [Actions](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions)
+### [Actions](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.actions**
 
 The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html) implementations for deleting, scrolling, and zooming, as well as specific related [org.eclipse.ui.actions.ActionGroups](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html).
 
-#### [AbstractViewerAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerAction.java), [AbstractViewerContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerContributionItem.java)
+#### [AbstractViewerAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerAction.java), [AbstractViewerContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerContributionItem.java)
 
 The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
 
-#### [AbstractViewerActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerActionGroup.java)
+#### [AbstractViewerActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerActionGroup.java)
 
 The `AbstractViewerActionGroup` is an extension of [org.eclipse.ui.actions.ActionGroup](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html), which can group AbstractViewerActions and AbstractViewerContributionsItems.
 
-#### [DeleteAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/DeleteAction.java)
+#### [DeleteAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/DeleteAction.java)
 
 The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-#### [SelectAllAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/SelectAllAction.java)
+#### [SelectAllAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/SelectAllAction.java)
 
 The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-#### [AbstractZoomAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractZoomAction.java), [ZoomInAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomInAction.java), [ZoomOutAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomOutAction.java), [ZoomResetAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomResetAction.java), [ZoomComboContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomComboContributionItem.java), [ZoomScaleContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomScaleContributionItem.java), [ZoomActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomActionGroup.java)
+#### [AbstractZoomAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractZoomAction.java), [ZoomInAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomInAction.java), [ZoomOutAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomOutAction.java), [ZoomResetAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomResetAction.java), [ZoomComboContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomComboContributionItem.java), [ZoomScaleContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomScaleContributionItem.java), [ZoomActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomActionGroup.java)
 
 The `AbstractZoomAction` is an abstract base implementation for all actions that are related to zooming of the content viewer. `ZoomInAction`, `ZoomOutAction`, and `ZoomResetAction` provide concrete implementations based on it. The `ZoomComboContributionItem` and `ZoomScaleContributionItem` provide SWT combo and scales for adjusting the zoom level. The `ZoomActionGroup` combines the different zoom-related actions and contribution items into a single action group.
 
-#### [AbstractScrollAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractScrollAction.java), [ScrollBottomLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomLeftAction.java), [ScrollBottomRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomRightAction.java), [ScrollCenterAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollCenterAction.java), [ScrollTopLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopLeftAction.java), [ScrollTopRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopRightAction.java), [ScrollActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollActionGroup.java).
+#### [AbstractScrollAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractScrollAction.java), [ScrollBottomLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomLeftAction.java), [ScrollBottomRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomRightAction.java), [ScrollCenterAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollCenterAction.java), [ScrollTopLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopLeftAction.java), [ScrollTopRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopRightAction.java), [ScrollActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollActionGroup.java).
 
 The `AbstractScrollAction` is an abstract base implementation for all actions that are related to scrolling of the content viewer's viewport. `ScrollBottomLeftAction`, `ScrollBottomRightAction`, `ScrollCenterAction`, `ScrollTopLeftAction`, and `ScrollTopRightAction` provide concrete implementations based on it. The `ScrollActionGroup` combines the different scroll-related actions into a single action group.
 
@@ -675,7 +675,7 @@ The `AbstractScrollAction` is an abstract base implementation for all actions th
 <div id="MVC.FX.UI:Parts">
 </div>
 
-### [Parts](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts)
+### [Parts](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.parts**
 
@@ -683,31 +683,31 @@ The [Parts](MVC#mvcfxui:parts) package contains specific [org.eclipse.ui.part.Vi
 
 <small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcfxui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
 
-#### [ISelectionProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/ISelectionProviderFactory.java)
+#### [ISelectionProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/ISelectionProviderFactory.java)
 
 The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used in assisted injection.
 
-#### [ContentSelectionProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/ContentSelectionProvider.java)
+#### [ContentSelectionProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/ContentSelectionProvider.java)
 
 The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
 
-#### [IDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProvider.java), [IDirtyStateProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProviderFactory.java)
+#### [IDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProvider.java), [IDirtyStateProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProviderFactory.java)
 
 The `IDirtyStateProvider` defines an interface that can be used by an AbstractFXEditor to determine and mark the editor state. The `IDirtyStateProviderFactory` can be used to create an `IDirtyStateProvider` for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used for assisted injection.
 
-#### [HistoryBasedDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/HistoryBasedDirtyStateProvider.java)
+#### [HistoryBasedDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/HistoryBasedDirtyStateProvider.java)
 
 A specific IDirtyStateProvider that depends on an IOperationHistory.
 
-#### [AbstractFXEditor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXEditor.java)
+#### [AbstractFXEditor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXEditor.java)
 
 The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
-#### [FXEditorActionBarContributor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/FXEditorActionBarContributor.java)
+#### [FXEditorActionBarContributor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/FXEditorActionBarContributor.java)
 
 The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
 
-#### [AbstractFXView](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXView.java)
+#### [AbstractFXView](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXView.java)
 
 The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
@@ -716,27 +716,27 @@ The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org
 <div id="MVC.FX.UI:Properties">
 </div>
 
-### [Properties](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties)
+### [Properties](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.properties**
 
 The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
 
-#### [IPropertySheetPageFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/IPropertySheetPageFactory.java)
+#### [IPropertySheetPageFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties/IPropertySheetPageFactory.java)
 
 The `IPropertySheetPageFactory` interface allows to implement a factory to create an [org.eclipse.ui.views.properties.IPropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySheetPage.html) for an [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/IWorkbenchPart.html).
 
-#### [UndoablePropertySheetPage](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetPage.java), [UndoablePropertySheetEntry](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetEntry.java)
+#### [UndoablePropertySheetPage](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetPage.java), [UndoablePropertySheetEntry](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetEntry.java)
 
 The `UndoablePropertySheetPage` is a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.views.properties.PropertySheetPage.html) extension that allows to perform undo/redo of property value changes also in case the viewer/editor is not active.
 
 The `UndoablePropertySheetEntry` provides undo support for changes made to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html) by the Eclipse 'Properties' view. Clients can construct a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/PropertySheetPage.html) and use this class as the root entry. All changes made to property sources displayed on that page will be done using the provided [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html).
 
-#### [SetPropertyValueOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/SetPropertyValueOperation.java)
+#### [SetPropertyValueOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties/SetPropertyValueOperation.java)
 
 The `SetPropertyValueOperation` can be used to set or reset the value of a property. It is used by the [UndoablePropertySheetEntry](MVC#undoablepropertysheetpage-undoablepropertysheetentry).
 
-#### [FXPaintPropertyDescriptor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/FXPaintPropertyDescriptor.java)
+#### [FXPaintPropertyDescriptor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx.ui/src/org/eclipse/gef/mvc/fx/ui/properties/FXPaintPropertyDescriptor.java)
 
 An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.eclipse.gef.fx.jface.FXPaintLabelProvider](FX#fxpaintlabelprovider) and [org.eclipse.gef.fx.jface.FXPaintCellEditor](FX#fxpaintcelleditor).
 
