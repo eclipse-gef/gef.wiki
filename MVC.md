@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical editors and views based on a model-view-controller architecture and is the intended replacement for [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php). It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web "wikilink").
+The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical applications based on a model-view-controller architecture. It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web "wikilink").
 
 ![](images/mvc/components.mvc.jpeg)
 
@@ -21,28 +21,28 @@ In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index
 
 Besides the *parent-child* relationship that establishes the hierarchy, *visual parts* may also be related to each other by means of an *anchorage-anchor* relationship. That is, a *visual part* that is placed at an arbitrary location within the hierarchy may be *anchored* on another *anchorage* part. As the visual part hierarchy has to correspond to the visual hierarchy, this mechanism is very useful when parts that control visuals that are placed in arbitrary places within the visual hierarchy have to be related to each other. In a graphical application that usually organizes visuals into layers, it can for instance be used to update feedback or handles. By explicitly anchoring a *feedback part* on an underlying (*anchorage*) target *content part*, the *feedback part* inter alia obtains the necessary hooks to listen for changes of the *content part* visual (e.g. position changes) and to update its own feedback visual accordingly.
 
-A user interaction is comprised of one or more (interleaving) gestures like mouse-based press-drag-release or touch-based pinch/spread. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. Each gesture comprises a continuous sequence of relevated events a user produces via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacts with these handlers instead of the  part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler(s), and interleaving gestures will forward their events to this/these handler(s) in case it is/they are capable of handling the interaction (or discard the events otherwise). A handler may thus handle multiple (interleaving) gestures (e.g. what to do on click/drag). 
+A user interaction is comprised of one or more (interleaving) gestures, for example, a mouse-based press-drag-release gesture, or a touch-based pinch-spread gesture. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. Each gesture comprises a continuous sequence of relevated events produced by a user via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic that is carried out by transactional operations, which might eventually be constructed by so-called policies. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacting with these handlers instead of the part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler(s), and interleaving gestures will forward their events to this/these handler(s) in case it is/they are capable of handling the interaction. A handler may thus handle multiple (interleaving) gestures (e.g. pressing keys while dragging the mouse).
 
-The response to an interaction is encapsulated into a (compound) operation, which is locally executed during the interaction to indicate 'live' feedback to the user. The active handler may handle the response to an interaction directly, e.g. by providing an operation that manipulates the viewer state (e.g. changing the current selection when the target part gets clicked), or it can delegate it to certain *policies* ([IPolicy](MVC#ipolicy-abstractbehavior)). They are attached ot parts as well and encapsulate certain 'shared' logic. The gesture that concludes the interaction is responsible of executing the (compound) operation in a single (undoable) transaction. As an interaction may span several viewers (e.g. a drag/drop operation), gestures are bound to a *domain* ([IDomain](MVC#idomain-abstractdomain)), to which also all viewers that make up a graphical application are bound. The *domain* maintains a global operation history and facilities to initialize and commit transactions.  
+The response to an interaction is encapsulated into a (compound) operation, which is locally executed during the interaction to indicate 'live' feedback to the user. The active handler may handle the response to an interaction directly, e.g. by providing an operation that manipulates the viewer state (e.g. changing the current selection when the target part gets clicked), or it can delegate it to certain *policies* ([IPolicy](MVC#ipolicy-abstractbehavior)). They are attached to parts as well and encapsulate certain 'shared' logic. The gesture that concludes the interaction is responsible of executing the (compound) operation in a single (undoable) transaction. As an interaction may span several viewers (e.g. a drag/drop operation), gestures are bound to a *domain* ([IDomain](MVC#idomain-abstractdomain)), which also all viewers that make up a graphical application are bound to. The *domain* maintains a global operation history and facilities to initialize and commit transactions.  
 
-The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
+The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is, they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
 
 * * *
 
 <div id="MVC.FX:Root">
 </div>
 
-### {Root}
+### [{Root}](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx)
 
 -   **package: org.eclipse.gef.mvc.fx**
 
 The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)]) with default bindings for [MVC.FX](MVC#mvcfx).
 
-#### MvcFxBundle
+#### [MvcFxBundle](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/MvcFxBundle.java)
 
 The `MvcFxBundle` is the bundle activator of the MVC.FX bundle.
 
-#### MvcFxModule
+#### [MvcFxModule](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/MvcFxModule.java)
 
 The `MvcFxModule` defines methods that register certain default bindings, which can be refined (overridden) by sub-classes. It also defines a couple of (empty) hook methods for bindings that subclasses should define.
 
@@ -51,51 +51,51 @@ The `MvcFxModule` defines methods that register certain default bindings, which 
 <div id="MVC.FX:Behaviors">
 </div>
 
-### Behaviors
+### [Behaviors](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors)
 
 -   **package: org.eclipse.gef.mvc.fx.behaviors**
 
-The [Behaviors](MVC#MVC.FX:behaviors) package contains the [IBehavior](MVC#ibehavior-abstractbehavior) and [AbstractBehavior](MVC#ibehavior-abstractbehavior) definitions. Additionally, it provides various [IBehavior](MVC#ibehavior-abstractbehavior) implementations and a related utility class.
+The [Behaviors](MVC#MVC.FX:behaviors) package contains the [IBehavior](MVC#ibehavior-abstractbehavior) and [AbstractBehavior](MVC#ibehavior-abstractbehavior) definitions, as well as various [IBehavior](MVC#ibehavior-abstractbehavior) implementations.
 
-#### IBehavior, AbstractBehavior
+#### [IBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/IBehavior.java), [AbstractBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/AbstractBehavior.java)
 
-An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering listeners can thus be performed during the activation and deactivation respectively.
+An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering of listeners can thus be performed during activation and deactivation, respectively.
 
 An `IBehavior` is similar to an [IPolicy](MVC#ipolicy-abstractpolicy) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, policies are not active by themselves (they are always called from the outside). Further, the response of an `IBehavior` is not meant to be undoable, whereas the response of an [IPolicy](MVC#ipolicy-abstractpolicy) is.
 
 The `AbstractBehavior` handles activation and deactivation and provides methods to add/remove feedback and handle parts using the [IFeedbackPartFactory](MVC#ifeedbackpartfactory) and [IHandlePartFactory](MVC#ihandlepartfactory) of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### ConnectionClickableAreaBehavior
+#### [ConnectionClickableAreaBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/ConnectionClickableAreaBehavior.java)
 
-The ` ConnectionClickableAreaBehavior ` controls the size of the connection's curve node (invisible) clickable area dependent on the zoom level. This allows to 'hit' connections even when the zoom level is very low.
+The `ConnectionClickableAreaBehavior` controls the size of the connection's curve node (invisible) clickable area dependent on the zoom level. This allows to 'hit' connections even when the zoom level is very low.
 
-#### ContentBehavior, ContentPartPool
+#### [ContentBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/ContentBehavior.java), [ContentPartPool](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/ContentPartPool.java)
 
 Conceptually, the content parts manifest a 'projection' of the contents of a viewer towards its visualization. They are created recursively, beginning with those contents elements referred to by the viewer's contents property. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) each content part indicates for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
 
 A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
 
-#### FocusBehavior
+#### [FocusBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/FocusBehavior.java)
 
 The `FocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and transfers them over to JavaFX.
 
-#### GridBehavior
+#### [GridBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/GridBehavior.java)
 
 The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer-abstractviewer).
 
-#### HoverBehavior, HoverIntentBehavior
+#### [HoverBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/HoverBehavior.java), [HoverIntentBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/HoverIntentBehavior.java)
 
 The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
 
-#### RevealPrimarySelectionBehavior
+#### [RevealPrimarySelectionBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/RevealPrimarySelectionBehavior.java)
 
 The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
 
-#### SelectionBehavior
+#### [SelectionBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/SelectionBehavior.java)
 
 The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It generates feedback/handles when the part is selected.
 
-#### SnappingBehavior ####
+#### [SnappingBehavior](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/behaviors/SnappingBehavior.java)
 
 The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
 
@@ -104,13 +104,13 @@ The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes an
 <div id="MVC.FX:Domain">
 </div>
 
-### Domain
+### [Domain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain)
 
 -   **package: org.eclipse.gef.mvc.fx.domain**
 
 The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idomain-abstractdomain) abstraction and a related default realization.
 
-#### Domain, HistorizingDomain
+#### [Domain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/Domain.java), [HistorizingDomain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/HistorizingDomain.java)
 
 The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
 
@@ -121,37 +121,37 @@ The `HistorizingDomain` is the default implementation of IDomain that internally
 <div id="MVC.FX:Gestures">
 </div>
 
-### Gestures
+### [Gestures](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures)
 
 -   **package: org.eclipse.gef.mvc.fx.gestures**
 
 The [Gestures](MVC#mvc.fx:gestures) package contains the [IGesture](MVC#igesture-abstractgesture) abstraction and its related [AbstractGesture](MVC#igesture-abstractgesture) realization.
 
-#### IGesture, AbstractGesture
+#### [IGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/IGesture.java), [AbstractGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/AbstractGesture.java)
 
 An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are actually responsible of handling the interaction. An interaction usually consists of more than one gesture, so gestures may be interleaving. While each gesture maintains a list of active handlers, by default, a gesture resolves handlers by first checking the active handlers of already running gestures. All those handlers, which can also handle the new gesture (i.e. they implement the flag interface) will be considered as active handlers also by the new gesture. If at least one active handler has been resolved this way, no additional handlers will be resolved. Otherwise active handlers for the new scene are resolved as by the initial gesture).
 
-#### ClickDragGesture
+#### [ClickDragGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/ClickDragGesture.java)
 
 The `ClickDragGesture` registers listeners for mouse click and drag interactions. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was pressed, until a part is found that supports at least one [IOnClickHandler](MVC#ionclickhandler) or [IOnDragHandler](MVC#iondraghandler), respectively.
 
-#### HoverGesture
+#### [HoverGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/HoverGesture.java)
 
 The `HoverGesture` registers listeners for mouse hover interaction, i.e. mouse enter and mouse exit events for visuals. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was hovered, until a part is found that supports at least one [IOnHoverHandler](MVC#ionhoverhandler).
 
-#### PinchSpreadGesture
+#### [PinchSpreadGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/PinchSpreadGesture.java)
 
 The `PinchSpreadGesture` registers listeners for touch pinch/spread gesture interaction, i.e. moving two fingers apart or bringing them together (the default zoom gesture on many touch displays). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler).
 
-#### RotateGesture
+#### [RotateGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/RotateGesture.java)
 
 The `RotateGesture` registers listeners for touch rotate gesture interaction, i.e. moving two fingers around each other (or moving one finger around another). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnRotateHandler](MVC#ionrotatehandler).
 
-#### ScrollGesture
+#### [ScrollGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/ScrollGesture.java)
 
 The `ScrollGesture` registers listeners for scroll interaction, which may either be mouse wheel scrolling, or touch scrolling, i.e. dragging two fingers up or down. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was scrolled or touched, until a part is found that supports at least one [IOnScrollHandler](MVC#ionscrollhandler).
 
-#### TypeStrokeGesture
+#### [TypeStrokeGesture](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/gestures/TypeStrokeGesture.java)
 
 The `TypeStrokeGesture` registers listeners for keyboard interaction. When resolving [IOnTypeHandler](MVC#iontypehandler) and [IOnStrokeHandler](MVC#ionstrokehandler), the content part controlling the current focus figure will be used as a starting point (it should correspond to the current focus part of the [FocusModel](MVC#focusmodel), as the focus figure is synchronized with it).
 
@@ -160,113 +160,113 @@ The `TypeStrokeGesture` registers listeners for keyboard interaction. When resol
 <div id="MVC.FX:Handlers">
 </div>
 
-### Handlers
+### [Handlers](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers)
 
 -   **package: org.eclipse.gef.mvc.fx.handlers**
 
 The [Handlers](MVC#mvcfx:handlers) package contains contains the [IHandler](MVC#ihandler) abstractions for various supported gestures as well as related default implementations.
 
-#### IHandler, AbstractHandler
+#### [IHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IHandler.java), [AbstractHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/AbstractHandler.java)
 
 An `IHandler` encapsulates the response to an interaction gesture into a transactional operation. The operation may be directly constructed or a policy may be used for this purpose.
 
-#### IOnClickHandler
+#### [IOnClickHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnClickHandler.java)
 
 An `IOnClickHandler` is called upon mouse click events by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse click interaction is desired.
 
-#### IOnDragHandler
+#### [IOnDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnDragHandler.java)
 
 An `IOnDragHandler` is called during a mouse press-drag-release gesture by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse drag interaction is desired.
 
-#### IOnHoverHandler
+#### [IOnHoverHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnHoverHandler.java)
 
 An `IOnHoverHandler` is called upon mouse hover by the [HoverGesture](MVC#fxhovergesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse hover interaction is desired.
 
-#### IOnPinchSpreadHandler
+#### [IOnPinchSpreadHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnPinchSpreadHandler.java)
 
 An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the [PinchSpreadGesture](MVC#fxpinchspreadgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which pinch/spread touch interaction is desired.
 
-#### IOnRotateHandler
+#### [IOnRotateHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnRotateHandler.java)
 
 An `IOnRotateHandler` is called during a rotate touch gesture by the [RotateGesture](MVC#rotategesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which rotate touch interaction is desired.
 
-#### IOnScrollHandler
+#### [IOnScrollHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnScrollHandler.java)
 
 An `IOnScrollHandler` is called upon mouse wheel scrolling or during a touch scroll gesture by the [ScrollGesture](MVC#scrollgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which scroll interaction is desired.
 
-#### IOnStrokeHandler
+#### [IOnStrokeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnStrokeHandler.java)
 
 An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
-#### IOnTypeHandler
+#### [IOnTypeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/IOnTypeHandler.java)
 
 An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
-#### BendFirstAnchorageOnSegmentHandleDragHandler
+#### [BendFirstAnchorageOnSegmentHandleDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/BendFirstAnchorageOnSegmentHandleDragHandler.java)
 
 The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) which can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to bend the host's first anchorage, i.e. manipulate the [org.eclipse.gef.fx.nodes.Connection](FX#connection) visual of the first anchorage of the host [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart). It uses the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the first anchorage.
 
-#### BendOnSegmentDragHandler
+#### [BendOnSegmentDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/BendOnSegmentDragHandler.java)
 
 The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
 
-#### DeleteSelectedOnTypeHandler
+#### [DeleteSelectedOnTypeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/DeleteSelectedOnTypeHandler.java)
 
 The `DeleteSelectedOnTypeHandler` is an [IOnTypePolicy](MVC#iontypepolicy) that deletes the selected parts when pressing the \<Delete\> key.
 
-#### FocusAndSelectOnClickHandler
+#### [FocusAndSelectOnClickHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/FocusAndSelectOnClickHandler.java)
 
 The `FocusAndSelectOnClickHandler` is an [IOnClickHandler](MVC#ionclickhandler) that focusses and selects the host part upon mouse click. It manipulates the [FocusModel](MVC#focusmodel) and [SelectionModel](MVC#selectionmodel).
 
-#### HoverOnHoverHandler
+#### [HoverOnHoverHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/HoverOnHoverHandler.java)
 
 The `HoverOnHoverHandler` is an [IOnHoverHandler](MVC#ionhoverhandler) that hovers the host part upon mouse hover. It manipulates the [HoverModel](MVC#hovermodel).
 
-#### MarqueeOnDragHandler
+#### [MarqueeOnDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/MarqueeOnDragHandler.java)
 
 The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to span a marquee selection area covering multiple parts using mouse drag. It manipulates the [SelectionModel](MVC#selectionmodel).
 
-#### PanOnStrokeHandler
+#### [PanOnStrokeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/PanOnStrokeHandler.java)
 
 The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
-#### PanOrZoomOnScrollHandler
+#### [PanOrZoomOnScrollHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/PanOrZoomOnScrollHandler.java)
 
 The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
-#### ResizeTransformSelectedOnHandleDragHandler
+#### [ResizeTransformSelectedOnHandleDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/ResizeTransformSelectedOnHandleDragHandler.java)
 
 The `ResizeTransformSelectedOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and relocate the first anchorage of its host on mouse drag. It is based on [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-#### ResizeTranslateFirstAnchorageOnHandleDragHandler
+#### [ResizeTranslateFirstAnchorageOnHandleDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/ResizeTranslateFirstAnchorageOnHandleDragHandler.java)
 
 The `ResizeTranslageFirstAnchorageOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and transform the visual of its host's first anchorage on mouse drag. It is based on the [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the host's first anchorage.
 
-#### RotateSelectedOnHandleDragHandler
+#### [RotateSelectedOnHandleDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/RotateSelectedOnHandleDragHandler.java)
 
 The `RotateSelectedOnHandleDragPolicy` is an [IFXOnDragPolicy](MVC#ifxondragpolicy) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to rotate the selected parts on mouse drag. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-#### RotateSelectedOnRotateHandler
+#### [RotateSelectedOnRotateHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/RotateSelectedOnRotateHandler.java)
 
 The `RotateSelectedOnRotateHandler` is an is an [IOnRotateHandler](MVC#ionrotatehandler) that rotates the selected parts with a touch rotate gesture. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-#### SelectAllOnTypeHandler
+#### [SelectAllOnTypeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/SelectAllOnTypeHandler.java)
 
 The `SelectAllOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects all content parts of the viewer.
 
-#### SelectFocusedOnTypeHandler
+#### [SelectFocusedOnTypeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/SelectFocusedOnTypeHandler.java)
 
 The `SelectFocusedOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects/deselects the focus element on (select) key type. It manipulates the [FocusModel](MVC#focusmodel).
 
-#### TranslateSelectedOnDragHandler
+#### [TranslateSelectedOnDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/TranslateSelectedOnDragHandler.java)
 
 The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [TransformPolicy](MVC#transformpolicy) of its host.
 
-#### TraverseFocusOnTypeHandler
+#### [TraverseFocusOnTypeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/TraverseFocusOnTypeHandler.java)
 
 The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that traverses the focus element on (tab) key type. It manipulates the [FocusModel](MVC#focusmodel).
 
-#### ZoomOnPinchSpreadHandler
+#### [ZoomOnPinchSpreadHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/ZoomOnPinchSpreadHandler.java)
 
 The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
 
@@ -275,17 +275,17 @@ The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchs
 <div id="MVC.FX:Models">
 </div>
 
-### Models
+### [Models](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models)
 
 -   **package: org.eclipse.gef.mvc.fx.models**
 
 The [Models](MVC#MVC.FX:models) package contains all viewer models, i.e. the data constituting a viewer state.
 
-#### FocusModel
+#### [FocusModel](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models/FocusModel.java)
 
 The `FocusModel` stores the [IVisualPart](MVC#ivisualpart-abstractvisualpart) with keyboard focus, i.e. the part that will receive all keyboard input.
 
-#### GridModel
+#### [GridModel](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models/GridModel.java)
 
 The `GridModel` stores the viewer's background grid settings:
 
@@ -294,15 +294,15 @@ The `GridModel` stores the viewer's background grid settings:
 -   *grid-cell-width*, `Double`, specifies the width of grid cells.
 -   *grid-cell-height*, `Double`, specifies the height of grid cells.
 
-#### HoverModel
+#### [HoverModel](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models/HoverModel.java)
 
 The `HoverModel` stores the currently hovered [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-#### SelectionModel
+#### [SelectionModel](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models/SelectionModel.java)
 
 The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
-#### SnappingModel
+#### [SnappingModel](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/models/SnappingModel.java)
 
 The `SnappingModel` stores all currently available snapping locations, which is used to indicate alignment feedback.
 
