@@ -1,4 +1,4 @@
-This wiki provides the [user documentation](#user-documentation) for the end-user tools, as well as the [developer documentation](#developer-documentation) for the different framework components offered by the [Eclipse Graphical Editing Framework (GEF)](https://github.com/eclipse/gef). You may also consult the [Further Reading](#further-reading) section if you are interested in the evolution and future plans of this project.
+This wiki provides the [user documentation](#user-documentation) for the end-user tools, as well as the [developer documentation](#developer-documentation) for the different framework components offered by the [Eclipse Graphical Editing Framework (GEF)](https://www.eclipse.org/gef/). You may also consult the [Further Reading](#further-reading) section if you are interested in the evolution and future plans of this project.
 
 For a general introduction and guidelines about how to install the end-user tools or how to get started with the framework components, please refer to the [README](https://github.com/eclipse/gef#eclipse-graphical-editing-framework-gef) first. 
 
