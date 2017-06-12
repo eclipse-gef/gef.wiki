@@ -28,7 +28,7 @@ The export relies on executing the native Graphviz dot binary, which can be conf
 
 ### DOT Graph View
 
-The *DOT Graph View* ('Window -\> Show View -\> Other... -\> Visualization -\> DOT Graph') can be used to visualize DOT graphs contained in \*.dot files or embedded in other files, which are either explicitly loaded from the workspace, or synched with the .dot file currently being edited in the active *DOT Editor*.
+The *DOT Graph View* ('Window -&gt; Show View -&gt; Other... -&gt; Visualization -&gt; DOT Graph') can be used to visualize DOT graphs contained in \*.dot files or embedded in other files, which are either explicitly loaded from the workspace, or synched with the .dot file currently being edited in the active *DOT Editor*.
 
 For instance, consider a file with the .dot extension, containing the following DOT graph definition:
 
