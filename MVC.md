@@ -228,11 +228,11 @@ The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can b
 
 #### [PanOnStrokeHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/PanOnStrokeHandler.java)
 
-The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
 #### [PanOrZoomOnScrollHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/PanOrZoomOnScrollHandler.java)
 
-The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
 #### [ResizeTransformSelectedOnHandleDragHandler](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/handlers/ResizeTransformSelectedOnHandleDragHandler.java)
 
@@ -317,14 +317,13 @@ The `SnappingModel` stores all currently available snapping locations, which is 
 
 The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
 
-#### [ITransactionalOperation
-](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ITransactionalOperation
-.java)
+#### [ITransactionalOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ITransactionalOperation.java)
+
 The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html). 
 
 An `ITransactionalOperation`can be queried for content relevance of a change via isContentRelevant(). This allows to filter out non-content related operations in the operation history. Further, an `ITransactionalOperation` should be safe against repeated execution. This is required, as they are continuously executed during an interaction to indicate 'live feedback'. Therefore, execute() and redo() should always transfer a given 'current' state to a dedicated 'final' state, while undo() should always transfer a 'current' state back to the 'initial' state (when the operation was created). After having been executed, an `ITransactionalOperation` will only be added to the operation history, if it actually had an effect. An isNoop() callback is provided to compare the 'initial' against the 'final' state in order to decide this.
 
-#### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
+#### [AbstractCompositeOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractCompositeOperation.java), [ForwardUndoCompositeOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/ForwardUndoCompositeOperation.java), [ReverseUndoCompositeOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/ReverseUndoCompositeOperation.java)
 
 The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations:
 
@@ -423,7 +422,7 @@ The `TransformVisualOperation` can be used to manipulate the visual associated w
 
 The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. This includes [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, [IHandlePart](MVC#ihandlepart-abstracthandlepart), and [IRootPart](MVC#irootpart-abstracthandlepart)  abstractions and related implementations.
 
-#### IVisualPart, AbstractVisualPart
+#### [IVisualPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IVisualPart.java), [AbstractVisualPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractVisualPart.java)
 
 The `IVisualPart` interface is the main [MVC](MVC#mvc) abstraction for controller objects, and therefore, controls a visual and handles user interaction. Visual parts are organized in a hierarchy, i.e. every part (except the root part) is associated with a parent part, and can control a number of children parts. Additional to the parent-child relations, visual parts can be part of anchored-anchorage relations, which are independent to the hierarchy, i.e. anchoreds and anchorages can be located at arbitrary places within the hierarchy.
 
@@ -438,13 +437,13 @@ Moreover, an `IVisualPart` exposes observable properties for:
 -   `"anchorages"`: The anchorages of this visual part changed.
 -   `"anchoreds"`: The anchoreds of this visual part changed.
 
-#### IRootPart, LayeredRootPart
+#### [IRootPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IRootPart.java), [LayeredRootPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/LayeredRootPart.java)
 
 The `IRootPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. There is exactly one `IRootPart` per [IViewer](MVC#iviewer-abstractviewer). It contains all [IContentParts](MVC#icontentpart-abstractcontentpart), [IFeedbackParts](MVC#ifeedbackpart-abstractfeedbackpart), and [IHandleParts](MVC#ihandlepart-abstracthandlepart) as children and manages the root visuals.
 
 The `LayeredRootPart` is the default implementation, which provides a content layer, a feedback layer, and a handle layer in which the visuals of the corresponding parts are displayed. The feedback layer is above the content layer, and the handle layer is above the feedback layer.
 
-#### IContentPart, AbstractContentPart
+#### [IContentPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IContentPart.java), [AbstractContentPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractContentPart.java)
 
 The `IContentPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Content parts are bound to content model elements, i.e. they provide a link to the model, and allow manipulations of the model via `addContentChild()`, `removeContentChild()`, `attachToContentAnchorage()`, and `detachFromContentAnchorage()`.
 
@@ -464,25 +463,25 @@ The ` IBendableContentPart ` interface is to be implemented by [IContentParts](M
 
 The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
 
-#### IFeedbackPart, AbstractFeedbackPart
+#### [IFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IFeedbackPart.java), [AbstractFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractFeedbackPart.java)
 
 The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
 
-#### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
+#### [FocusFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/FocusFeedbackPart.java), [HoverFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/HoverFeedbackPart.java), [SelectionFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/SelectionFeedbackPart.java), [SelectionLinkFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/SelectionLinkFeedbackPart.java), [SnappingFeedbackPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/SnappingFeedbackPart.java)
 
 `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
 
-#### IFeedbackPartFactory, DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory, DefaultSnappingFeedbackPartFactory
+#### [IFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IFeedbackPartFactory.java), [DefaultFocusFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultFocusFeedbackPartFactory.java), [DefaultHoverFeebackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultHoverFeebackPartFactory.java), [DefaultSelectionFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSelectionFeedbackPartFactory.java), [DefaultSnappingFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSnappingFeedbackPartFactory.java)
 
 The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
 The ` DefaultFocusFeedbackPartFactory `, `DefaultHoverFeebackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
 
-#### IHandlePart, AbstractHandlePart
+#### [IHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IHandlePart.java), [AbstractHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractHandlePart.java)
 
 The `IHandlePart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Handle parts are used for visual handles, which can be used for interaction, i.e. to manipulate elements. They are usually rendered on top of the feedback parts.
 
-#### AbstractSegmentHandlePart, CircleSegmentHandlePart, RectangleSegmentHandlePart, SquareSegmentHandlePart
+#### [AbstractSegmentHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractSegmentHandlePart.java), [CircleSegmentHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/CircleSegmentHandlePart.java), [RectangleSegmentHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/RectangleSegmentHandlePart.java), [SquareSegmentHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/SquareSegmentHandlePart.java)
 
 The `AbstractSegmentHandlePart` is a specialization of the `AbstractHandlePart` which is bound to a segment of a poly-bezier handle geometry, represented by an array of BezierCurves. A segment index identifies that segment (0, 1, 2, ...). A segment parameter specifies the position of this handle part on the segment (0 = start, 0.5 = mid, 1 = end).
 
@@ -490,7 +489,7 @@ The `CircleSegmentHandlePart` is a specialization of the `AbstractSegmentHandleP
 
 The `RectangleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
 
-#### IHandlePartFactory, DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory
+#### [IHandlePartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IHandlePartFactory.java), [DefaultHoverIntentHandlePartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultHoverIntentHandlePartFactory.java), [DefaultSelectionHandlePartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSelectionHandlePartFactory.java)
 
 The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
@@ -511,7 +510,7 @@ The `PartUtils` class is a collection of utility methods when working with visua
 
 The [Policies](MVC#mvcfx:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete base implementations.
 
-#### IPolicy, AbstractPolicy
+#### [IPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IPolicy.java), [AbstractPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractPolicy.java)
 
 An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
 
@@ -555,7 +554,7 @@ The `TransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports c
 
 #### [ViewportPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/ViewportPolicy.java)
 
-The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer).
+The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer).
 
 ***
 
@@ -601,7 +600,7 @@ The `ISnappingLocationProvider` provides snapping locations for alignment feedba
 
 The [Viewer](MVC#MVC.FX:viewer) package contains the [IViewer](MVC#iviewer-abstractviewer) abstraction and a related default implementation.
 
-#### [IViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/IViewer.java), [InfiniteCanvasViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/InfiniteCanvasViewer.java)
+#### [IViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/IViewer.java)
 
 An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historicizingdomain).
 
