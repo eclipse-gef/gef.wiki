@@ -288,7 +288,7 @@ The `IAttributeCopier` is a general abstraction for a copier that can transfer/c
 
 * * *
 
-### <a name="beansbinding"></a>[Beans.Binding](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/beans/binding)
+### Beans.Binding
 
 -   **package: org.eclipse.gef.common.beans.binding**
 
@@ -296,7 +296,7 @@ The [Beans.Binding](Common#beansbinding) package provides binding implementation
 
 * * *
 
-### <a name="beansproperty"></a>[Beans.Property](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/beans/property)
+### Beans.Property
 
 -   **package: org.eclipse.gef.common.beans.property**
 
@@ -306,7 +306,7 @@ A good overview about how to use the properties provided by [Beans.Property](Com
 
 * * *
 
-### <a name="beansvalue"></a>[Beans.Value](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/beans/value)
+### Beans.Value
 
 -   **package: org.eclipse.gef.common.beans.value**
 
