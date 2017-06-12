@@ -343,9 +343,9 @@ The `AttachToContentAnchorageOperation` can be used to attach an [IContentPart](
 
 This operation is the counterpart of the [DetachFromContentAnchorageOperation](MVC#detachfromcontentanchorageoperation).
 
-#### [BendConnectionOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/BendConnectionOperation.java)
+#### [BendVisualOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/BendVisualOperation.java)
 
-The `BendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+The `BendVisualOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
 
 #### [BendContentOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/BendContentOperation.java)
 
@@ -471,11 +471,11 @@ The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisu
 
 `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
 
-#### [IFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IFeedbackPartFactory.java), [DefaultFocusFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultFocusFeedbackPartFactory.java), [DefaultHoverFeebackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultHoverFeebackPartFactory.java), [DefaultSelectionFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSelectionFeedbackPartFactory.java), [DefaultSnappingFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSnappingFeedbackPartFactory.java)
+#### [IFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IFeedbackPartFactory.java), [DefaultFocusFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultFocusFeedbackPartFactory.java), [DefaultHoverFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultHoverFeedbackPartFactory.java), [DefaultSelectionFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSelectionFeedbackPartFactory.java), [DefaultSnappingFeedbackPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/DefaultSnappingFeedbackPartFactory.java)
 
 The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
-The ` DefaultFocusFeedbackPartFactory `, `DefaultHoverFeebackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
+The `DefaultFocusFeedbackPartFactory `, `DefaultHoverFeedbackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
 
 #### [IHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IHandlePart.java), [AbstractHandlePart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractHandlePart.java)
 
@@ -510,7 +510,7 @@ The `PartUtils` class is a collection of utility methods when working with visua
 
 The [Policies](MVC#mvcfx:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete base implementations.
 
-#### [IPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IPolicy.java), [AbstractPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/AbstractPolicy.java)
+#### [IPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/IPolicy.java), [AbstractPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/AbstractPolicy.java)
 
 An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
 
