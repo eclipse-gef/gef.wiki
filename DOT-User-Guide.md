@@ -22,7 +22,7 @@ The editor also provides a *Sync Graphviz Export* option (toggle button in the t
 
 <img src="images/dot-user-guide/DotZestM2Rendered.png" alt="DotZestM2Rendered.png" width="250" />
 
-The export relies on executing the native Graphviz dot binary, which can be configured under 'Windows -\> Preferences -\> Dot -\> Graphviz' preference page. The following two screenshots represent the Graphviz preference page before/after the path to the dot executable is defined.
+The export relies on executing the native Graphviz dot binary, which can be configured under 'Windows -&gt; Preferences -&gt; Dot -&gt; Graphviz' preference page. The following two screenshots represent the Graphviz preference page before/after the path to the dot executable is defined.
 
 ![](images/dot-user-guide/Graphviz_preference_page1.png "Graphviz_preference_page1.png") ![](images/dot-user-guide/Graphviz_preference_page2.png "Graphviz_preference_page2.png")
 
