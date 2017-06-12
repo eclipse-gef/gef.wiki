@@ -110,11 +110,11 @@ The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes an
 
 The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idomain-abstractdomain) abstraction and a related default realization.
 
-#### [Domain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/Domain.java), [HistorizingDomain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/HistorizingDomain.java)
+#### [IDomain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/IDomain.java), [HistoricizingDomain](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/domain/HistoricizingDomain.java)
 
 The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer-abstractviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
 
-The `HistorizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
+The `HistoricizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
 
 * * *
 
@@ -311,14 +311,15 @@ The `SnappingModel` stores all currently available snapping locations, which is 
 <div id="MVC.FX:Operations">
 </div>
 
-### Operations
+### [Operations](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations)
 
 -   **package: org.eclipse.gef.mvc.fx.operations**
 
 The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
 
-#### ITransactionalOperation
-
+#### [ITransactionalOperation
+](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ITransactionalOperation
+.java)
 The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html). 
 
 An `ITransactionalOperation`can be queried for content relevance of a change via isContentRelevant(). This allows to filter out non-content related operations in the operation history. Further, an `ITransactionalOperation` should be safe against repeated execution. This is required, as they are continuously executed during an interaction to indicate 'live feedback'. Therefore, execute() and redo() should always transfer a given 'current' state to a dedicated 'final' state, while undo() should always transfer a 'current' state back to the 'initial' state (when the operation was created). After having been executed, an `ITransactionalOperation` will only be added to the operation history, if it actually had an effect. An isNoop() callback is provided to compare the 'initial' against the 'final' state in order to decide this.
@@ -331,83 +332,83 @@ The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse
 
 * The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
 
-#### AddContentChildOperation
+#### [AddContentChildOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/AddContentChildOperation.java)
 
 The `AddContentChildOperation` can be used to add a content child to an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `addContentChild()` method for doing this.
 
 This operation is the counterpart of the [RemoveContentChildOperation](MVC#removecontentchildoperation).
 
-#### AttachToContentAnchorageOperation
+#### [AttachToContentAnchorageOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/AttachToContentAnchorageOperation.java)
 
 The `AttachToContentAnchorageOperation` can be used to attach an [IContentPart](MVC#icontentpart-abstractcontentpart) to a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `attachToContentAnchorage()` method for doing this.
 
 This operation is the counterpart of the [DetachFromContentAnchorageOperation](MVC#detachfromcontentanchorageoperation).
 
-#### BendConnectionOperation
+#### [BendConnectionOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/BendConnectionOperation.java)
 
 The `BendConnectionOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
 
-#### BendContentOperation
+#### [BendContentOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/BendContentOperation.java)
 
 The `BendContentOperation` allows to bend the content of an [BendableContentPart](MVC#ibendablecontentpart).
 
-#### ChangeContentsOperation
+#### [ChangeContentsOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ChangeContentsOperation.java)
 
 The `ChangeContentsOperation` allows to exchange the contents hold by the [ContentModel](MVC#contentmodel).
 
-#### ChangeFocusOperation
+#### [ChangeFocusOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ChangeFocusOperation.java)
 
 The `ChangeFocusOperation` can be used to set the currently focused part by manipulating the [FocusModel](MVC#focusmodel).
 
-#### ChangeSelectionOperation
+#### [ChangeSelectionOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ChangeSelectionOperation.java)
 
 The `ChangeSelectionOperation` can be used to set the currently selected part8s) by manipulating the [SelectionModel](MVC#selectionmodel).
 
-#### ChangeViewportOperation
+#### [ChangeViewportOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ChangeViewportOperation.java)
 
 The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
 
-#### DeselectOperation
+#### [DeselectOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/DeselectOperation.java)
 
 The ` DeselectOperation ` can be used to clear the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
 
-#### DetachFromContentAnchorageOperation
+#### [DetachFromContentAnchorageOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/DetachFromContentAnchorageOperation.java)
 
 The `DetachFromContentAnchorageOperation` can be used to detach an [IContentPart](MVC#icontentpart-abstractcontentpart) from a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `detachFromContentAnchorage()` method for doing this.
 
 This operation is the counterpart of the [AttachToContentAnchorageOperation](MVC#attachtocontentanchorageoperation).
 
-#### RemoveContentChildOperation
+#### [RemoveContentChildOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/RemoveContentChildOperation.java)
 
 The `RemoveContentChildOperation` can be used to remove a content child from an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `removeContentChild()` method for doing this.
 
 This operation is the counterpart of the [AddContentChildOperation](MVC#addcontentchildoperation).
 
-#### ResizeContentOperation
+#### [ResizeContentOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ResizeContentOperation.java)
 
 The `ResizeContentOperation` allows to resize the contents of an [ResizableContentPart](MVC#iresizablecontentpart).
 
-#### ResizeOperation
+#### [ResizeOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/ResizeOperation.java)
 
 The `ResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
 
-#### RevealOperation
+#### [RevealOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/RevealOperation.java)
 
 The `RevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer-abstractviewer).
 
-#### SelectOperation
+#### [SelectOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/SelectOperation.java)
 
 The `SelectOperation ` can be used to manipulate the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
 
-#### SetRefreshVisualOperation
+#### [SetRefreshVisualOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/SetRefreshVisualOperation.java)
 
 The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisual()` method for a specific [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-#### TransformContentOperation
+#### [TransformContentOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/TransformContentOperation.java)
 
 The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
 
-#### TransformVisualOperation
+#### [TransformVisualOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/operations/TransformVisualOperation.java)
 
 The `TransformVisualOperation` can be used to manipulate the visual associated with an [ITransformableContentPart](MVC#itransformablecontentpart).
 
@@ -447,19 +448,19 @@ The `LayeredRootPart` is the default implementation, which provides a content la
 
 The `IContentPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Content parts are bound to content model elements, i.e. they provide a link to the model, and allow manipulations of the model via `addContentChild()`, `removeContentChild()`, `attachToContentAnchorage()`, and `detachFromContentAnchorage()`.
 
-#### ITransformableContentPart
+#### [ITransformableContentPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/ITransformableContentPart.java)
 
 The `ITransformableContentPart` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support transformations of their content. This is e.g. used to persist a translate operation.
 
-#### IResizableContentPart
+#### [IResizableContentPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IResizableContentPart.java)
 
 The ` IResizableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support resize of their content. This is e.g. used to persist a resize operation.
 
-#### IBendableContentPart
+#### [IBendableContentPart](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IBendableContentPart.java)
 
 The ` IBendableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support bending of their content (i.e. manipulation throw inserting or moving of bend points). This is e.g. used to persist a bend operation.
 
-#### IContentPartFactory
+#### [IContentPartFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/IContentPartFactory.java)
 
 The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
 
@@ -495,7 +496,7 @@ The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mv
 
 The ` DefaultHoverIntentHandlePartFactory ` and ` DefaultSelectionHandlePartFactory ` use `CircleSegmentHandlePart`, `RectangleSegmentHandlePart`, and `SquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
 
-#### PartUtils
+#### [PartUtils](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/parts/PartUtils.java)
 
 The `PartUtils` class is a collection of utility methods when working with visual parts.
 
@@ -518,7 +519,7 @@ An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in tha
 
 The ` AbstractPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
 
-#### BendConnectionPolicy
+#### [BendConnectionPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/BendConnectionPolicy.java)
 
 The `BendConnectionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that can be used to manipulate the points constituting an [org.eclipse.gef.fx.nodes.Connection](FX#connection), i.e. its start point, way points, and end point. When moving a point the policy takes care of:
 
@@ -528,31 +529,31 @@ The `BendConnectionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that can b
 
 Per default, the `BendConnectionPolicy` can only be applied to those [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. This can be adjusted by sub-classing and overriding the corresponding `#getConnection()` method.
 
-#### ContentPolicy
+#### [ContentPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/ContentPolicy.java)
 
 The `ContentPolicy` is an [AbstractPolicy](MVC#abstractpolicy) to handle content changes, i.e. adding/removing of content children, as well as attaching/detaching to/from content anchorages. Therefore, it can be used to retrieve an operation which performs the desired content changes.
 
-#### CreationPolicy
+#### [CreationPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/CreationPolicy.java)
 
 The `CreationPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the creation of new content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired creations.
 
-#### DeletionPolicy
+#### [DeletionPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/DeletionPolicy.java)
 
 The `DeletionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
 
-#### FocusTraversalPolicy
+#### [FocusTraversalPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/FocusTraversalPolicy.java)
 
 The `FocusTraversalPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports changing the focus part according to a defined but exchangeable strategy.
 
-#### ResizePolicy
+#### [ResizePolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/ResizePolicy.java)
 
 The `ResizePolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
 
-#### TransformPolicy
+#### [TransformPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/TransformPolicy.java)
 
 The `TransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
 
-#### ViewportPolicy
+#### [ViewportPolicy](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/policies/ViewportPolicy.java)
 
 The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#iviewer-infinitecanvasviewer).
 
@@ -561,7 +562,7 @@ The `ViewportPolicy` is a transaction policy that can be used to manipulate [org
 <div id="MVC.FX:Providers">
 </div>
 
-### Providers
+### [Providers](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers)
 
 -   **package: org.eclipse.gef.mvc.fx.providers**
 
@@ -571,21 +572,21 @@ The [Providers](MVC#mvcfx:providers) package provides a number of [com.google.in
 -   [ITransformableContentPart](MVC#itransformablecontentpart) uses a `Provider<Affine>` to transform the visual of an [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 -   [DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory](MVC#defaultfocusfeedbackpartfactory-defaulthoverfeebackpartfactory-defaultselectionfeedbackpartfactory) and [DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory](MVC#defaulthoverintenthandlepartfactory-defaultselectionhandlepartfactory) use a `Provider<IGeometry>` to determine the position and shape of feedback and handle visuals.
 
-#### IAnchorProvider, DefaultAnchorProvider
+#### [IAnchorProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/IAnchorProvider.java), [DefaultAnchorProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/DefaultAnchorProvider.java)
 
 The ` DefaultAnchorProvider ` provides an anchor for a given (anchorage) [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-#### TransformProvider
+#### [TransformProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/TransformProvider.java)
 
 The `TransformProvider` adds an [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html) to the transforms list of the visual of the part at which it is bound as an adapter. It does also allow access to that [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html), which is used by several (transaction) policies to perform transformations.
 
-#### GeometricOutlineProvider, GeometricBoundsProvider, ShapeOutlineProvider, ShapeBoundsProvider
+#### [GeometricOutlineProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/GeometricOutlineProvider.java), [GeometricBoundsProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/GeometricBoundsProvider.java), [ShapeOutlineProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/ShapeOutlineProvider.java), [ShapeBoundsProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/ShapeBoundsProvider.java)
 
 The `GeometricOutlineProvider` and `GeometricBoundsProvider` return the core geometry and related bounds of the visual of the part to which they are bound as an adapter.
 
 The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual (shape) outline and bounds.
 
-#### ISnappingLocationProvider, BoundsSnappingLocationProvider, CenterSnappingLocationProvider, TopLeftSnappingLocationProvider
+#### [ISnappingLocationProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/ISnappingLocationProvider.java), [BoundsSnappingLocationProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/BoundsSnappingLocationProvider.java), [CenterSnappingLocationProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/CenterSnappingLocationProvider.java), [TopLeftSnappingLocationProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/providers/TopLeftSnappingLocationProvider.java)
 
 The `ISnappingLocationProvider` provides snapping locations for alignment feedback. The `BoundsSnappingLocationProvider`, `CenterSnappingLocationProvider`, and `TopLeftSnappingLocationProvider` provide different default behaviors.
 
@@ -594,17 +595,17 @@ The `ISnappingLocationProvider` provides snapping locations for alignment feedba
 <div id="MVC.FX:Viewer">
 </div>
 
-### Viewer
+### [Viewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer)
 
 -   **package: org.eclipse.gef.mvc.fx.viewer**
 
 The [Viewer](MVC#MVC.FX:viewer) package contains the [IViewer](MVC#iviewer-abstractviewer) abstraction and a related default implementation.
 
-#### IViewer, InfiniteCanvasViewer
+#### [IViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/IViewer.java), [InfiniteCanvasViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/InfiniteCanvasViewer.java)
 
-An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historizingdomain).
+An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historicizingdomain).
 
-#### InfiniteCanvasViewer
+#### [InfiniteCanvasViewer](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/viewer/InfiniteCanvasViewer.java)
 
 The `InfiniteCanvasViewer` is a [IViewer](MVC#iviewer-abstractviewer) implementation that provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [IRootPart](MVC#fxirootpart) adds respective top-level children.
 
@@ -625,13 +626,13 @@ The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides aspects for an integr
 <div id="MVC.FX.UI:Root">
 </div>
 
-### {Root}
+### [{Root}](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui)
 
 -   **package: org.eclipse.gef.mvc.fx.ui**
 
 The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
 
-#### MvcFxUiModule
+#### [MvcFxUiModule](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/MvcFxUiModule.java)
 
 The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
 
@@ -640,32 +641,33 @@ The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, on
 <div id="MVC.FX.UI:Actions">
 </div>
 
-### Actions
+### [Actions](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.actions**
 
 The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html) implementations for deleting, scrolling, and zooming, as well as specific related [org.eclipse.ui.actions.ActionGroups](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html).
 
-#### AbstractViewerAction, AbstractViewerContributionItem
+#### [AbstractViewerAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerAction.java), [AbstractViewerContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerContributionItem.java)
+
 The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
 
-#### AbstractViewerActionGroup
+#### [AbstractViewerActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractViewerActionGroup.java)
 
 The `AbstractViewerActionGroup` is an extension of [org.eclipse.ui.actions.ActionGroup](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html), which can group AbstractViewerActions and AbstractViewerContributionsItems.
 
-#### DeleteAction
+#### [DeleteAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/DeleteAction.java)
 
 The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-#### SelectAllAction
+#### [SelectAllAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/SelectAllAction.java)
 
 The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-#### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, ZoomActionGroup
+#### [AbstractZoomAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractZoomAction.java), [ZoomInAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomInAction.java), [ZoomOutAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomOutAction.java), [ZoomResetAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomResetAction.java), [ZoomComboContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomComboContributionItem.java), [ZoomScaleContributionItem](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomScaleContributionItem.java), [ZoomActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ZoomActionGroup.java)
 
 The `AbstractZoomAction` is an abstract base implementation for all actions that are related to zooming of the content viewer. `ZoomInAction`, `ZoomOutAction`, and `ZoomResetAction` provide concrete implementations based on it. The `ZoomComboContributionItem` and `ZoomScaleContributionItem` provide SWT combo and scales for adjusting the zoom level. The `ZoomActionGroup` combines the different zoom-related actions and contribution items into a single action group.
 
-#### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup.
+#### [AbstractScrollAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/AbstractScrollAction.java), [ScrollBottomLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomLeftAction.java), [ScrollBottomRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollBottomRightAction.java), [ScrollCenterAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollCenterAction.java), [ScrollTopLeftAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopLeftAction.java), [ScrollTopRightAction](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollTopRightAction.java), [ScrollActionGroup](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/actions/ScrollActionGroup.java).
 
 The `AbstractScrollAction` is an abstract base implementation for all actions that are related to scrolling of the content viewer's viewport. `ScrollBottomLeftAction`, `ScrollBottomRightAction`, `ScrollCenterAction`, `ScrollTopLeftAction`, and `ScrollTopRightAction` provide concrete implementations based on it. The `ScrollActionGroup` combines the different scroll-related actions into a single action group.
 
@@ -674,7 +676,7 @@ The `AbstractScrollAction` is an abstract base implementation for all actions th
 <div id="MVC.FX.UI:Parts">
 </div>
 
-### Parts
+### [Parts](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.parts**
 
@@ -682,31 +684,31 @@ The [Parts](MVC#mvcfxui:parts) package contains specific [org.eclipse.ui.part.Vi
 
 <small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcfxui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
 
-#### ISelectionProviderFactory
+#### [ISelectionProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/ISelectionProviderFactory.java)
 
 The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used in assisted injection.
 
-#### ContentSelectionProvider
+#### [ContentSelectionProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/ContentSelectionProvider.java)
 
 The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
 
-#### IDirtyStateProvider, IDirtyStateProviderFactory
+#### [IDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProvider.java), [IDirtyStateProviderFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/IDirtyStateProviderFactory.java)
 
 The `IDirtyStateProvider` defines an interface that can be used by an AbstractFXEditor to determine and mark the editor state. The `IDirtyStateProviderFactory` can be used to create an `IDirtyStateProvider` for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used for assisted injection.
 
-#### HistoryBasedDirtyStateProvider
+#### [HistoryBasedDirtyStateProvider](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/HistoryBasedDirtyStateProvider.java)
 
 A specific IDirtyStateProvider that depends on an IOperationHistory.
 
-#### AbstractFXEditor
+#### [AbstractFXEditor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXEditor.java)
 
 The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
-#### FXEditorActionBarContributor
+#### [FXEditorActionBarContributor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/FXEditorActionBarContributor.java)
 
 The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
 
-#### AbstractFXView
+#### [AbstractFXView](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/parts/AbstractFXView.java)
 
 The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
@@ -715,27 +717,27 @@ The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org
 <div id="MVC.FX.UI:Properties">
 </div>
 
-### Properties
+### [Properties](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties)
 
 -   **package: org.eclipse.gef.mvc.fx.ui.properties**
 
 The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
 
-#### IPropertySheetPageFactory
+#### [IPropertySheetPageFactory](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/IPropertySheetPageFactory.java)
 
 The `IPropertySheetPageFactory` interface allows to implement a factory to create an [org.eclipse.ui.views.properties.IPropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySheetPage.html) for an [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/IWorkbenchPart.html).
 
-#### UndoablePropertySheetPage, UndoablePropertySheetEntry
+#### [UndoablePropertySheetPage](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetPage.java), [UndoablePropertySheetEntry](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/UndoablePropertySheetEntry.java)
 
 The `UndoablePropertySheetPage` is a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.views.properties.PropertySheetPage.html) extension that allows to perform undo/redo of property value changes also in case the viewer/editor is not active.
 
 The `UndoablePropertySheetEntry` provides undo support for changes made to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html) by the Eclipse 'Properties' view. Clients can construct a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/PropertySheetPage.html) and use this class as the root entry. All changes made to property sources displayed on that page will be done using the provided [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html).
 
-#### SetPropertyValueOperation
+#### [SetPropertyValueOperation](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/SetPropertyValueOperation.java)
 
 The `SetPropertyValueOperation` can be used to set or reset the value of a property. It is used by the [UndoablePropertySheetEntry](MVC#undoablepropertysheetpage-undoablepropertysheetentry).
 
-#### FXPaintPropertyDescriptor
+#### [FXPaintPropertyDescriptor](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/ui/properties/FXPaintPropertyDescriptor.java)
 
 An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.eclipse.gef.fx.jface.FXPaintLabelProvider](FX#fxpaintlabelprovider) and [org.eclipse.gef.fx.jface.FXPaintCellEditor](FX#fxpaintcelleditor).
 
