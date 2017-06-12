@@ -1,764 +1,764 @@
-    *Note to non-wiki readers: This documentation is generated from the GEF@github.com wiki - if you have corrections or additions it would be awesome if you could contribute them to [the original wiki page](https://github.com/eclipse/gef/wiki/MVC)*.
+*Note to non-wiki readers: This documentation is generated from the GEF@github.com wiki - if you have corrections or additions it would be awesome if you could contribute them to [the original wiki page](https://github.com/eclipse/gef/wiki/MVC)*.
 
-    Introduction
-    ------------
+Introduction
+------------
 
-    The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical applications based on a model-view-controller architecture. It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web "wikilink").
+The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical applications based on a model-view-controller architecture. It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web "wikilink").
 
-    ![](images/mvc/components.mvc.jpeg)
+![](images/mvc/components.mvc.jpeg)
 
-    * * *
+* * *
 
-    MVC.FX
-    ------
+MVC.FX
+------
 
-    -   **feature: org.eclipse.gef.mvc.fx**
-    -   **bundle: org.eclipse.gef.mvc.fx**
+-   **feature: org.eclipse.gef.mvc.fx**
+-   **bundle: org.eclipse.gef.mvc.fx**
 
-    As indicated by its name, the [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides a model-view-controller architecture that can be used to build up graphical editors and views. It is bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm) but provides abstractions and implementations that are independent of the Eclipse UI. 
+As indicated by its name, the [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides a model-view-controller architecture that can be used to build up graphical editors and views. It is bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm) but provides abstractions and implementations that are independent of the Eclipse UI. 
 
-    In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts', while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone. A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-abstractrootpart)).
+In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts', while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone. A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-abstractrootpart)).
 
-    Besides the *parent-child* relationship that establishes the hierarchy, *visual parts* may also be related to each other by means of an *anchorage-anchor* relationship. That is, a *visual part* that is placed at an arbitrary location within the hierarchy may be *anchored* on another *anchorage* part. As the visual part hierarchy has to correspond to the visual hierarchy, this mechanism is very useful when parts that control visuals that are placed in arbitrary places within the visual hierarchy have to be related to each other. In a graphical application that usually organizes visuals into layers, it can for instance be used to update feedback or handles. By explicitly anchoring a *feedback part* on an underlying (*anchorage*) target *content part*, the *feedback part* inter alia obtains the necessary hooks to listen for changes of the *content part* visual (e.g. position changes) and to update its own feedback visual accordingly.
+Besides the *parent-child* relationship that establishes the hierarchy, *visual parts* may also be related to each other by means of an *anchorage-anchor* relationship. That is, a *visual part* that is placed at an arbitrary location within the hierarchy may be *anchored* on another *anchorage* part. As the visual part hierarchy has to correspond to the visual hierarchy, this mechanism is very useful when parts that control visuals that are placed in arbitrary places within the visual hierarchy have to be related to each other. In a graphical application that usually organizes visuals into layers, it can for instance be used to update feedback or handles. By explicitly anchoring a *feedback part* on an underlying (*anchorage*) target *content part*, the *feedback part* inter alia obtains the necessary hooks to listen for changes of the *content part* visual (e.g. position changes) and to update its own feedback visual accordingly.
 
-    A user interaction is comprised of one or more (interleaving) gestures, for example, a mouse-based press-drag-release gesture, or a touch-based pinch-spread gesture. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. Each gesture comprises a continuous sequence of relevated events produced by a user via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic that is carried out by transactional operations, which might eventually be constructed by so-called policies. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacting with these handlers instead of the part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler(s), and interleaving gestures will forward their events to this/these handler(s) in case it is/they are capable of handling the interaction. A handler may thus handle multiple (interleaving) gestures (e.g. pressing keys while dragging the mouse).
+A user interaction is comprised of one or more (interleaving) gestures, for example, a mouse-based press-drag-release gesture, or a touch-based pinch-spread gesture. *Gestures* ([IGesture](MVC#igesture-abstracttool)) are thus used to interact with the parts inside a viewer. Each gesture comprises a continuous sequence of relevated events produced by a user via a single input device (while mouse events may contain information about pressed modifier keys, a key press-release gesture is considered to be conceptually independent). The gesture that initiates an interaction is responsible of determining the respective target part that can handle the interaction. The handling of an interaction is not performed directly by the target part, but by a *Handler* ([IHandler](MVC#ihandler-abstractpolicy)) that is bound to it. A handler is a (passive) strategy that encapsulates a certain undoable logic that is carried out by transactional operations, which might eventually be constructed by so-called policies. All gestures that are involved in an interaction take this into account, as they locate target parts by evaluating their supported handlers, and interacting with these handlers instead of the part itself. In case of mouse events, handler resolution is performed through hit-testing, while for keyboard interaction a respective 'focus' part is considered. By default, the initiating gesture will identify the interaction handler(s), and interleaving gestures will forward their events to this/these handler(s) in case it is/they are capable of handling the interaction. A handler may thus handle multiple (interleaving) gestures (e.g. pressing keys while dragging the mouse).
 
-    The response to an interaction is encapsulated into a (compound) operation, which is locally executed during the interaction to indicate 'live' feedback to the user. The active handler may handle the response to an interaction directly, e.g. by providing an operation that manipulates the viewer state (e.g. changing the current selection when the target part gets clicked), or it can delegate it to certain *policies* ([IPolicy](MVC#ipolicy-abstractbehavior)). They are attached to parts as well and encapsulate certain 'shared' logic. The gesture that concludes the interaction is responsible of executing the (compound) operation in a single (undoable) transaction. As an interaction may span several viewers (e.g. a drag/drop operation), gestures are bound to a *domain* ([IDomain](MVC#idomain-abstractdomain)), which also all viewers that make up a graphical application are bound to. The *domain* maintains a global operation history and facilities to initialize and commit transactions.  
+The response to an interaction is encapsulated into a (compound) operation, which is locally executed during the interaction to indicate 'live' feedback to the user. The active handler may handle the response to an interaction directly, e.g. by providing an operation that manipulates the viewer state (e.g. changing the current selection when the target part gets clicked), or it can delegate it to certain *policies* ([IPolicy](MVC#ipolicy-abstractbehavior)). They are attached to parts as well and encapsulate certain 'shared' logic. The gesture that concludes the interaction is responsible of executing the (compound) operation in a single (undoable) transaction. As an interaction may span several viewers (e.g. a drag/drop operation), gestures are bound to a *domain* ([IDomain](MVC#idomain-abstractdomain)), which also all viewers that make up a graphical application are bound to. The *domain* maintains a global operation history and facilities to initialize and commit transactions.  
 
-    The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is, they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
+The viewer state (e.g. the current selection), which might be manipulated as the result of an interaction, is represented by means of dedicated models (e.g. [SelectionModel](MVC#selectionmodel)), which are bound to each viewer. As changes to the viewer state, as well as to the visualized contents, may lead to necessary viewer updates as well, behaviors ([IBehavior](MVC#ibehavior-abstractbehavior)) may be bound to parts similar to policies. In contrast to policies, behaviors are active themselves, that is, they will actively listen for changes (e.g. newly added content) and perform a certain. Behaviors are also responsible of creating and disposing respective *visual parts* as needed (e.g. to update selection feedback as a result of changes to the selection model). In contrast to policies, the reactions performed by behaviors are not executed on the operation history and are thus not undoable.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Root">
-    </div>
+<div id="MVC.FX:Root">
+</div>
 
-    ### {Root}
+### {Root}
 
-    -   **package: org.eclipse.gef.mvc.fx**
+-   **package: org.eclipse.gef.mvc.fx**
 
-    The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)) with default bindings for [MVC.FX](MVC#mvcfx).
+The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)) with default bindings for [MVC.FX](MVC#mvcfx).
 
-    #### MvcFxBundle
+#### MvcFxBundle
 
-    The `MvcFxBundle` is the bundle activator of the MVC.FX bundle.
+The `MvcFxBundle` is the bundle activator of the MVC.FX bundle.
 
-    #### MvcFxModule
+#### MvcFxModule
 
-    The `MvcFxModule` defines methods that register certain default bindings, which can be refined (overridden) by sub-classes. It also defines a couple of (empty) hook methods for bindings that subclasses should define.
+The `MvcFxModule` defines methods that register certain default bindings, which can be refined (overridden) by sub-classes. It also defines a couple of (empty) hook methods for bindings that subclasses should define.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Behaviors">
-    </div>
+<div id="MVC.FX:Behaviors">
+</div>
 
-    ### Behaviors
+### Behaviors
 
-    -   **package: org.eclipse.gef.mvc.fx.behaviors**
+-   **package: org.eclipse.gef.mvc.fx.behaviors**
 
-    The [Behaviors](MVC#MVC.FX:behaviors) package contains the [IBehavior](MVC#ibehavior-abstractbehavior) and [AbstractBehavior](MVC#ibehavior-abstractbehavior) definitions, as well as various [IBehavior](MVC#ibehavior-abstractbehavior) implementations.
+The [Behaviors](MVC#MVC.FX:behaviors) package contains the [IBehavior](MVC#ibehavior-abstractbehavior) and [AbstractBehavior](MVC#ibehavior-abstractbehavior) definitions, as well as various [IBehavior](MVC#ibehavior-abstractbehavior) implementations.
 
-    #### IBehavior, AbstractBehavior
+#### IBehavior, AbstractBehavior
 
-    An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering of listeners can thus be performed during activation and deactivation, respectively.
+An `IBehavior` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the behavior. It actively listens to changes (usually of a viewer model like the [SelectionModel](MVC#selectionmodel)) that affect its host and encapsulates a (not undoable) reaction to these changes, like showing or hiding feedback or handles. The [SelectionBehavior](MVC#selectionbehavior) for instance listens to changes of the [SelectionModel](MVC#selectionmodel) and generates (or removes) selection feedback and handles in case its host is selected or deselected. To support proper registration of listeners, `IBehavior` extends [org.eclipse.gef.common.activate.IActivatable](Common#iactivatable), so it is activated/deactivated by its host whenever the host itself is activated/deactivated. Registering and unregistering of listeners can thus be performed during activation and deactivation, respectively.
 
-    An `IBehavior` is similar to an [IPolicy](MVC#ipolicy-abstractpolicy) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, policies are not active by themselves (they are always called from the outside). Further, the response of an `IBehavior` is not meant to be undoable, whereas the response of an [IPolicy](MVC#ipolicy-abstractpolicy) is.
+An `IBehavior` is similar to an [IPolicy](MVC#ipolicy-abstractpolicy) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, policies are not active by themselves (they are always called from the outside). Further, the response of an `IBehavior` is not meant to be undoable, whereas the response of an [IPolicy](MVC#ipolicy-abstractpolicy) is.
 
-    The `AbstractBehavior` handles activation and deactivation and provides methods to add/remove feedback and handle parts using the [IFeedbackPartFactory](MVC#ifeedbackpartfactory) and [IHandlePartFactory](MVC#ihandlepartfactory) of the [IViewer](MVC#iviewer).
+The `AbstractBehavior` handles activation and deactivation and provides methods to add/remove feedback and handle parts using the [IFeedbackPartFactory](MVC#ifeedbackpartfactory) and [IHandlePartFactory](MVC#ihandlepartfactory) of the [IViewer](MVC#iviewer).
 
-    #### ConnectionClickableAreaBehavior
+#### ConnectionClickableAreaBehavior
 
-    The `ConnectionClickableAreaBehavior` controls the size of the connection's curve node (invisible) clickable area dependent on the zoom level. This allows to 'hit' connections even when the zoom level is very low.
+The `ConnectionClickableAreaBehavior` controls the size of the connection's curve node (invisible) clickable area dependent on the zoom level. This allows to 'hit' connections even when the zoom level is very low.
 
-    #### ContentBehavior, ContentPartPool
+#### ContentBehavior, ContentPartPool
 
-    Conceptually, the content parts manifest a 'projection' of the contents of a viewer towards its visualization. They are created recursively, beginning with those contents elements referred to by the viewer's contents property. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) each content part indicates for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
+Conceptually, the content parts manifest a 'projection' of the contents of a viewer towards its visualization. They are created recursively, beginning with those contents elements referred to by the viewer's contents property. By providing respective hook methods (getContentChildrenUnmodifiable() and getContentAnchoragesUnmodifiable()) each content part indicates for which child content elements additional content parts are to be created, and to which content parts it is to be attached. The `ContentBehavior` listens for content changes (on the viewer contents property as well as on the content children and anchorages of all content parts) to initiate a content synchronization. During a content synchronization, the currently existing content parts are checked against the current content objects, so that content parts are created or removed as needed, and respective parent-child and anchored-anchorage relations are established as inferred from the contents via the hook methods of the content parts. 
 
-    A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
+A content part that is removed is stored in a `ContentPartPool`, so that it can be re-used if it is needed later, and does not have to be re-created.
 
-    #### FocusBehavior
+#### FocusBehavior
 
-    The `FocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and transfers them over to JavaFX.
+The `FocusBehavior` is listening for [FocusModel](MVC#focusmodel) changes and transfers them over to JavaFX.
 
-    #### GridBehavior
+#### GridBehavior
 
-    The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer).
+The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order to apply those changes to the GridLayout of the [IViewer](MVC#iviewer).
 
-    #### HoverBehavior, HoverIntentBehavior
+#### HoverBehavior, HoverIntentBehavior
 
-    The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
+The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
 
-    #### RevealPrimarySelectionBehavior
+#### RevealPrimarySelectionBehavior
 
-    The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
+The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. The `RevealPrimarySelectionBehavior` ensures that the primarily selected part is made visual within the viewport of the viewer.
 
-    #### SelectionBehavior
+#### SelectionBehavior
 
-    The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It generates feedback/handles when the part is selected.
+The `SelectionBehavior` reacts to [SelectionModel](MVC#selectionmodel) changes. It generates feedback/handles when the part is selected.
 
-    #### SnappingBehavior
+#### SnappingBehavior
 
-    The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
+The `SnappingBehavior` listens for [SnappingModel](MVC#snappingmodel) changes and generates 'alignment' feedback.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Domain">
-    </div>
+<div id="MVC.FX:Domain">
+</div>
 
-    ### Domain
+### Domain
 
-    -   **package: org.eclipse.gef.mvc.fx.domain**
+-   **package: org.eclipse.gef.mvc.fx.domain**
 
-    The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idomain-abstractdomain) abstraction and a related default realization.
+The [Domain](MVC#mvcfx:domain) package contains contains the [IDomain](MVC#idomain-abstractdomain) abstraction and a related default realization.
 
-    #### IDomain, HistoricizingDomain
+#### IDomain, HistoricizingDomain
 
-    The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
+The `IDomain` represents the collective state of a graphical application, i.e. it is composed of all [IViewers](MVC#iviewer) and [IGesture](MVC#igesture-abstractgesture). Additionally, the `IDomain` provides means to execute (undoable) transactions, which is used by gestures/handlers to change the state of the application.
 
-    The `HistoricizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
+The `HistoricizingDomain` is the default implementation of IDomain that internally uses an [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) and an [org.eclipse.core.commands.operations.IUndoContext](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoContext.html) to realize undoable transactions. 
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Gestures">
-    </div>
+<div id="MVC.FX:Gestures">
+</div>
 
-    ### Gestures
+### Gestures
 
-    -   **package: org.eclipse.gef.mvc.fx.gestures**
+-   **package: org.eclipse.gef.mvc.fx.gestures**
 
-    The [Gestures](MVC#mvc.fx:gestures) package contains the [IGesture](MVC#igesture-abstractgesture) abstraction and its related [AbstractGesture](MVC#igesture-abstractgesture) realization.
+The [Gestures](MVC#mvc.fx:gestures) package contains the [IGesture](MVC#igesture-abstractgesture) abstraction and its related [AbstractGesture](MVC#igesture-abstractgesture) realization.
 
-    #### IGesture, AbstractGesture
+#### IGesture, AbstractGesture
 
-    An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are actually responsible of handling the interaction. An interaction usually consists of more than one gesture, so gestures may be interleaving. While each gesture maintains a list of active handlers, by default, a gesture resolves handlers by first checking the active handlers of already running gestures. All those handlers, which can also handle the new gesture (i.e. they implement the flag interface) will be considered as active handlers also by the new gesture. If at least one active handler has been resolved this way, no additional handlers will be resolved. Otherwise active handlers for the new scene are resolved as by the initial gesture).
+An `IGesture` delegates input events to corresponding (interaction) [IHandlers](MVC#ihandler-abstracthandler), which are actually responsible of handling the interaction. An interaction usually consists of more than one gesture, so gestures may be interleaving. While each gesture maintains a list of active handlers, by default, a gesture resolves handlers by first checking the active handlers of already running gestures. All those handlers, which can also handle the new gesture (i.e. they implement the flag interface) will be considered as active handlers also by the new gesture. If at least one active handler has been resolved this way, no additional handlers will be resolved. Otherwise active handlers for the new scene are resolved as by the initial gesture).
 
-    #### ClickDragGesture
+#### ClickDragGesture
 
-    The `ClickDragGesture` registers listeners for mouse click and drag interactions. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was pressed, until a part is found that supports at least one [IOnClickHandler](MVC#ionclickhandler) or [IOnDragHandler](MVC#iondraghandler), respectively.
+The `ClickDragGesture` registers listeners for mouse click and drag interactions. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was pressed, until a part is found that supports at least one [IOnClickHandler](MVC#ionclickhandler) or [IOnDragHandler](MVC#iondraghandler), respectively.
 
-    #### HoverGesture
+#### HoverGesture
 
-    The `HoverGesture` registers listeners for mouse hover interaction, i.e. mouse enter and mouse exit events for visuals. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was hovered, until a part is found that supports at least one [IOnHoverHandler](MVC#ionhoverhandler). The HoverGesture also supports "hover intent", i.e. holding the mouse over a visual and keeping it still for some delay, which is used for the addition/removal of hover (intent) handles by default.
+The `HoverGesture` registers listeners for mouse hover interaction, i.e. mouse enter and mouse exit events for visuals. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was hovered, until a part is found that supports at least one [IOnHoverHandler](MVC#ionhoverhandler). The HoverGesture also supports "hover intent", i.e. holding the mouse over a visual and keeping it still for some delay, which is used for the addition/removal of hover (intent) handles by default.
 
-    #### PinchSpreadGesture
+#### PinchSpreadGesture
 
-    The `PinchSpreadGesture` registers listeners for touch pinch/spread gesture interaction, i.e. moving two fingers apart or bringing them together (the default zoom gesture on many touch displays). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler).
+The `PinchSpreadGesture` registers listeners for touch pinch/spread gesture interaction, i.e. moving two fingers apart or bringing them together (the default zoom gesture on many touch displays). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler).
 
-    #### RotateGesture
+#### RotateGesture
 
-    The `RotateGesture` registers listeners for touch rotate gesture interaction, i.e. moving two fingers around each other (or moving one finger around another). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnRotateHandler](MVC#ionrotatehandler).
+The `RotateGesture` registers listeners for touch rotate gesture interaction, i.e. moving two fingers around each other (or moving one finger around another). The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was touched, until a part is found that supports at least one [IOnRotateHandler](MVC#ionrotatehandler).
 
-    #### ScrollGesture
+#### ScrollGesture
 
-    The `ScrollGesture` registers listeners for scroll interaction, which may either be mouse wheel scrolling, or touch scrolling, i.e. dragging two fingers up or down. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was scrolled or touched, until a part is found that supports at least one [IOnScrollHandler](MVC#ionscrollhandler).
+The `ScrollGesture` registers listeners for scroll interaction, which may either be mouse wheel scrolling, or touch scrolling, i.e. dragging two fingers up or down. The target [IVisualPart](MVC#ivisualpart-abstractvisualpart) is determined by searching the visual part hierarchy, beginning at the part that controls the visual, which was scrolled or touched, until a part is found that supports at least one [IOnScrollHandler](MVC#ionscrollhandler).
 
-    #### TypeStrokeGesture
+#### TypeStrokeGesture
 
-    The `TypeStrokeGesture` registers listeners for keyboard interaction. When resolving [IOnTypeHandler](MVC#iontypehandler) and [IOnStrokeHandler](MVC#ionstrokehandler), the content part controlling the current focus figure will be used as a starting point (it should correspond to the current focus part of the [FocusModel](MVC#focusmodel), as the focus figure is synchronized with it).
+The `TypeStrokeGesture` registers listeners for keyboard interaction. When resolving [IOnTypeHandler](MVC#iontypehandler) and [IOnStrokeHandler](MVC#ionstrokehandler), the content part controlling the current focus figure will be used as a starting point (it should correspond to the current focus part of the [FocusModel](MVC#focusmodel), as the focus figure is synchronized with it).
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Handlers">
-    </div>
+<div id="MVC.FX:Handlers">
+</div>
 
-    ### Handlers
+### Handlers
 
-    -   **package: org.eclipse.gef.mvc.fx.handlers**
+-   **package: org.eclipse.gef.mvc.fx.handlers**
 
-    The [Handlers](MVC#mvcfx:handlers) package contains contains the [IHandler](MVC#ihandler) abstractions for various supported gestures as well as related default implementations.
+The [Handlers](MVC#mvcfx:handlers) package contains contains the [IHandler](MVC#ihandler) abstractions for various supported gestures as well as related default implementations.
 
-    #### IHandler, AbstractHandler
+#### IHandler, AbstractHandler
 
-    An `IHandler` encapsulates the response to an interaction gesture into a transactional operation. The operation may be directly constructed or a policy may be used for this purpose.
+An `IHandler` encapsulates the response to an interaction gesture into a transactional operation. The operation may be directly constructed or a policy may be used for this purpose.
 
-    #### IOnClickHandler
+#### IOnClickHandler
 
-    An `IOnClickHandler` is called upon mouse click events by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse click interaction is desired.
+An `IOnClickHandler` is called upon mouse click events by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse click interaction is desired.
 
-    #### IOnDragHandler
+#### IOnDragHandler
 
-    An `IOnDragHandler` is called during a mouse press-drag-release gesture by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse drag interaction is desired.
+An `IOnDragHandler` is called during a mouse press-drag-release gesture by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse drag interaction is desired.
 
-    #### IOnHoverHandler
+#### IOnHoverHandler
 
-    An `IOnHoverHandler` is called upon mouse hover by the [HoverGesture](MVC#fxhovergesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse hover interaction is desired.
+An `IOnHoverHandler` is called upon mouse hover by the [HoverGesture](MVC#fxhovergesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse hover interaction is desired.
 
-    #### IOnPinchSpreadHandler
+#### IOnPinchSpreadHandler
 
-    An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the [PinchSpreadGesture](MVC#fxpinchspreadgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which pinch/spread touch interaction is desired.
+An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the [PinchSpreadGesture](MVC#fxpinchspreadgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which pinch/spread touch interaction is desired.
 
-    #### IOnRotateHandler
+#### IOnRotateHandler
 
-    An `IOnRotateHandler` is called during a rotate touch gesture by the [RotateGesture](MVC#rotategesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which rotate touch interaction is desired.
+An `IOnRotateHandler` is called during a rotate touch gesture by the [RotateGesture](MVC#rotategesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which rotate touch interaction is desired.
 
-    #### IOnScrollHandler
+#### IOnScrollHandler
 
-    An `IOnScrollHandler` is called upon mouse wheel scrolling or during a touch scroll gesture by the [ScrollGesture](MVC#scrollgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which scroll interaction is desired.
+An `IOnScrollHandler` is called upon mouse wheel scrolling or during a touch scroll gesture by the [ScrollGesture](MVC#scrollgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which scroll interaction is desired.
 
-    #### IOnStrokeHandler
+#### IOnStrokeHandler
 
-    An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
+An `IOnStrokeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
-    #### IOnTypeHandler
+#### IOnTypeHandler
 
-    An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
+An `IOnTypeHandler` is called upon key presses and releases by the [TypeStrokeGesture](MVC#typestrokegesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which keyboard interaction is desired.
 
-    #### BendFirstAnchorageOnSegmentHandleDragHandler
+#### BendFirstAnchorageOnSegmentHandleDragHandler
 
-    The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) which can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to bend the host's first anchorage, i.e. manipulate the [org.eclipse.gef.fx.nodes.Connection](FX#connection) visual of the first anchorage of the host [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart). It uses the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the first anchorage.
+The `BendFirstAnchorageOnSegmentHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) which can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to bend the host's first anchorage, i.e. manipulate the [org.eclipse.gef.fx.nodes.Connection](FX#connection) visual of the first anchorage of the host [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart). It uses the [BendConnectionPolicy](MVC#bendconnectionpolicy) of the first anchorage.
 
-    #### BendOnSegmentDragHandler
+#### BendOnSegmentDragHandler
 
-    The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
+The `BendOnSegmentDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to drag individual segments of a [Connection](FX#connection) with an orthogonal [org.eclipse.gef.fx.nodes.OrthogonalRouter](FX#iconnectionrouter-straightrouter-orthogonalrouter). It is based on the [BendConnectionPolicy](MVC#bendconnectionpolicy) of its host.
 
-    #### DeleteSelectedOnTypeHandler
+#### DeleteSelectedOnTypeHandler
 
-    The `DeleteSelectedOnTypeHandler` is an [IOnTypePolicy](MVC#iontypepolicy) that deletes the selected parts when pressing the \<Delete\> key.
+The `DeleteSelectedOnTypeHandler` is an [IOnTypePolicy](MVC#iontypepolicy) that deletes the selected parts when pressing the \<Delete\> key.
 
-    #### FocusAndSelectOnClickHandler
+#### FocusAndSelectOnClickHandler
 
-    The `FocusAndSelectOnClickHandler` is an [IOnClickHandler](MVC#ionclickhandler) that focusses and selects the host part upon mouse click. It manipulates the [FocusModel](MVC#focusmodel) and [SelectionModel](MVC#selectionmodel).
+The `FocusAndSelectOnClickHandler` is an [IOnClickHandler](MVC#ionclickhandler) that focusses and selects the host part upon mouse click. It manipulates the [FocusModel](MVC#focusmodel) and [SelectionModel](MVC#selectionmodel).
 
-    #### HoverOnHoverHandler
+#### HoverOnHoverHandler
 
-    The `HoverOnHoverHandler` is an [IOnHoverHandler](MVC#ionhoverhandler) that hovers the host part upon mouse hover. It manipulates the [HoverModel](MVC#hovermodel).
+The `HoverOnHoverHandler` is an [IOnHoverHandler](MVC#ionhoverhandler) that hovers the host part upon mouse hover. It manipulates the [HoverModel](MVC#hovermodel).
 
-    #### MarqueeOnDragHandler
+#### MarqueeOnDragHandler
 
-    The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to span a marquee selection area covering multiple parts using mouse drag. It manipulates the [SelectionModel](MVC#selectionmodel).
+The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be used to span a marquee selection area covering multiple parts using mouse drag. It manipulates the [SelectionModel](MVC#selectionmodel).
 
-    #### PanOnStrokeHandler
+#### PanOnStrokeHandler
 
-    The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
-    #### PanOrZoomOnScrollHandler
+#### PanOrZoomOnScrollHandler
 
-    The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
 
-    #### ResizeTransformSelectedOnHandleDragHandler
+#### ResizeTransformSelectedOnHandleDragHandler
 
-    The `ResizeTransformSelectedOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and relocate the first anchorage of its host on mouse drag. It is based on [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the selected parts.
+The `ResizeTransformSelectedOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and relocate the first anchorage of its host on mouse drag. It is based on [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-    #### ResizeTranslateFirstAnchorageOnHandleDragHandler
+#### ResizeTranslateFirstAnchorageOnHandleDragHandler
 
-    The `ResizeTranslageFirstAnchorageOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and transform the visual of its host's first anchorage on mouse drag. It is based on the [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the host's first anchorage.
+The `ResizeTranslageFirstAnchorageOnHandleDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to resize and transform the visual of its host's first anchorage on mouse drag. It is based on the [ResizePolicy](MVC#resizepolicy) and [TransformPolicy](MVC#transformpolicy) of the host's first anchorage.
 
-    #### RotateSelectedOnHandleDragHandler
+#### RotateSelectedOnHandleDragHandler
 
-    The `RotateSelectedOnHandleDragPolicy` is an [IFXOnDragPolicy](MVC#ifxondragpolicy) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to rotate the selected parts on mouse drag. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
+The `RotateSelectedOnHandleDragPolicy` is an [IFXOnDragPolicy](MVC#ifxondragpolicy) that that can be applied to [SegmentHandlePart](MVC#abstracthandlepart-abstractsegmenthandlepart-circlesegmenthandlepart-rectanglesegmenthandlepart-squaresegmenthandlepart) to rotate the selected parts on mouse drag. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-    #### RotateSelectedOnRotateHandler
+#### RotateSelectedOnRotateHandler
 
-    The `RotateSelectedOnRotateHandler` is an is an [IOnRotateHandler](MVC#ionrotatehandler) that rotates the selected parts with a touch rotate gesture. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
+The `RotateSelectedOnRotateHandler` is an is an [IOnRotateHandler](MVC#ionrotatehandler) that rotates the selected parts with a touch rotate gesture. It is based on the [TransformPolicy](MVC#transformpolicy) of the selected parts.
 
-    #### SelectAllOnTypeHandler
+#### SelectAllOnTypeHandler
 
-    The `SelectAllOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects all content parts of the viewer.
+The `SelectAllOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects all content parts of the viewer.
 
-    #### SelectFocusedOnTypeHandler
+#### SelectFocusedOnTypeHandler
 
-    The `SelectFocusedOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects/deselects the focus element on (select) key type. It manipulates the [FocusModel](MVC#focusmodel).
+The `SelectFocusedOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that selects/deselects the focus element on (select) key type. It manipulates the [FocusModel](MVC#focusmodel).
 
-    #### TranslateSelectedOnDragHandler
+#### TranslateSelectedOnDragHandler
 
-    The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [TransformPolicy](MVC#transformpolicy) of its host.
+The ` TranslateSelectedOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that relocates the host visual when dragging with the mouse. It is based on the [TransformPolicy](MVC#transformpolicy) of its host.
 
-    #### TraverseFocusOnTypeHandler
+#### TraverseFocusOnTypeHandler
 
-    The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that traverses the focus element on (tab) key type. It manipulates the [FocusModel](MVC#focusmodel).
+The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that traverses the focus element on (tab) key type. It manipulates the [FocusModel](MVC#focusmodel).
 
-    #### ZoomOnPinchSpreadHandler
+#### ZoomOnPinchSpreadHandler
 
-    The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
+The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Models">
-    </div>
+<div id="MVC.FX:Models">
+</div>
 
-    ### Models
+### Models
 
-    -   **package: org.eclipse.gef.mvc.fx.models**
+-   **package: org.eclipse.gef.mvc.fx.models**
 
-    The [Models](MVC#MVC.FX:models) package contains all viewer models, i.e. the data constituting a viewer state.
+The [Models](MVC#MVC.FX:models) package contains all viewer models, i.e. the data constituting a viewer state.
 
-    #### FocusModel
+#### FocusModel
 
-    The `FocusModel` stores the [IVisualPart](MVC#ivisualpart-abstractvisualpart) with keyboard focus, i.e. the part that will receive all keyboard input.
+The `FocusModel` stores the [IVisualPart](MVC#ivisualpart-abstractvisualpart) with keyboard focus, i.e. the part that will receive all keyboard input.
 
-    #### GridModel
+#### GridModel
 
-    The `GridModel` stores the viewer's background grid settings:
+The `GridModel` stores the viewer's background grid settings:
 
-    -   *show-grid*, `true` or `false`, indicates whether to show the grid, or not.
-    -   *zoom-grid*, `true` or `false`, indicates whether to zoom the grid, or not.
-    -   *grid-cell-width*, `Double`, specifies the width of grid cells.
-    -   *grid-cell-height*, `Double`, specifies the height of grid cells.
+-   *show-grid*, `true` or `false`, indicates whether to show the grid, or not.
+-   *zoom-grid*, `true` or `false`, indicates whether to zoom the grid, or not.
+-   *grid-cell-width*, `Double`, specifies the width of grid cells.
+-   *grid-cell-height*, `Double`, specifies the height of grid cells.
 
-    #### HoverModel
+#### HoverModel
 
-    The `HoverModel` stores the currently hovered [IVisualPart](MVC#ivisualpart-abstractvisualpart).
+The `HoverModel` stores the currently hovered [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-    #### SelectionModel
+#### SelectionModel
 
-    The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentpart-abstractcontentpart).
+The `SelectionModel` stores all currently selected [IContentParts](MVC#icontentpart-abstractcontentpart).
 
-    #### SnappingModel
+#### SnappingModel
 
-    The `SnappingModel` stores all currently available snapping locations, which is used to indicate alignment feedback.
+The `SnappingModel` stores all currently available snapping locations, which is used to indicate alignment feedback.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Operations">
-    </div>
+<div id="MVC.FX:Operations">
+</div>
 
-    ### Operations
+### Operations
 
-    -   **package: org.eclipse.gef.mvc.fx.operations**
+-   **package: org.eclipse.gef.mvc.fx.operations**
 
-    The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
+The [Operations](MVC#mvcfx:operations) package contains all [IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html) implementations contributed by [MVC.FX](MVC#mvcfx).
 
-    #### ITransactionalOperation
+#### ITransactionalOperation
 
-    The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html). 
+The `ITransactionalOperation` is a specialization of [org.eclipse.core.commands.operations.IUndoableOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IUndoableOperation.html). 
 
-    An `ITransactionalOperation`can be queried for content relevance of a change via isContentRelevant(). This allows to filter out non-content related operations in the operation history. Further, an `ITransactionalOperation` should be safe against repeated execution. This is required, as they are continuously executed during an interaction to indicate 'live feedback'. Therefore, execute() and redo() should always transfer a given 'current' state to a dedicated 'final' state, while undo() should always transfer a 'current' state back to the 'initial' state (when the operation was created). After having been executed, an `ITransactionalOperation` will only be added to the operation history, if it actually had an effect. An isNoop() callback is provided to compare the 'initial' against the 'final' state in order to decide this.
+An `ITransactionalOperation`can be queried for content relevance of a change via isContentRelevant(). This allows to filter out non-content related operations in the operation history. Further, an `ITransactionalOperation` should be safe against repeated execution. This is required, as they are continuously executed during an interaction to indicate 'live feedback'. Therefore, execute() and redo() should always transfer a given 'current' state to a dedicated 'final' state, while undo() should always transfer a 'current' state back to the 'initial' state (when the operation was created). After having been executed, an `ITransactionalOperation` will only be added to the operation history, if it actually had an effect. An isNoop() callback is provided to compare the 'initial' against the 'final' state in order to decide this.
 
-    #### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
+#### AbstractCompositeOperation, ForwardUndoCompositeOperation, ReverseUndoCompositeOperation
 
-    The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations:
+The `AbstractCompositeOperation` is the base class for two concrete [org.eclipse.core.commands.operations.ICompositeOperation](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/ICompositeOperation.html) implementations:
 
-    * The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
+* The `ForwardUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()`, `redo()`, and `undo()` its operations in the order they were added to the composite operation.
 
-    * The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
+* The `ReverseUndoCompositeOperation` is a specific [AbstractCompositeOperation](MVC#abstractcompositeoperation-forwardundocompositeoperation-reverseundocompositeoperation). It will `execute()` and `redo()` its operations in the order they were added to the composite operation, however it will `undo()` its operations in reverse order.
 
-    #### AddContentChildOperation
+#### AddContentChildOperation
 
-    The `AddContentChildOperation` can be used to add a content child to an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `addContentChild()` method for doing this.
+The `AddContentChildOperation` can be used to add a content child to an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `addContentChild()` method for doing this.
 
-    This operation is the counterpart of the [RemoveContentChildOperation](MVC#removecontentchildoperation).
+This operation is the counterpart of the [RemoveContentChildOperation](MVC#removecontentchildoperation).
 
-    #### AttachToContentAnchorageOperation
+#### AttachToContentAnchorageOperation
 
-    The `AttachToContentAnchorageOperation` can be used to attach an [IContentPart](MVC#icontentpart-abstractcontentpart) to a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `attachToContentAnchorage()` method for doing this.
+The `AttachToContentAnchorageOperation` can be used to attach an [IContentPart](MVC#icontentpart-abstractcontentpart) to a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `attachToContentAnchorage()` method for doing this.
 
-    This operation is the counterpart of the [DetachFromContentAnchorageOperation](MVC#detachfromcontentanchorageoperation).
+This operation is the counterpart of the [DetachFromContentAnchorageOperation](MVC#detachfromcontentanchorageoperation).
 
-    #### BendVisualOperation
+#### BendVisualOperation
 
-    The `BendVisualOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+The `BendVisualOperation` can be used to manipulate the points constituting an [Connection](FX#connection), i.e. its start point, way points, and end point. When manipulating the start or end point, it does also connect it to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
 
-    #### BendContentOperation
+#### BendContentOperation
 
-    The `BendContentOperation` allows to bend the content of an [BendableContentPart](MVC#ibendablecontentpart).
+The `BendContentOperation` allows to bend the content of an [BendableContentPart](MVC#ibendablecontentpart).
 
-    #### ChangeContentsOperation
+#### ChangeContentsOperation
 
-    The `ChangeContentsOperation` allows to exchange the contents hold by the [ContentModel](MVC#contentmodel).
+The `ChangeContentsOperation` allows to exchange the contents hold by the [ContentModel](MVC#contentmodel).
 
-    #### ChangeFocusOperation
+#### ChangeFocusOperation
 
-    The `ChangeFocusOperation` can be used to set the currently focused part by manipulating the [FocusModel](MVC#focusmodel).
+The `ChangeFocusOperation` can be used to set the currently focused part by manipulating the [FocusModel](MVC#focusmodel).
 
-    #### ChangeSelectionOperation
+#### ChangeSelectionOperation
 
-    The `ChangeSelectionOperation` can be used to set the currently selected part8s) by manipulating the [SelectionModel](MVC#selectionmodel).
+The `ChangeSelectionOperation` can be used to set the currently selected part8s) by manipulating the [SelectionModel](MVC#selectionmodel).
 
-    #### ChangeViewportOperation
+#### ChangeViewportOperation
 
-    The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
+The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
 
-    #### DeselectOperation
+#### DeselectOperation
 
-    The ` DeselectOperation ` can be used to clear the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
+The ` DeselectOperation ` can be used to clear the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
 
-    #### DetachFromContentAnchorageOperation
+#### DetachFromContentAnchorageOperation
 
-    The `DetachFromContentAnchorageOperation` can be used to detach an [IContentPart](MVC#icontentpart-abstractcontentpart) from a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `detachFromContentAnchorage()` method for doing this.
+The `DetachFromContentAnchorageOperation` can be used to detach an [IContentPart](MVC#icontentpart-abstractcontentpart) from a content anchorage. It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `detachFromContentAnchorage()` method for doing this.
 
-    This operation is the counterpart of the [AttachToContentAnchorageOperation](MVC#attachtocontentanchorageoperation).
+This operation is the counterpart of the [AttachToContentAnchorageOperation](MVC#attachtocontentanchorageoperation).
 
-    #### RemoveContentChildOperation
+#### RemoveContentChildOperation
 
-    The `RemoveContentChildOperation` can be used to remove a content child from an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `removeContentChild()` method for doing this.
+The `RemoveContentChildOperation` can be used to remove a content child from an [IContentPart](MVC#icontentpart-abstractcontentpart). It relies on the [IContentPart](MVC#icontentpart-abstractcontentpart)'s `removeContentChild()` method for doing this.
 
-    This operation is the counterpart of the [AddContentChildOperation](MVC#addcontentchildoperation).
+This operation is the counterpart of the [AddContentChildOperation](MVC#addcontentchildoperation).
 
-    #### ResizeContentOperation
+#### ResizeContentOperation
 
-    The `ResizeContentOperation` allows to resize the contents of an [ResizableContentPart](MVC#iresizablecontentpart).
+The `ResizeContentOperation` allows to resize the contents of an [ResizableContentPart](MVC#iresizablecontentpart).
 
-    #### ResizeOperation
+#### ResizeOperation
 
-    The `ResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
+The `ResizeOperation` can be used to resize a [javafx.scene.Node](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Node.html).
 
-    #### RevealOperation
+#### RevealOperation
 
-    The `RevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer).
+The `RevealOperation` can be used to reveal an [IVisualPart](MVC#ivisualpart-abstractvisualpart) in its [IViewer](MVC#iviewer).
 
-    #### SelectOperation
+#### SelectOperation
 
-    The `SelectOperation ` can be used to manipulate the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
+The `SelectOperation ` can be used to manipulate the currently selected parts by manipulating the [SelectionModel](MVC#selectionmodel).
 
-    #### SetRefreshVisualOperation
+#### SetRefreshVisualOperation
 
-    The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisual()` method for a specific [IVisualPart](MVC#ivisualpart-abstractvisualpart).
+The `SetRefreshVisualOperation` can be used to enable/disable the `#refreshVisual()` method for a specific [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-    #### TransformContentOperation
+#### TransformContentOperation
 
-    The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
+The `TransformContentOperation` can be used to transform the content of an [ITransformableContentPart](MVC#itransformablecontentpart).
 
-    #### TransformVisualOperation
+#### TransformVisualOperation
 
-    The `TransformVisualOperation` can be used to manipulate the visual associated with an [ITransformableContentPart](MVC#itransformablecontentpart).
+The `TransformVisualOperation` can be used to manipulate the visual associated with an [ITransformableContentPart](MVC#itransformablecontentpart).
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Parts">
-    </div>
+<div id="MVC.FX:Parts">
+</div>
 
-    ### Parts
+### Parts
 
-    -   **package: org.eclipse.gef.mvc.fx.parts**
+-   **package: org.eclipse.gef.mvc.fx.parts**
 
-    The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. This includes [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, [IHandlePart](MVC#ihandlepart-abstracthandlepart), and [IRootPart](MVC#irootpart-abstracthandlepart)  abstractions and related implementations.
+The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. This includes [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, [IHandlePart](MVC#ihandlepart-abstracthandlepart), and [IRootPart](MVC#irootpart-abstracthandlepart)  abstractions and related implementations.
 
-    #### IVisualPart, AbstractVisualPart
+#### IVisualPart, AbstractVisualPart
 
-    The `IVisualPart` interface is the main [MVC](MVC#mvc) abstraction for controller objects, and therefore, controls a visual and handles user interaction. Visual parts are organized in a hierarchy, i.e. every part (except the root part) is associated with a parent part, and can control a number of children parts. Additional to the parent-child relations, visual parts can be part of anchored-anchorage relations, which are independent to the hierarchy, i.e. anchoreds and anchorages can be located at arbitrary places within the hierarchy.
+The `IVisualPart` interface is the main [MVC](MVC#mvc) abstraction for controller objects, and therefore, controls a visual and handles user interaction. Visual parts are organized in a hierarchy, i.e. every part (except the root part) is associated with a parent part, and can control a number of children parts. Additional to the parent-child relations, visual parts can be part of anchored-anchorage relations, which are independent to the hierarchy, i.e. anchoreds and anchorages can be located at arbitrary places within the hierarchy.
 
-    Visual parts are adaptable, so that you can adapt policies and behaviors to them (as well as anything else if needed). This is an integral part of user interaction, because the tools will delegate input events to corresponding policies of the visual part which controls the event target (visual). Visual parts are also activatable. During activation/deactivation they will activate/deactivate their adapters.
+Visual parts are adaptable, so that you can adapt policies and behaviors to them (as well as anything else if needed). This is an integral part of user interaction, because the tools will delegate input events to corresponding policies of the visual part which controls the event target (visual). Visual parts are also activatable. During activation/deactivation they will activate/deactivate their adapters.
 
-    Moreover, an `IVisualPart` exposes observable properties for:
+Moreover, an `IVisualPart` exposes observable properties for:
 
-    -   `"active"`: This visual part was activated/deactivated.
-    -   `"adapters"`: The adapters (policies, behaviors, etc.) of this visual part changed.
-    -   `"parent"`: The parent of this visual part changed.
-    -   `"children"`: The children of this visual part changed.
-    -   `"anchorages"`: The anchorages of this visual part changed.
-    -   `"anchoreds"`: The anchoreds of this visual part changed.
+-   `"active"`: This visual part was activated/deactivated.
+-   `"adapters"`: The adapters (policies, behaviors, etc.) of this visual part changed.
+-   `"parent"`: The parent of this visual part changed.
+-   `"children"`: The children of this visual part changed.
+-   `"anchorages"`: The anchorages of this visual part changed.
+-   `"anchoreds"`: The anchoreds of this visual part changed.
 
-    #### IRootPart, LayeredRootPart
+#### IRootPart, LayeredRootPart
 
-    The `IRootPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. There is exactly one `IRootPart` per [IViewer](MVC#iviewer). It contains all [IContentParts](MVC#icontentpart-abstractcontentpart), [IFeedbackParts](MVC#ifeedbackpart-abstractfeedbackpart), and [IHandleParts](MVC#ihandlepart-abstracthandlepart) as children and manages the root visuals.
+The `IRootPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. There is exactly one `IRootPart` per [IViewer](MVC#iviewer). It contains all [IContentParts](MVC#icontentpart-abstractcontentpart), [IFeedbackParts](MVC#ifeedbackpart-abstractfeedbackpart), and [IHandleParts](MVC#ihandlepart-abstracthandlepart) as children and manages the root visuals.
 
-    The `LayeredRootPart` is the default implementation, which provides a content layer, a feedback layer, and a handle layer in which the visuals of the corresponding parts are displayed. The feedback layer is above the content layer, and the handle layer is above the feedback layer.
+The `LayeredRootPart` is the default implementation, which provides a content layer, a feedback layer, and a handle layer in which the visuals of the corresponding parts are displayed. The feedback layer is above the content layer, and the handle layer is above the feedback layer.
 
-    #### IContentPart, AbstractContentPart
+#### IContentPart, AbstractContentPart
 
-    The `IContentPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Content parts are bound to content model elements, i.e. they provide a link to the model, and allow manipulations of the model via `addContentChild()`, `removeContentChild()`, `attachToContentAnchorage()`, and `detachFromContentAnchorage()`.
+The `IContentPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Content parts are bound to content model elements, i.e. they provide a link to the model, and allow manipulations of the model via `addContentChild()`, `removeContentChild()`, `attachToContentAnchorage()`, and `detachFromContentAnchorage()`.
 
-    #### ITransformableContentPart
+#### ITransformableContentPart
 
-    The `ITransformableContentPart` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support transformations of their content. This is e.g. used to persist a translate operation.
+The `ITransformableContentPart` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support transformations of their content. This is e.g. used to persist a translate operation.
 
-    #### IResizableContentPart
+#### IResizableContentPart
 
-    The ` IResizableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support resize of their content. This is e.g. used to persist a resize operation.
+The ` IResizableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support resize of their content. This is e.g. used to persist a resize operation.
 
-    #### IBendableContentPart
+#### IBendableContentPart
 
-    The ` IBendableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support bending of their content (i.e. manipulation throw inserting or moving of bend points). This is e.g. used to persist a bend operation.
+The ` IBendableContentPart ` interface is to be implemented by [IContentParts](MVC#icontentpart-abstractcontentpart), which support bending of their content (i.e. manipulation throw inserting or moving of bend points). This is e.g. used to persist a bend operation.
 
-    #### IContentPartFactory
+#### IContentPartFactory
 
-    The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
+The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
 
-    #### IFeedbackPart, AbstractFeedbackPart
+#### IFeedbackPart, AbstractFeedbackPart
 
-    The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
+The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Feedback parts are used to give visual feedback to the user during interactions. They are usually rendered on top of the content parts.
 
-    #### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
+#### FocusFeedbackPart, HoverFeedbackPart, SelectionFeedbackPart, SelectionLinkFeedbackPart, SnappingFeedbackPart
 
-    `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
+`FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` are concrete feedback part implementations that are used for default feedback.
 
-    #### IFeedbackPartFactory, DefaultFocusFeedbackPartFactory, DefaultHoverFeedbackPartFactory, DefaultSelectionFeedbackPartFactory, DefaultSnappingFeedbackPartFactory
+#### IFeedbackPartFactory, DefaultFocusFeedbackPartFactory, DefaultHoverFeedbackPartFactory, DefaultSelectionFeedbackPartFactory, DefaultSnappingFeedbackPartFactory
 
-    The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
+The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
-    The `DefaultFocusFeedbackPartFactory `, `DefaultHoverFeedbackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
+The `DefaultFocusFeedbackPartFactory `, `DefaultHoverFeedbackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
 
-    #### IHandlePart, AbstractHandlePart
+#### IHandlePart, AbstractHandlePart
 
-    The `IHandlePart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Handle parts are used for visual handles, which can be used for interaction, i.e. to manipulate elements. They are usually rendered on top of the feedback parts.
+The `IHandlePart` interface is a specialization of the [IVisualPart](MVC#ivisualpart-abstractvisualpart) interface. Handle parts are used for visual handles, which can be used for interaction, i.e. to manipulate elements. They are usually rendered on top of the feedback parts.
 
-    #### AbstractSegmentHandlePart, CircleSegmentHandlePart, RectangleSegmentHandlePart, SquareSegmentHandlePart
+#### AbstractSegmentHandlePart, CircleSegmentHandlePart, RectangleSegmentHandlePart, SquareSegmentHandlePart
 
-    The `AbstractSegmentHandlePart` is a specialization of the `AbstractHandlePart` which is bound to a segment of a poly-bezier handle geometry, represented by an array of BezierCurves. A segment index identifies that segment (0, 1, 2, ...). A segment parameter specifies the position of this handle part on the segment (0 = start, 0.5 = mid, 1 = end).
+The `AbstractSegmentHandlePart` is a specialization of the `AbstractHandlePart` which is bound to a segment of a poly-bezier handle geometry, represented by an array of BezierCurves. A segment index identifies that segment (0, 1, 2, ...). A segment parameter specifies the position of this handle part on the segment (0 = start, 0.5 = mid, 1 = end).
 
-    The `CircleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Circle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Circle.html) for the handle visualization.
+The `CircleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Circle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Circle.html) for the handle visualization.
 
-    The `RectangleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
+The `RectangleSegmentHandlePart` is a specialization of the `AbstractSegmentHandlePart` which uses a [javafx.scene.shape.Rectangle](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/shape/Rectangle.html) for the handle visualization.
 
-    #### IHandlePartFactory, DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory
+#### IHandlePartFactory, DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory
 
-    The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
+The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
-    The ` DefaultHoverIntentHandlePartFactory ` and ` DefaultSelectionHandlePartFactory ` use `CircleSegmentHandlePart`, `RectangleSegmentHandlePart`, and `SquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
+The ` DefaultHoverIntentHandlePartFactory ` and ` DefaultSelectionHandlePartFactory ` use `CircleSegmentHandlePart`, `RectangleSegmentHandlePart`, and `SquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
 
-    #### PartUtils
+#### PartUtils
 
-    The `PartUtils` class is a collection of utility methods when working with visual parts.
+The `PartUtils` class is a collection of utility methods when working with visual parts.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Policies">
-    </div>
+<div id="MVC.FX:Policies">
+</div>
 
-    ### Policies
+### Policies
 
-    -   **package: org.eclipse.gef.mvc.fx.policies**
+-   **package: org.eclipse.gef.mvc.fx.policies**
 
-    The [Policies](MVC#mvcfx:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete base implementations.
+The [Policies](MVC#mvcfx:policies) package contains the [IPolicy](MVC#ipolicy-abstractpolicy) abstraction, a related abstract base implementation ([AbstractPolicy](MVC#ipolicy-abstractpolicy)), and concrete base implementations.
 
-    #### IPolicy, AbstractPolicy
+#### IPolicy, AbstractPolicy
 
-    An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
+An `IPolicy` is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart), referred to as the *host* of the policy. There are basically two kinds of policies, interaction and transaction policies. An interaction policy is called by a [ITool](MVC#itool-abstracttool) to handle part of an interaction (e.g. click, drag). A transaction policy is one that may be used by other (interaction or transaction) policies to actually perform a visual or semantic operation (e.g. create model element). It has to encapsulate the to be performed operation as an [ITransactionalOperation](MVC#itransactionaloperation).
 
-    An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, behaviors are active by themselves (they actively listen to changes), while policies are always called from the outside (they are passive). Further, the response of an `IPolicy` is meant to be undoable, whereas the response of an [IBehavior](MVC#ibehavior-abstractbehavior) is not.
+An `IPolicy` is similar to an [IBehavior](MVC#ibehavior-abstractbehavior) in that it is bound to an [IVisualPart](MVC#ivisualpart-abstractvisualpart). However, behaviors are active by themselves (they actively listen to changes), while policies are always called from the outside (they are passive). Further, the response of an `IPolicy` is meant to be undoable, whereas the response of an [IBehavior](MVC#ibehavior-abstractbehavior) is not.
 
-    The ` AbstractPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
+The ` AbstractPolicy ` is the base class for all policies that perform undoable changes. The offer `init()`, `commit()`, and `rollback()`, which enclose an undoable transaction.
 
-    #### BendConnectionPolicy
+#### BendConnectionPolicy
 
-    The `BendConnectionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that can be used to manipulate the points constituting an [org.eclipse.gef.fx.nodes.Connection](FX#connection), i.e. its start point, way points, and end point. When moving a point the policy takes care of:
+The `BendConnectionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that can be used to manipulate the points constituting an [org.eclipse.gef.fx.nodes.Connection](FX#connection), i.e. its start point, way points, and end point. When moving a point the policy takes care of:
 
-    -   Removing overlaid neighbor points.
-    -   Re-adding temporarily removed neighbor points.
-    -   Reconnecting points to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
+-   Removing overlaid neighbor points.
+-   Re-adding temporarily removed neighbor points.
+-   Reconnecting points to the [IVisualPart](MVC#ivisualpart-abstractvisualpart) under mouse when applicable.
 
-    Per default, the `BendConnectionPolicy` can only be applied to those [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. This can be adjusted by sub-classing and overriding the corresponding `#getConnection()` method.
+Per default, the `BendConnectionPolicy` can only be applied to those [IVisualParts](MVC#ivisualpart-abstractvisualpart) which use [org.eclipse.gef.fx.nodes.Connection](FX#connection) as their visual. This can be adjusted by sub-classing and overriding the corresponding `#getConnection()` method.
 
-    #### ContentPolicy
+#### ContentPolicy
 
-    The `ContentPolicy` is an [AbstractPolicy](MVC#abstractpolicy) to handle content changes, i.e. adding/removing of content children, as well as attaching/detaching to/from content anchorages. Therefore, it can be used to retrieve an operation which performs the desired content changes.
+The `ContentPolicy` is an [AbstractPolicy](MVC#abstractpolicy) to handle content changes, i.e. adding/removing of content children, as well as attaching/detaching to/from content anchorages. Therefore, it can be used to retrieve an operation which performs the desired content changes.
 
-    #### CreationPolicy
+#### CreationPolicy
 
-    The `CreationPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the creation of new content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired creations.
+The `CreationPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the creation of new content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired creations.
 
-    #### DeletionPolicy
+#### DeletionPolicy
 
-    The `DeletionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
+The `DeletionPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that handles the deletion of existing content objects using the [ContentPolicy](MVC#contentpolicy). Therefore, it can be used to retrieve an operation which performs the desired deletions.
 
-    #### FocusTraversalPolicy
+#### FocusTraversalPolicy
 
-    The `FocusTraversalPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports changing the focus part according to a defined but exchangeable strategy.
+The `FocusTraversalPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports changing the focus part according to a defined but exchangeable strategy.
 
-    #### ResizePolicy
+#### ResizePolicy
 
-    The `ResizePolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
+The `ResizePolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content resizing of [IResizableContentParts](MVC#iresizablecontentpart).
 
-    #### TransformPolicy
+#### TransformPolicy
 
-    The `TransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
+The `TransformPolicy` is an [AbstractPolicy](MVC#abstractpolicy) that supports content transformation of [ITransformableContentParts](MVC#itransformablecontentpart).
 
-    #### ViewportPolicy
+#### ViewportPolicy
 
-    The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer).
+The `ViewportPolicy` is a transaction policy that can be used to manipulate [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer).
 
-    ***
+***
 
-    <div id="MVC.FX:Providers">
-    </div>
+<div id="MVC.FX:Providers">
+</div>
 
-    ### Providers
+### Providers
 
-    -   **package: org.eclipse.gef.mvc.fx.providers**
+-   **package: org.eclipse.gef.mvc.fx.providers**
 
-    The [Providers](MVC#mvcfx:providers) package provides a number of [com.google.inject.Provider](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Provider.html) or similar interfaces, which are used by several mechanisms:
+The [Providers](MVC#mvcfx:providers) package provides a number of [com.google.inject.Provider](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Provider.html) or similar interfaces, which are used by several mechanisms:
 
-    -   [IBendableContentPart](MVC#ibendablecontentpart) uses an `IAnchorProvider` to find an [org.eclipse.gef.fx.anchors.IAnchor](FX#ianchor-abstractanchor-anchorkey) for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) at which a point of an [org.eclipse.gef.fx.nodes.Connection](FX#connection) can be attached.
-    -   [ITransformableContentPart](MVC#itransformablecontentpart) uses a `Provider<Affine>` to transform the visual of an [IVisualPart](MVC#ivisualpart-abstractvisualpart).
-    -   [DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory](MVC#defaultfocusfeedbackpartfactory-defaulthoverfeebackpartfactory-defaultselectionfeedbackpartfactory) and [DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory](MVC#defaulthoverintenthandlepartfactory-defaultselectionhandlepartfactory) use a `Provider<IGeometry>` to determine the position and shape of feedback and handle visuals.
+-   [IBendableContentPart](MVC#ibendablecontentpart) uses an `IAnchorProvider` to find an [org.eclipse.gef.fx.anchors.IAnchor](FX#ianchor-abstractanchor-anchorkey) for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) at which a point of an [org.eclipse.gef.fx.nodes.Connection](FX#connection) can be attached.
+-   [ITransformableContentPart](MVC#itransformablecontentpart) uses a `Provider<Affine>` to transform the visual of an [IVisualPart](MVC#ivisualpart-abstractvisualpart).
+-   [DefaultFocusFeedbackPartFactory, DefaultHoverFeebackPartFactory, DefaultSelectionFeedbackPartFactory](MVC#defaultfocusfeedbackpartfactory-defaulthoverfeebackpartfactory-defaultselectionfeedbackpartfactory) and [DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory](MVC#defaulthoverintenthandlepartfactory-defaultselectionhandlepartfactory) use a `Provider<IGeometry>` to determine the position and shape of feedback and handle visuals.
 
-    #### IAnchorProvider, DefaultAnchorProvider
+#### IAnchorProvider, DefaultAnchorProvider
 
-    The ` DefaultAnchorProvider ` provides an anchor for a given (anchorage) [IVisualPart](MVC#ivisualpart-abstractvisualpart).
+The ` DefaultAnchorProvider ` provides an anchor for a given (anchorage) [IVisualPart](MVC#ivisualpart-abstractvisualpart).
 
-    #### TransformProvider
+#### TransformProvider
 
-    The `TransformProvider` adds an [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html) to the transforms list of the visual of the part at which it is bound as an adapter. It does also allow access to that [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html), which is used by several (transaction) policies to perform transformations.
+The `TransformProvider` adds an [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html) to the transforms list of the visual of the part at which it is bound as an adapter. It does also allow access to that [javafx.scene.transform.Affine](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/transform/Affine.html), which is used by several (transaction) policies to perform transformations.
 
-    #### GeometricOutlineProvider, GeometricBoundsProvider, ShapeOutlineProvider, ShapeBoundsProvider
+#### GeometricOutlineProvider, GeometricBoundsProvider, ShapeOutlineProvider, ShapeBoundsProvider
 
-    The `GeometricOutlineProvider` and `GeometricBoundsProvider` return the core geometry and related bounds of the visual of the part to which they are bound as an adapter.
+The `GeometricOutlineProvider` and `GeometricBoundsProvider` return the core geometry and related bounds of the visual of the part to which they are bound as an adapter.
 
-    The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual (shape) outline and bounds.
+The `ShapeOutlineProvider` and `ShapeBoundsProvider` do likewise for the visual (shape) outline and bounds.
 
-    #### ISnappingLocationProvider, BoundsSnappingLocationProvider, CenterSnappingLocationProvider, TopLeftSnappingLocationProvider
+#### ISnappingLocationProvider, BoundsSnappingLocationProvider, CenterSnappingLocationProvider, TopLeftSnappingLocationProvider
 
-    The `ISnappingLocationProvider` provides snapping locations for alignment feedback. The `BoundsSnappingLocationProvider`, `CenterSnappingLocationProvider`, and `TopLeftSnappingLocationProvider` provide different default behaviors.
+The `ISnappingLocationProvider` provides snapping locations for alignment feedback. The `BoundsSnappingLocationProvider`, `CenterSnappingLocationProvider`, and `TopLeftSnappingLocationProvider` provide different default behaviors.
 
-    * * *
+* * *
 
-    <div id="MVC.FX:Viewer">
-    </div>
+<div id="MVC.FX:Viewer">
+</div>
 
-    ### Viewer
+### Viewer
 
-    -   **package: org.eclipse.gef.mvc.fx.viewer**
+-   **package: org.eclipse.gef.mvc.fx.viewer**
 
-    The [Viewer](MVC#MVC.FX:viewer) package contains the [IViewer](MVC#iviewer) abstraction and a related default implementation.
+The [Viewer](MVC#MVC.FX:viewer) package contains the [IViewer](MVC#iviewer) abstraction and a related default implementation.
 
-    #### IViewer
+#### IViewer
 
-    An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historicizingdomain).
+An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisualpart) hierarchy and provides a link to the [IDomain](MVC#idomain-historicizingdomain).
 
-    #### InfiniteCanvasViewer
+#### InfiniteCanvasViewer
 
-    The `InfiniteCanvasViewer` is a [IViewer](MVC#iviewer) implementation that provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [IRootPart](MVC#fxirootpart) adds respective top-level children.
+The `InfiniteCanvasViewer` is a [IViewer](MVC#iviewer) implementation that provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [IRootPart](MVC#fxirootpart) adds respective top-level children.
 
-    * * *
+* * *
 
-    MVC.FX.UI
-    ------
+MVC.FX.UI
+------
 
-    -   **feature: org.eclipse.gef.mvc.fx.ui**
-    -   **bundle: org.eclipse.gef.mvc.fx.ui**
+-   **feature: org.eclipse.gef.mvc.fx.ui**
+-   **bundle: org.eclipse.gef.mvc.fx.ui**
 
-    The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides aspects for an integration into the Eclipse UI:
-    -   Binding the operation history from the Eclipse Workbench.
-    -   An [UndoablePropertySheetPage](MVC#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
+The [MVC.FX.UI](MVC#mvcfxui) module of [MVC](MVC) provides aspects for an integration into the Eclipse UI:
+-   Binding the operation history from the Eclipse Workbench.
+-   An [UndoablePropertySheetPage](MVC#undoablepropertysheetpage-undoablepropertysheetentry) for contribution to the Eclipse 'Properties' view.
 
-    * * *
+* * *
 
-    <div id="MVC.FX.UI:Root">
-    </div>
+<div id="MVC.FX.UI:Root">
+</div>
 
-    ### {Root}
+### {Root}
 
-    -   **package: org.eclipse.gef.mvc.fx.ui**
+-   **package: org.eclipse.gef.mvc.fx.ui**
 
-    The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
+The [{Root}](MVC#mvcfxui:root) package contains a Guice Module which binds an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) and handles the construction of an FXCanvas to render the JavaFX scene graph.
 
-    #### MvcFxUiModule
+#### MvcFxUiModule
 
-    The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
+The `MvcFxUiModule` contains bindings for the Eclipse integration. Currently, only a binding for the [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html) of the Eclipse workbench is provided, so that operations executed in the context of an [IDomain](MVC#idomain-abstractdomain) are undoable/redoable from the Eclipse UI.
 
-    * * * 
+* * * 
 
-    <div id="MVC.FX.UI:Actions">
-    </div>
+<div id="MVC.FX.UI:Actions">
+</div>
 
-    ### Actions
+### Actions
 
-    -   **package: org.eclipse.gef.mvc.fx.ui.actions**
+-   **package: org.eclipse.gef.mvc.fx.ui.actions**
 
-    The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html) implementations for deleting, scrolling, and zooming, as well as specific related [org.eclipse.ui.actions.ActionGroups](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html).
+The [Actions](MVC#mvcfxui:actions) package contains specific [org.eclipse.jface.action.IAction](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/IAction.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html) implementations for deleting, scrolling, and zooming, as well as specific related [org.eclipse.ui.actions.ActionGroups](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html).
 
-    #### AbstractViewerAction, AbstractViewerContributionItem
+#### AbstractViewerAction, AbstractViewerContributionItem
 
-    The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
+The `AbstractViewerAction` and `AbstractViewerContributionItem`are extensions of JFace [org.eclipse.jface.action.Action](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/Action.html) and [org.eclipse.jface.action.ContributionItem](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/action/ContributionItem.html), which make them IAdaptable.Bound to an IViewer.
 
-    #### AbstractViewerActionGroup
+#### AbstractViewerActionGroup
 
-    The `AbstractViewerActionGroup` is an extension of [org.eclipse.ui.actions.ActionGroup](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html), which can group AbstractViewerActions and AbstractViewerContributionsItems.
+The `AbstractViewerActionGroup` is an extension of [org.eclipse.ui.actions.ActionGroup](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/actions/ActionGroup.html), which can group AbstractViewerActions and AbstractViewerContributionsItems.
 
-    #### DeleteAction
+#### DeleteAction
 
-    The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
+The `DeleteAction` handles deletion based on the selected [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-    #### SelectAllAction
+#### SelectAllAction
 
-    The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
+The `SelectAllAction` handles selection of all [IContentParts](MVC#icontentpart-abstractcontentpart) in the content viewer.
 
-    #### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, ZoomActionGroup
+#### AbstractZoomAction, ZoomInAction, ZoomOutAction, ZoomResetAction, ZoomComboContributionItem, ZoomScaleContributionItem, ZoomActionGroup
 
-    The `AbstractZoomAction` is an abstract base implementation for all actions that are related to zooming of the content viewer. `ZoomInAction`, `ZoomOutAction`, and `ZoomResetAction` provide concrete implementations based on it. The `ZoomComboContributionItem` and `ZoomScaleContributionItem` provide SWT combo and scales for adjusting the zoom level. The `ZoomActionGroup` combines the different zoom-related actions and contribution items into a single action group.
+The `AbstractZoomAction` is an abstract base implementation for all actions that are related to zooming of the content viewer. `ZoomInAction`, `ZoomOutAction`, and `ZoomResetAction` provide concrete implementations based on it. The `ZoomComboContributionItem` and `ZoomScaleContributionItem` provide SWT combo and scales for adjusting the zoom level. The `ZoomActionGroup` combines the different zoom-related actions and contribution items into a single action group.
 
-    #### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup
+#### AbstractScrollAction, ScrollBottomLeftAction, ScrollBottomRightAction, ScrollCenterAction, ScrollTopLeftAction, ScrollTopRightAction, ScrollActionGroup
 
-    The `AbstractScrollAction` is an abstract base implementation for all actions that are related to scrolling of the content viewer's viewport. `ScrollBottomLeftAction`, `ScrollBottomRightAction`, `ScrollCenterAction`, `ScrollTopLeftAction`, and `ScrollTopRightAction` provide concrete implementations based on it. The `ScrollActionGroup` combines the different scroll-related actions into a single action group.
+The `AbstractScrollAction` is an abstract base implementation for all actions that are related to scrolling of the content viewer's viewport. `ScrollBottomLeftAction`, `ScrollBottomRightAction`, `ScrollCenterAction`, `ScrollTopLeftAction`, and `ScrollTopRightAction` provide concrete implementations based on it. The `ScrollActionGroup` combines the different scroll-related actions into a single action group.
 
-    * * * 
+* * * 
 
-    <div id="MVC.FX.UI:Parts">
-    </div>
+<div id="MVC.FX.UI:Parts">
+</div>
 
-    ### Parts
+### Parts
 
-    -   **package: org.eclipse.gef.mvc.fx.ui.parts**
+-   **package: org.eclipse.gef.mvc.fx.ui.parts**
 
-    The [Parts](MVC#mvcfxui:parts) package contains specific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
+The [Parts](MVC#mvcfxui:parts) package contains specific [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) and [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/EditorPart.html) implementations which wrap an FXCanvas.
 
-    <small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcfxui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
+<small>The JavaFX-unrelated classes in this package will be moved to the [MVC.UI](MVC#mvcfxui) module as outlined in Bugzilla [\#469478](https://bugs.eclipse.org/bugs/show_bug.cgi?id=469478).</small>
 
-    #### ISelectionProviderFactory
+#### ISelectionProviderFactory
 
-    The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used in assisted injection.
+The `ISelectionProviderFactory` interface can be used to implement a factory that creates an [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used in assisted injection.
 
-    #### ContentSelectionProvider
+#### ContentSelectionProvider
 
-    The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
+The `ContentSelectionProvider` is an implementation of the [org.eclipse.jface.viewers.ISelectionProvider](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.ISelectionProvider.html) interface that provides the content elements of the currently selected [IContentParts](MVC#icontentpart-abstractcontentpart), and can select [IContentParts](MVC#icontentpart-abstractcontentpart) based on their content elements.
 
-    #### IDirtyStateProvider, IDirtyStateProviderFactory
+#### IDirtyStateProvider, IDirtyStateProviderFactory
 
-    The `IDirtyStateProvider` defines an interface that can be used by an AbstractFXEditor to determine and mark the editor state. The `IDirtyStateProviderFactory` can be used to create an `IDirtyStateProvider` for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used for assisted injection.
+The `IDirtyStateProvider` defines an interface that can be used by an AbstractFXEditor to determine and mark the editor state. The `IDirtyStateProviderFactory` can be used to create an `IDirtyStateProvider` for a given [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.IWorkbenchPart.html). It is used for assisted injection.
 
-    #### HistoryBasedDirtyStateProvider
+#### HistoryBasedDirtyStateProvider
 
-    A specific IDirtyStateProvider that depends on an IOperationHistory.
+A specific IDirtyStateProvider that depends on an IOperationHistory.
 
-    #### AbstractFXEditor
+#### AbstractFXEditor
 
-    The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
+The `AbstractFXEditor` is a [org.eclipse.ui.part.EditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorPart.html) extension, which can be used to embed an editor, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
-    #### FXEditorActionBarContributor
+#### FXEditorActionBarContributor
 
-    The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
+The `FXEditorActionBarContributor` is an [org.eclipse.ui.part.EditorActionBarContributor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.EditorActionBarContributor.html) extension, which lets the undo/redo action group of the corresponding [org.eclipse.ui.part.IEditorPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.part.IEditorPart.html) contribute to the action bars.
 
-    #### AbstractFXView
+#### AbstractFXView
 
-    The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
+The `AbstractFXView` is a [org.eclipse.ui.part.ViewPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/part/ViewPart.html) extension, which can be used to embed a viewer, based on [MVC.FX](MVC#mvcfx), into the Eclipse UI.
 
-    * * *
+* * *
 
-    <div id="MVC.FX.UI:Properties">
-    </div>
+<div id="MVC.FX.UI:Properties">
+</div>
 
-    ### Properties
+### Properties
 
-    -   **package: org.eclipse.gef.mvc.fx.ui.properties**
+-   **package: org.eclipse.gef.mvc.fx.ui.properties**
 
-    The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
+The [Properties](MVC#properties) package provides support for integrating JavaFX-related cell editors into the Eclipse 'Properties' view.
 
-    #### IPropertySheetPageFactory
+#### IPropertySheetPageFactory
 
-    The `IPropertySheetPageFactory` interface allows to implement a factory to create an [org.eclipse.ui.views.properties.IPropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySheetPage.html) for an [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/IWorkbenchPart.html).
+The `IPropertySheetPageFactory` interface allows to implement a factory to create an [org.eclipse.ui.views.properties.IPropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySheetPage.html) for an [org.eclipse.ui.IWorkbenchPart](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/IWorkbenchPart.html).
 
-    #### UndoablePropertySheetPage, UndoablePropertySheetEntry
+#### UndoablePropertySheetPage, UndoablePropertySheetEntry
 
-    The `UndoablePropertySheetPage` is a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.views.properties.PropertySheetPage.html) extension that allows to perform undo/redo of property value changes also in case the viewer/editor is not active.
+The `UndoablePropertySheetPage` is a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.ui.views.properties.PropertySheetPage.html) extension that allows to perform undo/redo of property value changes also in case the viewer/editor is not active.
 
-    The `UndoablePropertySheetEntry` provides undo support for changes made to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html) by the Eclipse 'Properties' view. Clients can construct a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/PropertySheetPage.html) and use this class as the root entry. All changes made to property sources displayed on that page will be done using the provided [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html).
+The `UndoablePropertySheetEntry` provides undo support for changes made to [org.eclipse.ui.views.properties.IPropertySource](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/IPropertySource.html) by the Eclipse 'Properties' view. Clients can construct a [org.eclipse.ui.views.properties.PropertySheetPage](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/ui/views/properties/PropertySheetPage.html) and use this class as the root entry. All changes made to property sources displayed on that page will be done using the provided [org.eclipse.core.commands.operations.IOperationHistory](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/core/commands/operations/IOperationHistory.html).
 
-    #### SetPropertyValueOperation
+#### SetPropertyValueOperation
 
-    The `SetPropertyValueOperation` can be used to set or reset the value of a property. It is used by the [UndoablePropertySheetEntry](MVC#undoablepropertysheetpage-undoablepropertysheetentry).
+The `SetPropertyValueOperation` can be used to set or reset the value of a property. It is used by the [UndoablePropertySheetEntry](MVC#undoablepropertysheetpage-undoablepropertysheetentry).
 
-    #### FXPaintPropertyDescriptor
+#### FXPaintPropertyDescriptor
 
-    An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.eclipse.gef.fx.jface.FXPaintLabelProvider](FX#fxpaintlabelprovider) and [org.eclipse.gef.fx.jface.FXPaintCellEditor](FX#fxpaintcelleditor).
+An `FXPaintPropertyDescriptor` is a property descriptor that integrates an [org.eclipse.gef.fx.jface.FXPaintLabelProvider](FX#fxpaintlabelprovider) and [org.eclipse.gef.fx.jface.FXPaintCellEditor](FX#fxpaintcelleditor).
 
-    * * *
+* * *
 
-    Migration from GEF4 MVC 1.x to GEF MVC 5.x
-    ------------------------------------------
+Migration from GEF4 MVC 1.x to GEF MVC 5.x
+------------------------------------------
 
-    When rewriting GEF 3.x MVC we initially took much care of separating generic, rendering-toolkit-independent concepts (MVC) from JavaFX-specific aspects (MVC.FX). The motivation behind was to enable a potential reuse of generic concepts also for other rendering toolkits than JavaFX. As it turned out, this was not a wise decision, which is why we merged MVC with MVC.FX (and MVC.UI with MVC.FX.UI) when developing GEF MVC 5.x. As a consequence, several indirections have been removed and several implementation classes were merged. The 'FX'-prefix, which was used to differentiate JavaFX-specific implementations from core abstractions, was removed as well. Therefore, most of the migration consists of dropping type parameters and adapting names.
+When rewriting GEF 3.x MVC we initially took much care of separating generic, rendering-toolkit-independent concepts (MVC) from JavaFX-specific aspects (MVC.FX). The motivation behind was to enable a potential reuse of generic concepts also for other rendering toolkits than JavaFX. As it turned out, this was not a wise decision, which is why we merged MVC with MVC.FX (and MVC.UI with MVC.FX.UI) when developing GEF MVC 5.x. As a consequence, several indirections have been removed and several implementation classes were merged. The 'FX'-prefix, which was used to differentiate JavaFX-specific implementations from core abstractions, was removed as well. Therefore, most of the migration consists of dropping type parameters and adapting names.
 
-    * * *
+* * *
 
-    Migration from GEF (MVC) 3.x to GEF4 MVC 1.x
-    --------------------------------------------
+Migration from GEF (MVC) 3.x to GEF4 MVC 1.x
+--------------------------------------------
 
-    [MVC](MVC) was written completely from scratch. While some proven concepts have been transferred from GEF (MVC) 3.x, central concepts and mechanisms have been reworked. The most notable differences are:
+[MVC](MVC) was written completely from scratch. While some proven concepts have been transferred from GEF (MVC) 3.x, central concepts and mechanisms have been reworked. The most notable differences are:
 
-    -   More modularity, separating out Eclipse Workbench UI dependencies: While GEF (MVC) 3.x provided a single bundle (with Eclipse UI dependencies), [MVC](MVC) clearly separates out those dependencies into the [MVC.UI](MVC#mvcui) and [MVC.FX.UI](MVC#mvcfxui) bundles, so that standalone graphical applications can be realized based on [MVC](MVC#mvc) and [MVC.FX](MVC#mvcfx) alone. Furthermore, rendering toolkit independent abstractions (provided by [MVC](MVC#mvc)) are now clearly separated from rendering toolkit (i.e. JavaFX) specific concretizations (provided by [MVC.FX](MVC#mvcfx).
-    -   Usage of JavaFX instead of SWT/Draw2d.
-    -   Usage of adapter pattern throughout: While GEF (MVC) 3.x only used the Eclipse Platform provided adaptable pattern for Eclipse Workbench UI integration tasks (e.g. integration with properties view), this mechanism is used intensively within [MVC](MVC) to configure the complete graphical application. That is, tools and viewers are adapted to the domain, viewer models and the root part are adapted to the viewer, policies and behaviors are adapted to visual parts.
-    -   Usage of dependency injection
-    -   Own visual parts for feedback and handles (compared to 'lightweight' feedback)
-    -   Separation of policies (passive, invoked by tools) and behaviors (active, listening for changes)
-    -   Separation of interaction policies (directly invoked by tools, related to interaction) and transaction policies (called by interaction policies, realize the content manipulation)
-    -   Pure interaction-gesture-based tools without own transactional logic (compared to monolithic 'selection tool'): In contrast to GEF (MVC) 3.x, where tools were dedicated to certain semantic operations (creation, selection, etc.), tools are now pretty dumb and dedicated to interaction gestures (click/drag, scroll, etc.), and forward all interactions to respective interaction policies. While the tools provides the transactional context (i.e. it opens and closes a respective operation via the domain, so that all operations that are executed as a result of the interaction can be undone together) they do not translate the gesture-based interaction into semantical operations themselves. This responsibility lies with the interaction policies alone. Where a GEF (MVC) 3.x application had thus to specialize one of the default tools to add different semantic behavior, this can now be achieved by registering different interaction policies, which is much more lightweight.
+-   More modularity, separating out Eclipse Workbench UI dependencies: While GEF (MVC) 3.x provided a single bundle (with Eclipse UI dependencies), [MVC](MVC) clearly separates out those dependencies into the [MVC.UI](MVC#mvcui) and [MVC.FX.UI](MVC#mvcfxui) bundles, so that standalone graphical applications can be realized based on [MVC](MVC#mvc) and [MVC.FX](MVC#mvcfx) alone. Furthermore, rendering toolkit independent abstractions (provided by [MVC](MVC#mvc)) are now clearly separated from rendering toolkit (i.e. JavaFX) specific concretizations (provided by [MVC.FX](MVC#mvcfx).
+-   Usage of JavaFX instead of SWT/Draw2d.
+-   Usage of adapter pattern throughout: While GEF (MVC) 3.x only used the Eclipse Platform provided adaptable pattern for Eclipse Workbench UI integration tasks (e.g. integration with properties view), this mechanism is used intensively within [MVC](MVC) to configure the complete graphical application. That is, tools and viewers are adapted to the domain, viewer models and the root part are adapted to the viewer, policies and behaviors are adapted to visual parts.
+-   Usage of dependency injection
+-   Own visual parts for feedback and handles (compared to 'lightweight' feedback)
+-   Separation of policies (passive, invoked by tools) and behaviors (active, listening for changes)
+-   Separation of interaction policies (directly invoked by tools, related to interaction) and transaction policies (called by interaction policies, realize the content manipulation)
+-   Pure interaction-gesture-based tools without own transactional logic (compared to monolithic 'selection tool'): In contrast to GEF (MVC) 3.x, where tools were dedicated to certain semantic operations (creation, selection, etc.), tools are now pretty dumb and dedicated to interaction gestures (click/drag, scroll, etc.), and forward all interactions to respective interaction policies. While the tools provides the transactional context (i.e. it opens and closes a respective operation via the domain, so that all operations that are executed as a result of the interaction can be undone together) they do not translate the gesture-based interaction into semantical operations themselves. This responsibility lies with the interaction policies alone. Where a GEF (MVC) 3.x application had thus to specialize one of the default tools to add different semantic behavior, this can now be achieved by registering different interaction policies, which is much more lightweight.
