@@ -103,7 +103,7 @@ An adapter can thus now be registered and retrieved in various ways:
 
 To formalize support for notifying listeners about registration and unregistration of adapters, `IAdaptable` provides its adapters via an [javafx.collections.ObservableMap](http://docs.oracle.com/javafx/2/api/javafx/collections/ObservableMap.html) and an (unmodifiable) [javafx.beans.property.ReadOnlyMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapProperty.html).
 
-#### <a name="iadaptablebound"></a>[IAdaptable.Bound](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/IAdaptable.java)
+#### IAdaptable.Bound
 
 To formalize that an adapter may need to obtain a back reference to an [IAdaptable](Common#iadaptable-adapterkey), the `IAdaptable.Bound` interface was introduced. If an adapter implements this interface, the adaptable at which the adapter is registered is responsible of providing a back reference to the adapter as follows:
 
@@ -153,7 +153,7 @@ An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementat
 
 * * *
 
-### <a name="adaptinject"></a>[Adapt.Inject](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject)
+### Adapt.Inject
 
 -   **package: org.eclipse.gef.common.adapt.inject**
 
