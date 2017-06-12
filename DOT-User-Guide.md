@@ -6,7 +6,7 @@ The [DOT](DOT) component adds a *DOT Editor* and a *DOT Graph View*, as well as 
 
 In combination, the *DOT Editor*, *DOT Graph View*, and the *Sync Graphviz Export* feature, provide a [Zest](Zest)-based [Graphviz](http://www.graphviz.org) DOT authoring environment. If a \*.dot file or embedded DOT is edited, it can be visualized in the *DOT Graph View*, and/or can be exported as a PDF or image by using the *Sync Graphviz Export*. At the same time the *DOT Graph View* and *Sync Graphviz Export* provide a simple way to visualize \*.dot file output of any kind of program, e.g. to visualize and debug internal data structures, results, etc: if a program running in Eclipse outputs any \*.dot file in the workspace and the workspace is refreshed, the *DOT Graph View* and the export will be updated accordingly.
 
-<small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [\#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [\#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [\#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
+<small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
 
 ### DOT Editor
 
