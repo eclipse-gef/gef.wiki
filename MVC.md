@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical editors and views based on a model-view-controller architecture and is the intended replacement for [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php). It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web) "wikilink").
+The <span style="color:#05124E">[MVC](MVC)</span> component provides support for building up graphical editors and views based on a model-view-controller architecture and is the intended replacement for [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php). It is internally composed out of two modules, which provide JavaFX-specific abstractions (**[MVC.FX](MVC#mvcfx)**) and a related Eclipse UI-integration (**[MVC.FX.UI](MVC#mvcfxui)**). In addition there is a deployed [MVC Logo Example](https://github.com/eclipse/gef/wiki/MVC-Logo-Example#logo-example-standalone-eclipse-ui-web "wikilink").
 
 ![](images/mvc/components.mvc.jpeg)
 
