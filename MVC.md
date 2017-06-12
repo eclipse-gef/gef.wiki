@@ -36,7 +36,7 @@ The viewer state (e.g. the current selection), which might be manipulated as the
 
 -   **package: org.eclipse.gef.mvc.fx**
 
-The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)]) with default bindings for [MVC.FX](MVC#mvcfx).
+The [{Root}](MVC#mvcfx:root) package contains a Guice Module ([com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html)) with default bindings for [MVC.FX](MVC#mvcfx).
 
 #### [MvcFxBundle](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.mvc.fx/src/org/eclipse/gef/mvc/fx/MvcFxBundle.java)
 
