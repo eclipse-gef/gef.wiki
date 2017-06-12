@@ -30,17 +30,17 @@ The [Common](Common#common) module of [Common](Common) provides basic abstractio
 
 * * *
 
-### [Activate](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/activate)
+### Activate
 
 -   **package: org.eclipse.gef.common.activate**
 
 The [Activate](Common#activate) package provides a general abstraction for objects that maintain an active state ([IActivatable](Common#iactivatable)) as well as a support-class ([ActivatableSupport](Common#activatablesupport)) that can be used as a delegate to simply implement [IActivatable](Common#iactivatable) conferment to its contract.
 
-#### [IActivatable](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/activate/IActivatable.java)
+#### IActivatable
 
 An `IActivatable` maintains an 'active' state and can be activated and deactivated. The active state of an `IActivatable` is exposed via an (observable) [javafx.beans.property.ReadOnlyBooleanProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyBooleanProperty.html), so listeners can easily observe the active state.
 
-#### [ActivatableSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/activate/ActivatableSupport.java)
+#### ActivatableSupport
 
 To enforce that implementers of [IActivatable](Common#iactivatable) properly follow the above outlined contract, `ActivatableSupport` may be used. It does not formally implement the [IActivatable](Common#iactivatable) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
@@ -60,7 +60,7 @@ public class MyActivatable implements IActivatable {
 
 * * *
 
-### [Adapt](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt)
+### Adapt
 
 -   **package: org.eclipse.gef.common.adapt**
 
@@ -73,7 +73,7 @@ The [Adapt](Common#adapt) package provides a modernized interpretation of [org.e
 
 Besides the [IAdaptable](Common#iadaptable-adapterkey), [IAdaptable.Bound](Common#iadaptablebound), and [AdapterKey](Common#iadaptable-adapterkey) abstractions that formalize the modernized adaptable pattern, the package also provides a supporting class ([AdaptableSupport](Common#adaptablesupport)) to implement [IAdaptable](Common#iadaptable-adapterkey) in compliance with its contract, as well as a standalone implementation ([AdapterStore](Common#adapterstore)).
 
-#### [IAdaptable](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/IAdaptable.java), [AdapterKey](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/AdapterKey.java)
+#### IAdaptable, AdapterKey
 
 An `IAdaptable` provides facilities to register adapters and to retrieve them via a combination of a type key ([java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) or [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html)) and an (optional) [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) role, which are combined in an `AdapterKey`. Having the option to use a [com.google.common.reflect.TypeToken](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/reflect/TypeToken.html) instead of a simple [java.lang.Class](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Class.html) key, enables the type-safe retrieval of adapters with parameterized types. The combination with an additional (optional) role enables that multiple adapters of the same type may be registered at an `IAdaptable`.
 
@@ -129,7 +129,7 @@ public class MyAdaptable implements IAdaptable {
 }
 ~~~
 
-#### [AdaptableSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/AdaptableSupport.java)
+#### AdaptableSupport
 
 To enforce that implementers of [IAdaptable](Common#iadaptable-adapterkey) properly follow the above outlined contract, `AdaptableSupport` may be used. It does not formally implement the [IAdaptable](Common#iadaptable-adapterkey) interface but provides implementations for all its methods and can thus be simply used as a delegate, as follows:
 
@@ -147,7 +147,7 @@ public class MyAdaptable implements IAdaptable {
 }
 ~~~
 
-#### [AdapterStore](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/AdapterStore.java)
+#### AdapterStore
 
 An `AdaptableStore` is an [IAdaptable](Common#iadaptable-adapterkey) implementation that can be used standalone.
 
@@ -161,7 +161,7 @@ The [Adapt.Inject](Common#adaptinject) package contains [Google Guice](https://g
 
 In addition to basic injection support for adapters, the package also provides support for scoping all objects that are injected in the (transitive) context of an [IAdaptable](Common#iadaptable-adapterkey) by means of a dedicated [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) ([AdaptableScope](Common#adaptablescope-adaptablescopes)).
 
-#### [AdapterInjectionSupport](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdapterInjectionSupport.java), [AdaptableTypeListener](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdaptableTypeListener.java), [AdapterInjector](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdapterInjector.java)
+#### AdapterInjectionSupport, AdaptableTypeListener, AdapterInjector
 
 To enable injection of adapters to an [IAdaptable](Common#iadaptable-adapterkey), a specific [com.google.inject.spi.TypeListener](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/spi/TypeListener.html) (`AdaptableTypeListener`) needs to be registered in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html). To ensure this is done properly, a respective support [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) is provided, namely `AdapterInjectionSupport`, which can easily be integrated into a custom [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html) as follows:
 
@@ -180,7 +180,7 @@ public class MyModule extends AbstractModule {
 
 This will ensure that the `AdaptableTypeListener` is properly registered (and itself injected). The `AdaptableTypeListener` will register a dedicated [com.google.inject.MembersInjector](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/MembersInjector.html) (`AdapterInjector`) on all suitable [IAdaptable](Common#iadaptable-adapterkey) implementations it encounters.
 
-#### [@InjectAdapters](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/InjectAdapters.java)
+#### @InjectAdapters
 
 Specifying the injection point (i.e. the &lt;T&gt; setAdapter(TypeToken&lt;T&gt;, T, String) method within a respective [IAdaptable](Common#iadaptable-adapterkey) implementation is achieved by adding an @InjectAdapters annotation as follows:
 
@@ -194,7 +194,7 @@ public class MyAdaptable implements IAdaptable {
 }
 ~~~
 
-#### [AdapterMap](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdapterMap.java), [AdapterMaps](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdapterMaps.java)
+#### AdapterMap, AdapterMaps
 
 Specifying the to be injected adapters is performed by means of map bindings in the [com.google.inject.Module](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Module.html), which are qualified with an @AdapterMap annotation. In case the actual type of the to be registered adapter cannot be inferred from the adapter instance itself, or from the respective binding, information about the actual adapter type has to be provided via the [AdapterKey](Common#iadaptable-adapterkey) used in all bindings. Where the type of an adapter can be inferred from the instance or the binding itself, it may be omitted.
 
@@ -247,7 +247,7 @@ In addition, adapter map bindings can be conditional, by qualifying them with a 
 
 In case an adapter map binding is conditional, the AdapterInjector defers its injection until the complete adaptable-adapter chain has been established.
 
-#### [AdaptableScope](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdaptableScope.java), [AdaptableScopes](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/adapt/inject/AdaptableScopes.java)
+#### AdaptableScope, AdaptableScopes
 
 An `AdaptableScope` is a Guice [com.google.inject.Scope](http://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Scope.html) that is bound to an [IAdaptable](Common#iadaptable-adapterkey) instance. It can be used to scope the object instances (not limited to adapters) during injection. To enable this, bindings have to be 'scoped' and the scope has to be entered for the respective [IAdaptable](Common#iadaptable-adapterkey) instance before injection of adapters is triggered (which is supported best by using the `AdaptableScopes` support class).
 
@@ -272,17 +272,17 @@ Entering the respective AdaptableScope is internally performed by the AdapterInj
 
 * * *
 
-### [Attributes](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/attributes)
+### Attributes
 
 -   **package: org.eclipse.gef.common.attributes**
 
 The [Attributes](Common#attributes) package provides abstractions around string-key based (object) properties.
 
-#### [IAttributeStore](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/attributes/IAttributeStore.java)
+#### IAttributeStore
 
 The `IAttributeStore` is a general abstraction that provides support for storing and retrieving [java.lang.Object](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/Object.html) attributes via [java.lang.String](http://docs.oracle.com/javase/7/docs/api/index.html?java/lang/String.html) keys in the form of an (observable) map property.
 
-#### [IAttributeCopier](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/attributes/IAttributeCopier.java)
+#### IAttributeCopier
 
 The `IAttributeCopier` is a general abstraction for a copier that can transfer/copy attributes from one [IAttributeStore](Common#iattributestore) to another. It provides static `NULL_COPY` and `SHALLOW_COPY` default copier implementations.
 
@@ -314,7 +314,7 @@ The [Beans.Value](Common#beansvalue) package provides ObservableValue and Writab
 
 * * *
 
-### [Collections](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/collections)
+### Collections
 
 -   **package: org.eclipse.gef.common.collections**
 
@@ -348,7 +348,7 @@ The `ListListenerHelperEx`, `SetListenerHelperEx`, and `MapListenerHelperEx` are
 
 * * *
 
-### [Dispose](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/dispose)
+### Dispose
 
 -   **package: org.eclipse.gef.common.dispose**
 
@@ -360,7 +360,7 @@ An `IDisposable` needs to be disposed. While the `IDisposable` encapsulates the 
 
 * * *
 
-### [Reflect](https://github.com/eclipse/gef/blob/master/org.eclipse.gef.common/src/org/eclipse/gef/common/reflect)
+### Reflect
 
 -   **package: org.eclipse.gef.common.reflect**
 
