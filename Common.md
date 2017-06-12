@@ -302,7 +302,7 @@ The [Beans.Binding](Common#beansbinding) package provides binding implementation
 
 The [Beans.Property](Common#beansproperty) package provides (observable) property abstractions and implementations for [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections, as well as replacements for JavaFX's list, set, and map property base classes ([javafx.beans.property.ReadOnlyMapPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyMapPropertyBase.html), [javafx.beans.property.ReadOnlyListPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlyListPropertyBase.html), [javafx.beans.property.ReadOnlySetPropertyBase](http://docs.oracle.com/javafx/2/api/javafx/beans/property/ReadOnlySetPropertyBase.html), [javafx.beans.property.SimpleMapProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleMapProperty.html), [javafx.beans.property.SimpleListProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleListProperty.html), [javafx.beans.property.SimpleSetProperty](http://docs.oracle.com/javafx/2/api/javafx/beans/property/SimpleSetProperty.html)).
 
-A good overview about how to use the properties provided by [Beans.Property](Common#beansproperty) is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
+A good overview about how to use the properties provided by [Beans.Property](Common#beansproperty) is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef4-common-collections-and-properties.html).
 
 * * *
 
@@ -320,7 +320,7 @@ The [Beans.Value](Common#beansvalue) package provides ObservableValue and Writab
 
 The [Collections](Common#collections) package provides observable variants of [Google Guava](https://github.com/google/guava)'s [com.google.common.collect.Multiset](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/Multiset.html) and [com.google.common.collect.SetMultimap](http://google.github.io/guava/releases/15.0/api/docs/com/google/common/collect/SetMultimap.html) collections as well as a utility class via which these observable collection as well replacements for JavaFX's observable collections (that fix some issues) can be instantiated.
 
-A good overview about how to use the collections provided by [Collections](Common#collections) and some insight about the additions and workarounds for the JavaFX provided collections is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef-common-collections-and-properties.html).
+A good overview about how to use the collections provided by [Collections](Common#collections) and some insight about the additions and workarounds for the JavaFX provided collections is given in [GEF Common Collections and Properties - Guava goes FX](http://nyssen.blogspot.de/2016/04/gef4-common-collections-and-properties.html).
 
 #### CollectionUtils
 
