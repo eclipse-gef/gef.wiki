@@ -424,7 +424,7 @@ The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to contr
 
 #### IVisualPart, AbstractVisualPart
 
-The `IVisualPart` interface is the main [MVC](MVC#mvc) abstraction for controller objects, and therefore, controls a visual and handles user interaction. Visual parts are organized in a hierarchy, i.e. every part (except the root part) is associated with a parent part, and can control a number of children parts. Additional to the parent-child relations, visual parts can be part of anchored-anchorage relations, which are independent to the hierarchy, i.e. anchoreds and anchorages can be located at arbitrary places within the hierarchy.
+The `IVisualPart` interface is the main [MVC.FX](MVC#mvcfx) abstraction for controller objects, and therefore, controls a visual and handles user interaction. Visual parts are organized in a hierarchy, i.e. every part (except the root part) is associated with a parent part, and can control a number of children parts. Additional to the parent-child relations, visual parts can be part of anchored-anchorage relations, which are independent to the hierarchy, i.e. anchoreds and anchorages can be located at arbitrary places within the hierarchy.
 
 Visual parts are adaptable, so that you can adapt policies and behaviors to them (as well as anything else if needed). This is an integral part of user interaction, because the gestures will delegate input events to corresponding policies of the visual part which controls the event target (visual). Visual parts are also activatable. During activation/deactivation they will activate/deactivate their adapters.
 
@@ -461,7 +461,7 @@ The ` IBendableContentPart ` interface is to be implemented by [IContentParts](M
 
 #### IContentPartFactory
 
-The `IContentPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
+The `IContentPartFactory` interface is part of a default mechanic in [MVC.FX](MVC#mvcfx): It is used during the content synchronization within the [ContentBehavior](MVC#contentbehavior-contentpartpool) to create new content parts. Therefore, if you want to use this default mechanic, you have to supply an `IContentPartFactory` suitable to your content model.
 
 #### IFeedbackPart, AbstractFeedbackPart
 
@@ -473,7 +473,7 @@ The `IFeedbackPart` interface is a specialization of the [IVisualPart](MVC#ivisu
 
 #### IFeedbackPartFactory, DefaultFocusFeedbackPartFactory, DefaultHoverFeedbackPartFactory, DefaultSelectionFeedbackPartFactory, DefaultSnappingFeedbackPartFactory
 
-The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
+The `IFeedbackPartFactory` interface is part of a default mechanic in [MVC.FX](MVC#mvcfx): It is used for creating feedback parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
 The `DefaultFocusFeedbackPartFactory `, `DefaultHoverFeedbackPartFactory`, `DefaultSelectionFeedbackPartFactory`, and `DefaultSnappingFeedbackPartFactory` use `FocusFeedbackPart`, `HoverFeedbackPart`, `SelectionFeedbackPart`, `SelectionLinkFeedbackPart`, and `SnappingFeedbackPart` for generating feedback.
 
@@ -491,7 +491,7 @@ The `RectangleSegmentHandlePart` is a specialization of the `AbstractSegmentHand
 
 #### IHandlePartFactory, DefaultHoverIntentHandlePartFactory, DefaultSelectionHandlePartFactory
 
-The `IHandlePartFactory` interface is part of a default mechanic in [MVC](MVC#mvc): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
+The `IHandlePartFactory` interface is part of a default mechanic in [MVC.FX](MVC#mvcfx): It is used for creating handle parts within the default behaviors, i.e. in response to mouse hover or selection changes.
 
 The ` DefaultHoverIntentHandlePartFactory ` and ` DefaultSelectionHandlePartFactory ` use `CircleSegmentHandlePart`, `RectangleSegmentHandlePart`, and `SquareSegmentHandlePart` for generating handles if the associated geometry provider is bound as an adapter on the hovered/selected part.
 
@@ -754,7 +754,7 @@ Migration from GEF (MVC) 3.x to GEF4 MVC 1.x
 
 [MVC](MVC) was written completely from scratch. While some proven concepts have been transferred from GEF (MVC) 3.x, central concepts and mechanisms have been reworked. The most notable differences are:
 
--   More modularity, separating out Eclipse Workbench UI dependencies: While GEF (MVC) 3.x provided a single bundle (with Eclipse UI dependencies), [MVC](MVC) clearly separates out those dependencies into the [MVC.UI](MVC#mvcui) and [MVC.FX.UI](MVC#mvcfxui) bundles, so that standalone graphical applications can be realized based on [MVC](MVC#mvc) and [MVC.FX](MVC#mvcfx) alone. Furthermore, rendering toolkit independent abstractions (provided by [MVC](MVC#mvc)) are now clearly separated from rendering toolkit (i.e. JavaFX) specific concretizations (provided by [MVC.FX](MVC#mvcfx).
+-   More modularity, separating out Eclipse Workbench UI dependencies: While GEF (MVC) 3.x provided a single bundle (with Eclipse UI dependencies), [MVC](MVC) clearly separates out those dependencies into the [MVC.UI](MVC#mvcui) and [MVC.FX.UI](MVC#mvcfxui) bundles, so that standalone graphical applications can be realized based on [MVC.FX](MVC#mvcfx) and [MVC.FX](MVC#mvcfx) alone. Furthermore, rendering toolkit independent abstractions (provided by [MVC.FX](MVC#mvcfx)) are now clearly separated from rendering toolkit (i.e. JavaFX) specific concretizations (provided by [MVC.FX](MVC#mvcfx).
 -   Usage of JavaFX instead of SWT/Draw2d.
 -   Usage of adapter pattern throughout: While GEF (MVC) 3.x only used the Eclipse Platform provided adaptable pattern for Eclipse Workbench UI integration tasks (e.g. integration with properties view), this mechanism is used intensively within [MVC](MVC) to configure the complete graphical application. That is, tools and viewers are adapted to the domain, viewer models and the root part are adapted to the viewer, policies and behaviors are adapted to visual parts.
 -   Usage of dependency injection
