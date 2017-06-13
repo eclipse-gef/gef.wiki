@@ -219,7 +219,7 @@ The [Providers](Zest#providers) package contains a specific anchor provider for 
 
 #### NodePartAnchorProvider
 
-The `NodePartAnchorProvider` is a specific [org.eclipse.gef.mvc.fx.providers.DefaultAnchorProvider](MVC#defaultanchorprovider) that uses the [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory)'s shape outline.
+The `NodePartAnchorProvider` is a specific [org.eclipse.gef.mvc.fx.providers.DefaultAnchorProvider](MVC#ianchorprovider-defaultanchorprovider) that uses the [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory)'s shape outline.
 
 * * *
 
