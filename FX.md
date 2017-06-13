@@ -223,7 +223,7 @@ The [{Root}](FX#fxjface:root) package provides cell editors and corresponding di
 
 #### FXPaintCellEditor
 
-The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.viewers.DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [FXPaintSelectionDialog](FX#fxpaintselectiondialog).
+The `FXPaintCellEditor` is a [org.eclipse.jface.viewers.DialogCellEditor](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/viewers/DialogCellEditor.html) extension, which displays a currently selected JavaFX Paint and offers a button to change if via an [FXPaintSelectionDialog](FX#fxpaintselectiondialog).
 
 ![](images/fx/GEF-FX-JFace-FXPaintCellEditor.png "FXPaintCellEditor")
 
@@ -235,6 +235,6 @@ The `FXPaintLabelProvider` is a [org.eclipse.jface.viewers.LabelProvider](http:/
 
 #### FXPaintSelectionDialog
 
-The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org.eclipse.jface.dialogs.Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
+The `FXPaintSelectionDialog` is a [org.eclipse.jface.dialogs.Dialog](http://help.eclipse.org/topic/org.eclipse.platform.doc.isv/reference/api/org/eclipse/jface/dialogs/Dialog.html) extension, which provides a menu to select a JavaFX Paint (color or gradient). It is used by the `FXPaintCellEditor`.
 
 ![](images/fx/GEF-FX-JFace-FXPaintSelectionDialog.png "FXPaintSelectionDialog")
