@@ -80,7 +80,7 @@ The [Listeners](FX#listeners) package provides a [VisualChangeListener](FX#visua
 
 A `VisualChangeListener` examines a visual's bounds-in-local and local-to-parent-transform properties (JavaFX Properties) and reports all related visual changes. A bounds-in-local change occurs when the observed visual's effect, clip, stroke, local transformations, or geometric bounds change. A local-to-parent-transform change occurs when the observed visual undergoes a transformation change. Transformation listeners are registered for all visuals in the hierarchy up to (but excluding) the common parent of observed and a respective observer visual, so that all changes relative to the observer visual are recognized.
 
-The `VisualChangeListener` is realized as an abstract class (similar to the [Gestures](FX#gestures)), which has to be subclassed by clients to provide concrete reactions to the visual changes.
+The `VisualChangeListener` is realized as an abstract class that has to be subclassed in order to implement callback methods, which are called when visual changes are observed.
 
 * * *
 
