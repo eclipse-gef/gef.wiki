@@ -17,7 +17,7 @@ MVC.FX
 
 As indicated by its name, the [MVC.FX](MVC#mvcfx) module of [MVC](MVC) provides a model-view-controller architecture that can be used to build up graphical editors and views. It is bound to [JavaFX](http://docs.oracle.com/javase/8/javase-clienttechnologies.htm) but provides abstractions and implementations that are independent of the Eclipse UI. 
 
-In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts', while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone. A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-abstractrootpart)).
+In good tradition with [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), 'controllers' are referred to as 'parts', while the term 'visual part' instead of 'edit part' is used here, to depict that the MVC framework is not limited to editors alone. A graphical application is thus composed of one or more *viewers*, where each *viewer* ([IViewer](MVC#iviewer)) is populated by a set of *visual parts* ([IVisualPart](MVC#ivisualpart-abstractvisualpart)), which control the visuals that are rendered inside the viewer's controls. Those *visual parts* that are responsible of controlling to be visualized contents, are referred to as *content parts* ([IContentPart](MVC#icontentpart-abstractcontentpart)). They are accompanied by *feedback parts* ([IFeedbackPart](MVC#ifeedbackpart-abstractfeedbackpart)) and *handle parts* ([IHandlePart](MVC#ihandlepart-abstracthandlepart)), which do not control visualized contents but feedback or handle visuals that are needed for user interaction. All visual parts are arranged in a hierarchy (which resembles the hierarchy of visuals) that is rooted by a 'root part' ([IRootPart](MVC#irootpart-layeredrootpart)).
 
 Besides the *parent-child* relationship that establishes the hierarchy, *visual parts* may also be related to each other by means of an *anchorage-anchor* relationship. That is, a *visual part* that is placed at an arbitrary location within the hierarchy may be *anchored* on another *anchorage* part. As the visual part hierarchy has to correspond to the visual hierarchy, this mechanism is very useful when parts that control visuals that are placed in arbitrary places within the visual hierarchy have to be related to each other. In a graphical application that usually organizes visuals into layers, it can for instance be used to update feedback or handles. By explicitly anchoring a *feedback part* on an underlying (*anchorage*) target *content part*, the *feedback part* inter alia obtains the necessary hooks to listen for changes of the *content part* visual (e.g. position changes) and to update its own feedback visual accordingly.
 
@@ -85,7 +85,7 @@ The `GridBehavior` is listening for [GridModel](MVC#gridmodel) changes in order 
 
 #### HoverBehavior, HoverIntentBehavior
 
-The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
+The `HoverBehavior` and `HoverIntentBehavior` react to [HoverModel](MVC#hovermodel) changes. They are attached to the [IRootPart](MVC#irootpart-layeredrootpart) and will handle creation of feedback and handles for transient hover (mouse moved over visual) and intended hover (mouse stays over visual). Usually, `HoverBehavior` will care about creation of feedback, while handles are created by `HoverIntentBehavior`.
 
 #### RevealPrimarySelectionBehavior
 
@@ -228,11 +228,11 @@ The `MarqueeOnDragHandler` is an [IOnDragHandler](MVC#iondraghandler) that can b
 
 #### PanOnStrokeHandler
 
-The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOnStrokeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that changes the scroll offset of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon arrow key presses. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart-layeredrootpart).
 
 #### PanOrZoomOnScrollHandler
 
-The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart).
+The `PanOrZoomOnScrollHandler` changes the scroll offset or zoom level of the [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon mouse/touch scroll events. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of the [IRootPart](MVC#irootpart-layeredrootpart).
 
 #### ResizeTransformSelectedOnHandleDragHandler
 
@@ -420,7 +420,7 @@ The `TransformVisualOperation` can be used to manipulate the visual associated w
 
 -   **package: org.eclipse.gef.mvc.fx.parts**
 
-The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. This includes [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, [IHandlePart](MVC#ihandlepart-abstracthandlepart), and [IRootPart](MVC#irootpart-abstracthandlepart)  abstractions and related implementations.
+The [Parts](MVC#MVC.FX:parts) package contains all abstractions related to controllers (aka *parts*) in a model-view-controller architecture. This includes [IContentPart](MVC#icontentpart-abstractcontentpart), [IVisualPart](MVC#ivisualpart-abstractvisualpart), IFeedbackPart, [IHandlePart](MVC#ihandlepart-abstracthandlepart), and [IRootPart](MVC#irootpart-layeredrootpart) abstractions and related implementations.
 
 #### IVisualPart, AbstractVisualPart
 
