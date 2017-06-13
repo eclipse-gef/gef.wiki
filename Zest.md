@@ -154,7 +154,7 @@ There is also specific [org.eclipse.gef.mvc.fx.parts.AbstractFeedbackPart](MVC#i
 
 #### ZestFxRootPart
 
-The `ZestFxRootPart` is a specific [org.eclipse.gef.mvc.fx.parts.FXRootPart](MVC#fxrootpart) that adds support for CSS styling. In detail, it loads a file with default CSS styles (`STYLES_CSS_FILE`) and applies it as stylesheet to the [javafx.scene.Scene](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Scene.html).
+The `ZestFxRootPart` is a specific [org.eclipse.gef.mvc.fx.parts.LayeredRootPart](MVC#irootpart-layeredrootpart) that adds support for CSS styling. In detail, it loads a file with default CSS styles (`STYLES_CSS_FILE`) and applies it as stylesheet to the [javafx.scene.Scene](http://docs.oracle.com/javafx/2/api/index.html?javafx/scene/Scene.html).
 
 #### GraphPart, NodePart, NodeLabelPart, EdgePart, EdgeLabelPart, ZestFxContentPartFactory
 
