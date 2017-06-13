@@ -144,7 +144,7 @@ The `ChangeAttributesOperation` is a general operation used to change values of 
 
 -   **package: org.eclipse.gef.zest.fx.parts**
 
-The [Parts](Zest#parts) package provides a specific [org.eclipse.gef.mvc.fx.parts.FXRootPart](MVC#fxrootpart) which adds support for CSS styling.
+The [Parts](Zest#parts) package provides a specific [org.eclipse.gef.mvc.fx.parts.LayeredRootPart](MVC#irootpart-layeredrootpart) which adds support for CSS styling.
 
 It furthermore provides specific [org.eclipse.gef.mvc.fx.parts.AbstractFXContentPart](MVC#abstractfxcontentpart) implementations ([GraphPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [NodePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [NodeLabelPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), [EdgePart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory), and [EdgeLabelPart](Zest#graphpart-nodepart-nodelabelpart-edgepart-edgelabelpart-zestfxcontentpartfactory)) to control the visualizations of graphs, nodes, and edges.
 
