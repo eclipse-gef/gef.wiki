@@ -3,7 +3,7 @@
 Introduction
 ------------
 
-The <span style="color:#206FAD">[Zest](Zest)</span> component provides support for visualizing [Graph](Graph)-based graph models, applying automatic layout as provided by [Layout](Layout). It is internally decomposed into the [Zest.FX](Zest#zestfx), [Zest.FX.JFace](Zest#zestfxjface), and [Zest.FX.UI](Zest#zestfxui) modules. In addition, there is a deployed [Zest Graph Example](Zest-Examples#Graph_Example_(Standalone,_Eclipse_UI) "wikilink") as well as some undeployed [<span style="color:#206FAD">Zest Examples</span>](Zest-Examples#examples-undeployed) and [Zest JFace Examples](Zest-Examples#examplesjface-undeployed).
+The <span style="color:#206FAD">[Zest](Zest)</span> component provides support for visualizing [Graph](Graph)-based graph models, applying automatic layout as provided by [Layout](Layout). It is internally decomposed into the [Zest.FX](Zest#zestfx), [Zest.FX.JFace](Zest#zestfxjface), and [Zest.FX.UI](Zest#zestfxui) modules. In addition, there is a deployed [Zest Graph Example](Zest-Examples#graph-example-standalone-eclipse-ui) as well as some undeployed [Zest Examples](Zest-Examples#examples-undeployed) and [Zest JFace Examples](Zest-Examples#examplesjface-undeployed).
 
 ![](images/zest/components.zest.jpeg)
 
