@@ -172,19 +172,19 @@ An `IHandler` encapsulates the response to an interaction gesture into a transac
 
 #### IOnClickHandler
 
-An `IOnClickHandler` is called upon mouse click events by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse click interaction is desired.
+An `IOnClickHandler` is called upon mouse click events by the [ClickDragGesture](MVC#clickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse click interaction is desired.
 
 #### IOnDragHandler
 
-An `IOnDragHandler` is called during a mouse press-drag-release gesture by the [ClickDragGesture](MVC#fxclickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse drag interaction is desired.
+An `IOnDragHandler` is called during a mouse press-drag-release gesture by the [ClickDragGesture](MVC#clickdraggesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse drag interaction is desired.
 
 #### IOnHoverHandler
 
-An `IOnHoverHandler` is called upon mouse hover by the [HoverGesture](MVC#fxhovergesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse hover interaction is desired.
+An `IOnHoverHandler` is called upon mouse hover by the [HoverGesture](MVC#hovergesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which mouse hover interaction is desired.
 
 #### IOnPinchSpreadHandler
 
-An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the [PinchSpreadGesture](MVC#fxpinchspreadgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which pinch/spread touch interaction is desired.
+An `IOnPinchSpreadHandler` is called during a pinch/spread touch gesture by the [PinchSpreadGesture](MVC#pinchspreadgesture). You can use it as an adapter on any [IVisualPart](MVC#ivisualpart-abstractvisualpart) for which pinch/spread touch interaction is desired.
 
 #### IOnRotateHandler
 
@@ -268,7 +268,7 @@ The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that
 
 #### ZoomOnPinchSpreadHandler
 
-The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
+The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#infinitecanvasviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
 
 * * *
 
@@ -365,7 +365,7 @@ The `ChangeSelectionOperation` can be used to set the currently selected part8s)
 
 #### ChangeViewportOperation
 
-The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#fxviewer), i.e. the scroll offset and content transformation.
+The `ChangeViewportOperation` can be used to manipulate the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#infinitecanvasviewer), i.e. the scroll offset and content transformation.
 
 #### DeselectOperation
 
@@ -606,7 +606,7 @@ An `IViewer` is the container for an [IVisualPart](MVC#ivisualpart-abstractvisua
 
 #### InfiniteCanvasViewer
 
-The `InfiniteCanvasViewer` is a [IViewer](MVC#iviewer) implementation that provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [IRootPart](MVC#fxirootpart) adds respective top-level children.
+The `InfiniteCanvasViewer` is a [IViewer](MVC#iviewer) implementation that provides an [org.eclipse.gef.fx.nodes.InfiniteCanvas](FX#infinitecanvas) as its visual control, to which the [IRootPart](MVC#irootpart-layeredrootpart) adds respective top-level children.
 
 * * *
 
