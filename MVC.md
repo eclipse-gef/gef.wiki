@@ -268,7 +268,7 @@ The `TraverseFocusOnTypeHandler` is an [IOnTypeHandler](MVC#iontypehandler) that
 
 #### ZoomOnPinchSpreadHandler
 
-The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) the [InfiniteCanvas](FX#infinitecanvas) of the content [FXViewer](MVC#infinitecanvasviewer) with a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
+The `ZoomOnPinchSpreadHandler` is an is an [IOnPinchSpreadHandler](MVC#ionpinchspreadhandler) that changes the scaling of the [InfiniteCanvas](FX#infinitecanvas) of the content [InfiniteCanvasViewer](MVC#infinitecanvasviewer) upon a touch pinch/spread gesture. It is based on the [ChangeViewportPolicy](MVC#changeviewportpolicy) of its host.
 
 * * *
 
