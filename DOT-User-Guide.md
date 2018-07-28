@@ -14,7 +14,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 1. **Syntax Highlighting:** the *DOT Editor* uses different visual styles (different colors and fonts) for the different dot language elements. The keywords - such as 'graph', 'digraph', 'subgraph', 'node', 'edge' ... - are represented in bold, the dot attribute names appear in blue, their values are shown in brown (or in red if they are quoted), while the embedded single line/multi-line comments are highlighted in green. This kind of text decoration not only makes it easier to distinguish between the different dot language elements but also helps the user to find possible errors within the currently opened dot file: a missing closing double quote or a non-properly closed multi line comment.
 
-	![](images/dot-user-guide/DOT_Editor_01_Syntax Highlighting.png "DOT Editor Syntax Highlighting")
+	![](images/dot-user-guide/DOT_Editor_01_Syntax_Highlighting.png "DOT Editor Syntax Highlighting")
 
 2. **Content Assistant - AutoCompletion:** the *DOT Editor* is able to provide suggestions on how to complete the statement/expression the user has just started to type. The content assist functionality can be accessed on any place within the opened dot file using the keyboard shortcut `CTRL + SPACE`. Depending on the current cursor position, only those language elements will be offered that make sense within the given context: graph attributes names within a graph context, edge attribute names within an edge context and all possible attribute values within a certain attribute context.
 
