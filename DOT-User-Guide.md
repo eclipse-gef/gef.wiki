@@ -72,7 +72,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_15_Rename_Refactoring.png "DOT Editor Rename Refactoring")
 
-16. **Adding/Toggling Comments:** the *DOT Editor* accepts single line (starting with the '//' symbols) and multi-line (surrounded by the '/*' '*/' symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
+16. **Adding/Toggling Comments:** the *DOT Editor* accepts single line (starting with the // symbols) and multi-line (surrounded by the /\* \*/ symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
 
 	![](images/dot-user-guide/DOT_Editor_16_Adding_Toggling_Comments.png "DOT Editor Adding/Toggling Comments")
 
@@ -86,19 +86,19 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a dot file can be opened with other editors: with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. It is even possible to assign the selected editor as the default one for all the \*.dot files.
 
-		![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
+	![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
 
 20. **Sync Graphviz Export:** the *DOT Editor* also provides a *Sync Graphviz Export* option via the toggle button in the toolbar, which - if enabled - automatically stores an image file (.pdf, .png, ...) into the directory containing the .dot file, and opens it with the associated external image viewer, if one is available.
 
-		![](images/dot-user-guide/DOT_Editor_20_Sync_Graphviz_Export.png "DOT Editor Sync Graphviz Export")
+	![](images/dot-user-guide/DOT_Editor_20_Sync_Graphviz_Export.png "DOT Editor Sync Graphviz Export")
 
 	The export relies on executing the native Graphviz dot binary, which can be configured under the `Windows -> Preferences -> Dot -> Graphviz` preference page.
 
-		![](images/dot-user-guide/DOT_Editor_20_Graphviz_Preference_Page.png "DOT Editor Graphviz Preference Page")
+	![](images/dot-user-guide/DOT_Editor_20_Graphviz_Preference_Page.png "DOT Editor Graphviz Preference Page")
 
 21. **Visualizing the DOT Graph:** the *DOT Graph View* can be opened via the `Show In -> DOT Graph` context menu of the *DOT Editor* to visualize the contained DOT graph definition.
 
-		![](images/dot-user-guide/DOT_Editor_21_Show_in_DOT_Graph_View.png "DOT Editor Show in DOT Graph View")
+	![](images/dot-user-guide/DOT_Editor_21_Show_in_DOT_Graph_View.png "DOT Editor Show in DOT Graph View")
 
 ### DOT Graph View
 
@@ -130,12 +130,12 @@ digraph {
 
 into the *DOT Graph View* results either in the **'native mode'** representation (when the dot executable is configured, it is used for layouting), or in the **'emulated mode'** representation (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
 
-	![](images/dot-user-guide/DOT_Graph_View_01_native_emulated.png "DOT Graph View native/emulated")
+![](images/dot-user-guide/DOT_Graph_View_01_native_emulated.png "DOT Graph View native/emulated")
 
 The *DOT Editor* is also able to automatically notify the *Graph View* when the user saves the currently modified dot file. Using the 'Link with DOT Editor' functionality, there is no need to manually trigger the graph visualization to re-render the currently edited dot file within the DOT Graph View.
 
-	![](images/dot-user-guide/DOT_Graph_View_02_Link_with_DOT_Editor.png "DOT Graph View Link with DOT Editor")
+![](images/dot-user-guide/DOT_Graph_View_02_Link_with_DOT_Editor.png "DOT Graph View Link with DOT Editor")
 
 The *DOT Graph View* can even be used to visualize DOT graph definitions embedded in other files e.g. [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markups](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
 
-	![](images/dot-user-guide/DOT_Graph_View_03_Embedded_Dot_graph.png "DOT Graph View Embedded Dot graph")
+![](images/dot-user-guide/DOT_Graph_View_03_Embedded_Dot_graph.png "DOT Graph View Embedded Dot graph")
