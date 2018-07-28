@@ -2,7 +2,7 @@
 
 ### Introduction
 
-The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *Dot Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html file), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ..., which can be configured on the *Dot Preference Page*.
+The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *Dot Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ..., which can be configured on the *Dot Preference Page*.
 
  The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export is also updated automatically.
 
