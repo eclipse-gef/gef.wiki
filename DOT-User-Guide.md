@@ -2,9 +2,9 @@
 
 ### Introduction
 
-The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *Dot Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ..., which can be configured on the *Dot Preference Page*.
+The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *DOT Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ..., which can be configured on the *DOT Preference Page*.
 
- The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export is also updated automatically.
+ The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export also show up/updated automatically.
 
 <small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
 
@@ -12,11 +12,11 @@ The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) au
 
 The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual editor registered for the \*.dot files in the Eclipse workbench UI. It provides – amongst others – support for the following features:
 
-1. **Syntax Highlighting:** the *DOT Editor* uses different visual styles (different colors and fonts) for the different dot language elements. The keywords - such as 'graph', 'digraph', 'subgraph', 'node', 'edge' ... - are represented in bold, the dot attribute names appear in blue, their values are shown in brown (or in red if they are quoted), while the embedded single line/multi-line comments are highlighted in green. This kind of text decoration not only makes it easier to distinguish between the different dot language elements but also helps the user to find possible errors within the currently opened dot file: a missing closing double quote or a non-properly closed multi line comment.
+1. **Syntax Highlighting:** the *DOT Editor* uses different visual styles (different colors and fonts) for the different dot language elements. The keywords - such as 'graph', 'digraph', 'subgraph', 'node', 'edge' ... - are represented in bold, the dot attribute names appear in blue, their values are shown in brown (or in red if they are quoted), while the embedded single-line/multi-line comments are highlighted in green. This kind of text decoration not only makes it easier to distinguish between the different dot language elements but also helps the user to find possible errors within the currently opened dot file: a missing closing double quote or a non-properly closed multi-line comment.
 
 	![](images/dot-user-guide/DOT_Editor_01_Syntax_Highlighting.png "DOT Editor Syntax Highlighting")
 
-2. **Content Assistant - AutoCompletion:** the *DOT Editor* is able to provide suggestions on how to complete the statement/expression the user has just started to type. The content assist functionality can be accessed on any place within the opened dot file using the keyboard shortcut `CTRL + SPACE`. Depending on the current cursor position, only those language elements will be offered that make sense within the given context: graph attributes names within a graph context, edge attribute names within an edge context and all possible attribute values within a certain attribute context.
+2. **Content Assistant - AutoCompletion:** the *DOT Editor* is able to provide suggestions on how to complete the statement/expression the user has just started to type. The content assistant can be invoked on any place in the opened dot file using the keyboard shortcut `CTRL + SPACE`. Depending on the current cursor position, only those language elements will be offered that make sense within the given context: graph attributes names within a graph context, edge attribute names within an edge context and all possible attribute values within a certain attribute context.
 
 	![](images/dot-user-guide/DOT_Editor_02_Content_Assistant.png "DOT Editor Content Assistant")
 
@@ -24,15 +24,15 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_03_Template_Proposals.png "DOT Editor Template Proposals")
 
-4. **AutoEditing - AutoInsertion/AutoDeletion:** the *DOT Editor* assist the user to insert some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indenting functionality also ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition also indents the cursor in the subsequent line.
+4. **AutoEditing - AutoInsertion/AutoDeletion/AutoIndentation:** the *DOT Editor* assist the user to insert some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indentation functionality ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition properly indents the cursor in the subsequent new line.
 
 	![](images/dot-user-guide/DOT_Editor_04_AutoEditing.png "DOT Editor Auto Editing")
 
-5. **Hovering:** the *DOT Editor* is able to provide additional information while hovering over a certain element. E.g. when the user moves the mouse over a color value, a hover popup appears with additional information such as the color preview, the color scheme, the color name and the color code.
+5. **Hovering:** the *DOT Editor* is able to provide additional information while hovering over a certain element. When the user moves the mouse e.g. over a color value, a hover popup appears with the color preview, the color scheme, the color name and the color code information.
 
 	![](images/dot-user-guide/DOT_Editor_05_Hovering.png "DOT Editor Hovering")
 
-6. **Error Checking - Background Validation:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and also populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
+6. **Error Checking - Background Validation:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of deprecated/invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and also populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
 
 	![](images/dot-user-guide/DOT_Editor_06_Error_Checking.png "DOT Editor Error Checking")
 
@@ -44,7 +44,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_08_Formatting.png "DOT Editor Formatting")
 
-9. **Outline View:** the *DOT Editor* provides an Outline View to help the user navigating through the opened dot file. It provides a hierarchical view of the graph nodes and edges together with their attributes. By default, it represents the elements in the same order as defined in the dot file, but also allows the user to sort them alphabetically. Moreover, the user can choose to synchronize the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, so a selection on an element within the Outline View automatically highlights the corresponding text element in the editor.
+9. **Outline View:** the *DOT Editor* provides an Outline View to help the user navigating through the opened dot file. It provides a hierarchical view of the graph nodes and edges together with their attributes. By default, it represents the elements in the same order as defined in the dot file, but also allows the user to sort them alphabetically. Moreover, the user can choose to synchronize the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, so a selection on an element within the Outline View automatically selects the corresponding text element in the editor.
 
 	![](images/dot-user-guide/DOT_Editor_09_Outline_View.png "DOT Editor Outline View")
 
@@ -72,15 +72,15 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_15_Rename_Refactoring.png "DOT Editor Rename Refactoring")
 
-16. **Adding/Toggling Comments:** the *DOT Editor* accepts single line (starting with the // symbols) and multi-line (surrounded by the /\* \*/ symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
+16. **Adding/Toggling Comments:** the *DOT Editor* accepts single-line (starting with the // symbols) and multi-line (surrounded by the /\* \*/ symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
 
 	![](images/dot-user-guide/DOT_Editor_16_Adding_Toggling_Comments.png "DOT Editor Adding/Toggling Comments")
 
-17. **TODO/FIXME/XXX statements:** the *DOT Editor* is able to highlighting/recognize special tags (such as TODO, FIXME, XXX) in comments. It places corresponding marker symbols on the left and right side of the editor and populates the Tasks View with all the recognized tags. This functionality assists the user to mark places in a dot file that require more attention. The 'TODO' tag usually marks something for later work, later revision or later reconsideration. The 'FIXME' tag is usually placed near a piece of code that is bogus, broken and needs rework. The 'XXX' tag usually flags something that is bogus but works.
+17. **TODO/FIXME/XXX statements:** the *DOT Editor* is able to recognize special tags (such as TODO, FIXME, XXX) in comments. It places corresponding marker symbols on the left and right side of the editor and populates the Tasks View with all the recognized tags. This functionality assists the user to mark places in a dot file that require more attention. The 'TODO' tag usually marks something for later work, later revision or later reconsideration. The 'FIXME' tag is usually placed near a piece of code that is bogus, broken and needs rework. The 'XXX' tag usually flags something that is bogus but works.
 
 	![](images/dot-user-guide/DOT_Editor_17_TODO_FIXME_XXX_statements.png "DOT Editor TODO/FIXME/XXX statements")
 
-18. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> Dot` preference pages. They enable to change the default syntax highlighting styles, to defining additional template proposals ...etc.
+18. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> Dot` preference pages. They enable to change the default syntax coloring styles, to defining additional template proposals ...etc.
 
 	![](images/dot-user-guide/DOT_Editor_18_Preferences.png "DOT Editor Preferences")
 
@@ -102,7 +102,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 ### DOT Graph View
 
- The *DOT Graph View* (`Window -> Show View -> Other... -> Visualization -> DOT Graph`) is able to visualize DOT graphs either contained in \*.dot files, embedded in other files, or synched with the .dot file currently being edited in the active *DOT Editor*. E.g. loading the DOT graph definition
+ The *DOT Graph View* (`Window -> Show View -> Other... -> Visualization -> DOT Graph`) is able to visualize DOT graphs either contained in \*.dot files, embedded in other files, or synched with the .dot file currently being edited in the active *DOT Editor*. E.g. loading the
 
 ~~~dot
 /*
@@ -128,14 +128,14 @@ digraph {
 }
 ~~~
 
-into the *DOT Graph View* results either in the **'native mode'** representation (when the dot executable is configured, it is used for layouting), or in the **'emulated mode'** representation (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
+ DOT graph definition into the *DOT Graph View* results either in the **'native mode'** representation (when the dot executable is configured, it is used for layouting), or in the **'emulated mode'** representation (when the dot executable is not configured, the layouting is emulated by using a comparable [Layout](Layout) algorithm).
 
 ![](images/dot-user-guide/DOT_Graph_View_01_native_emulated.png "DOT Graph View native/emulated")
 
-The *DOT Editor* is also able to automatically notify the *Graph View* when the user saves the currently modified dot file. Using the 'Link with DOT Editor' functionality, there is no need to manually trigger the graph visualization to re-render the currently edited dot file within the DOT Graph View.
+The *DOT Editor* is also able to automatically notify the *DOT Graph View* when the user saves the currently modified dot file. Using the 'Link with DOT Editor' functionality, there is no need to manually trigger the graph visualization to re-render the currently edited dot file in the DOT Graph View.
 
 ![](images/dot-user-guide/DOT_Graph_View_02_Link_with_DOT_Editor.png "DOT Graph View Link with DOT Editor")
 
-The *DOT Graph View* can even be used to visualize DOT graph definitions embedded in other files e.g. [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markups](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
+The *DOT Graph View* can even be used to visualize DOT graph definitions embedded in other files. These files can be loaded into the DOT Graph View via the 'Load \*.dot file (or file with embedded DOT)' toolbar button e.g. to  visualize DOT graph definitions [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markups](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
 
 ![](images/dot-user-guide/DOT_Graph_View_03_Embedded_Dot_graph.png "DOT Graph View Embedded Dot graph")
