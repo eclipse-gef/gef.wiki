@@ -1,6 +1,6 @@
 This wiki provides the [user documentation](#user-documentation) for the end-user tools, as well as the [developer documentation](#developer-documentation) for the different framework components offered by the [Eclipse Graphical Editing Framework (GEF)](https://www.eclipse.org/gef/). You may also consult the [Further Reading](#further-reading) section if you are interested in the evolution and future plans of this project.
 
-For a general introduction and guidelines about how to install the end-user tools or how to get started with the framework components, please refer to the [README](https://github.com/eclipse/gef#eclipse-graphical-editing-framework-gef) first. 
+For a general introduction and guidelines about how to install the end-user tools or how to get started with the framework components, please refer to the [README](https://github.com/eclipse/gef#eclipse-graphical-editing-framework-gef) first.
 
 <sub>The documentation for the legacy components [Draw2d 3.x](https://www.eclipse.org/gef/draw2d/index.php), [GEF (MVC) 3.x](https://www.eclipse.org/gef/gef_mvc/index.php), and [Zest 1.x](https://www.eclipse.org/gef/zest/index.php) are located in the [eclipse/gef-legacy wiki](https://github.com/eclipse/gef-legacy/wiki).</sub>
 
@@ -48,8 +48,12 @@ Further Reading
 ---------------
 
 Further information about the history and current plans, as well as on technical details can be inferred from the following presentations/articles/posts:
+- [itemis AG: Blog Articles about Eclipse GEF](https://blogs.itemis.com/topic/gef)
+- [itemis AG: Getting started with GEF 5.0 - GEF Mindmap Tutorial](https://info.itemis.com/en/gef/tutorials/)
+-   [Alexander Nyßen (2017): GEF 5.0.0 - From a User's Perspective, EclipseCon Europe, Ludwigsburg, 2017, ](https://de.slideshare.net/AlexanderNyssen/gef-500-from-a-users-perspective) [Video](https://www.youtube.com/watch?v=2enAXmY3FpM&list=PLy7t4z5SYNaSGuPFhGykvEalf5xyb9y5m&index=35)
+-   [Xavier Jacques (2017): A new aircraft fuselage configuration? Easy with GEF4!, EclipseCon France, Toulouse, 2017](https://www.youtube.com/watch?v=G3--A-CTP5c)
 -   [Alexander Nyßen (2017): The Next Generation Eclipse Graphical Editing Framework, EclipseConverge, San Jose (CA), 2017](https://de.slideshare.net/AlexanderNyssen/the-next-generation-eclipse-graphical-editing-framework-73423135)
--   [Alexander Nyßen (2016): GEF(4) Dot Oh Dot Oh, EclipseCon Europe, Ludwidgsburg, 2016](http://www.slideshare.net/AlexanderNyssen/gef4-dot-oh-dot-oh)
+-   [Alexander Nyßen (2016): GEF(4) Dot Oh Dot Oh, EclipseCon Europe, Ludwigsburg, 2016, ](http://www.slideshare.net/AlexanderNyssen/gef4-dot-oh-dot-oh) [Video](https://www.youtube.com/watch?v=fU0hAqY4AtE&list=PLy7t4z5SYNaTweHMSmT4L4hHeV2RpJcLR&index=46)
 -   [Alexander Nyßen (2016): GEF4 Common Collections and Properties - Guava goes FX, ANy's Argument (Blog)](http://nyssen.blogspot.de/2016/04/gef4-common-collections-and-properties.html)
 -   [Alexander Nyßen (2015): GEF4 - Sightseeing Mars, EclipseCon Europe, Ludwigsburg, 2015](http://de.slideshare.net/AlexanderNyssen/gef4-sightseeing-mars)
 -   [Alexander Nyßen (2015): GEF4 - Mission to Mars Accomplished!, ANy's Argument (Blog)](http://nyssen.blogspot.de/2015/06/gef4-mission-to-mars-accomplished.html)
