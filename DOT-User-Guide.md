@@ -40,15 +40,15 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_07_Quickfixes.png "DOT Editor Quickfixes")
 
-8. **Formatting:** the *DOT Editor* is able to format (aka pretty print) the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`.
+8. **Formatting:** the *DOT Editor* is able to format (aka pretty print) the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`. It automatically corrects the indentations, inserts/removes white spaces/line breaks without changing the semantic model.
 
 	![](images/dot-user-guide/DOT_Editor_08_Formatting.png "DOT Editor Formatting")
 
-9. **Outline View:** the *DOT Editor* provides an Outline View to help the user navigating through the opened dot file. It provides a hierarchical view of the graph nodes and edges together with their attributes. By default, it represents the elements in the same order as defined in the dot file, but also allows the user to sort them alphabetically. Moreover, the user can choose to synchronize the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, so a selection on an element within the Outline View automatically selects the corresponding text element in the editor.
+9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor.
 
 	![](images/dot-user-guide/DOT_Editor_09_Outline_View.png "DOT Editor Outline View")
 
-10. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View : the `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or camel case search.
+10. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View : the `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or CamelCase search.
 
 	![](images/dot-user-guide/DOT_Editor_10_Quick_Outline_View.png "DOT Editor Quick Outline View")
 
@@ -56,7 +56,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_11_Folding.png "DOT Editor Folding")
 
-12. **Hyperlink Navigation:** the *DOT Editor* provides hyperlinking support on the dot elements. You can either `CTRL + click` or hit `F3` e.g. on a source/target node of an edge to navigate to the node definition.
+12. **Hyperlink Navigation:** the *DOT Editor* provides hyperlinking support on the dot language elements. It makes possible to navigate between references in a dot file. You can either `CTRL + click` or hit `F3` e.g. on a source/target node of an edge to directly jump to the corresponding node definition.
 
 	![](images/dot-user-guide/DOT_Editor_12_Hyperlink_Navigation.png "DOT Editor Hyperlink Navigation")
 
@@ -68,7 +68,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_14_Find_References.png "DOT Editor Find References")
 
-15. **Rename Refactoring:** the *DOT Editor* also provides rename refactoring support of the dot language elements. Invoking the 'Rename Element' context menu on a selected element or using the keyboard shortcut `ALT + SHIFT + R` triggers the in-place linked editing inclusive validation and preview. The performed action renames the selected element (e.g: a node) together with all the references (e.g: in edges) even across language/file boundaries. The 'Rename Element' action is even undoable via the `Edit -> Undo Rename Element` submenu or using the keyboard shortcut `CTRL + Z`.
+15. **Rename Refactoring:** the *DOT Editor* also provides rename refactoring support of the dot language elements. Invoking the 'Rename Element' context menu on a selected element or using the keyboard shortcut `ALT + SHIFT + R` triggers the in-place linked editing inclusive validation and preview. The performed action renames the selected element (e.g. a node) together with all the references (e.g. in edges) even across language/file boundaries. The 'Rename Element' action is even undoable via the `Edit -> Undo Rename Element` submenu or using the keyboard shortcut `CTRL + Z`.
 
 	![](images/dot-user-guide/DOT_Editor_15_Rename_Refactoring.png "DOT Editor Rename Refactoring")
 
@@ -80,11 +80,11 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_17_TODO_FIXME_XXX_statements.png "DOT Editor TODO/FIXME/XXX statements")
 
-18. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> Dot` preference pages. They enable to change the default syntax coloring styles, to defining additional template proposals ...etc.
+18. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> Dot` preference pages. They enable to change the default syntax coloring styles, to define additional template proposals ...etc.
 
 	![](images/dot-user-guide/DOT_Editor_18_Preferences.png "DOT Editor Preferences")
 
-19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a dot file can be opened with other editors: with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. It is even possible to assign the selected editor as the default one for all the \*.dot files.
+19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc e.g. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all the \*.dot files.
 
 	![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
 
