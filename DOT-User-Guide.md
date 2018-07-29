@@ -132,10 +132,10 @@ digraph {
 
 ![](images/dot-user-guide/DOT_Graph_View_01_native_emulated.png "DOT Graph View native/emulated")
 
-The *DOT Editor* is also able to automatically notify the *DOT Graph View* when the user saves the currently modified dot file. Using the 'Link with DOT Editor' functionality, there is no need to manually trigger the graph visualization to re-render the currently edited dot file in the DOT Graph View.
+The *DOT Editor* is also able to automatically notify the *DOT Graph View* when the user saves the currently modified dot file. Using the 'Link with DOT Editor' functionality, there is no need to manually trigger the graph visualization to re-render the currently edited dot file in the *DOT Graph View*.
 
 ![](images/dot-user-guide/DOT_Graph_View_02_Link_with_DOT_Editor.png "DOT Graph View Link with DOT Editor")
 
-The *DOT Graph View* can even be used to visualize DOT graph definitions embedded in other files. These files can be loaded into the DOT Graph View via the 'Load \*.dot file (or file with embedded DOT)' toolbar button e.g. to  visualize DOT graph definitions [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markups](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
+The *DOT Graph View* can even be used to visualize DOT graph definitions embedded in other files. These files can be loaded into the *DOT Graph View* via the 'Load \*.dot file (or file with embedded DOT)' toolbar button e.g. to  visualize DOT graph definitions [in source code comments](http://fsteeg.wordpress.com/2010/01/07/visual-textual-documentation-with-dot-and-zest-in-eclipse/) or [in wiki markups](http://fsteeg.wordpress.com/2010/02/07/diagrams-in-wiki-markup-with-mylyn-wikitext-dot-and-zest/):
 
 ![](images/dot-user-guide/DOT_Graph_View_03_Embedded_Dot_graph.png "DOT Graph View Embedded Dot graph")
