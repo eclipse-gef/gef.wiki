@@ -2,9 +2,9 @@
 
 ### Introduction
 
-The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *DOT Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ..., which can be configured on the *DOT Preference Page*.
+The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *DOT Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ...etc., which can be configured on the *DOT Preference Page*.
 
- The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export also show up/updated automatically.
+ The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc.) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export also show up/updated automatically.
 
 <small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
 
@@ -12,7 +12,7 @@ The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) au
 
 The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual editor registered for the \*.dot files in the Eclipse workbench UI. It provides – amongst others – support for the following features:
 
-1. **Syntax Highlighting:** the *DOT Editor* uses different visual styles (different colors and fonts) for the different dot language elements. The keywords - such as 'graph', 'digraph', 'subgraph', 'node', 'edge' ... - are represented in bold, the dot attribute names appear in blue, their values are shown in brown (or in red if they are quoted), while the embedded single-line/multi-line comments are highlighted in green. This kind of text decoration not only makes it easier to distinguish between the different dot language elements but also helps the user to find possible errors within the currently opened dot file: a missing closing double quote or a non-properly closed multi-line comment.
+1. **Syntax Highlighting:** the *DOT Editor* uses different visual styles (different colors and fonts) for the different dot language elements. The keywords - such as 'graph', 'digraph', 'subgraph', 'node', 'edge' ...etc. - are represented in bold, the dot attribute names appear in blue, their values are shown in brown (or in red if they are quoted), while the embedded single-line/multi-line comments are highlighted in green. This kind of text decoration not only makes it easier to distinguish between the different dot language elements but also helps the user to find possible errors within the currently opened dot file: a missing closing double quote or a non-properly closed multi-line comment.
 
 	![](images/dot-user-guide/DOT_Editor_01_Syntax_Highlighting.png "DOT Editor Syntax Highlighting")
 
@@ -24,7 +24,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_03_Template_Proposals.png "DOT Editor Template Proposals")
 
-4. **AutoEditing - AutoInsertion/AutoDeletion/AutoIndentation:** the *DOT Editor* assist the user to insert some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indentation functionality ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition properly indents the cursor in the subsequent new line.
+4. **AutoEditing - AutoInsertion/AutoDeletion/AutoIndentation:** the *DOT Editor* assist the user to insert/delete some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indentation functionality ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition properly indents the cursor in the subsequent new line.
 
 	![](images/dot-user-guide/DOT_Editor_04_AutoEditing.png "DOT Editor Auto Editing")
 
@@ -40,11 +40,11 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_07_Quickfixes.png "DOT Editor Quickfixes")
 
-8. **Formatting:** the *DOT Editor* is able to format (aka pretty print) the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`. It automatically corrects the indentations, inserts/removes white spaces/line breaks without changing the semantic model.
+8. **Formatting:** the *DOT Editor* is able to format (aka pretty print) the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`. It automatically corrects the indentations, inserts/removes white spaces/line breaks without changing the underlying semantic model.
 
 	![](images/dot-user-guide/DOT_Editor_08_Formatting.png "DOT Editor Formatting")
 
-9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor.
+9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor (and vice versa).
 
 	![](images/dot-user-guide/DOT_Editor_09_Outline_View.png "DOT Editor Outline View")
 
@@ -84,11 +84,11 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_18_Preferences.png "DOT Editor Preferences")
 
-19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc e.g. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all the \*.dot files.
+19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. e.g. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all \*.dot files in the Eclipse Workbench UI.
 
 	![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
 
-20. **Sync Graphviz Export:** the *DOT Editor* also provides a *Sync Graphviz Export* option via the toggle button in the toolbar, which - if enabled - automatically stores an image file (.pdf, .png, ...) into the directory containing the .dot file, and opens it with the associated external image viewer, if one is available.
+20. **Sync Graphviz Export:** the *DOT Editor* also provides a *Sync Graphviz Export* option via the toggle button in the toolbar, which - if enabled - automatically stores an image file (.pdf, .png, .svg ...etc.) into the directory containing the .dot file, and opens it with the associated external image viewer, if one is available.
 
 	![](images/dot-user-guide/DOT_Editor_20_Sync_Graphviz_Export.png "DOT Editor Sync Graphviz Export")
 
