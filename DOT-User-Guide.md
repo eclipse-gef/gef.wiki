@@ -24,7 +24,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_03_Template_Proposals.png "DOT Editor Template Proposals")
 
-4. **AutoEditing - AutoInsertion/AutoDeletion/AutoIndentation:** the *DOT Editor* assist the user to insert/delete some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indentation functionality ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition properly indents the cursor in the subsequent new line.
+4. **Auto Editing:** the *DOT Editor* assist the user by inserting/deleting some elements automatically e.g. inserting/deleting closing pair elements when the user inserts/deletes the opening ones: closing double quotes, closing parenthesis, closing square brackets, closing curly braces. The auto-indentation functionality ensures the indentation-awareness of new lines: hitting the `ENTER` key in a graph definition properly indents the cursor in the subsequent new line.
 
 	![](images/dot-user-guide/DOT_Editor_04_AutoEditing.png "DOT Editor Auto Editing")
 
@@ -32,7 +32,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_05_Hovering.png "DOT Editor Hovering")
 
-6. **Error Checking - Background Validation:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of deprecated/invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and also populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
+6. **Error Checking - Background Validation:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of deprecated/invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
 
 	![](images/dot-user-guide/DOT_Editor_06_Error_Checking.png "DOT Editor Error Checking")
 
@@ -44,11 +44,11 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_08_Formatting.png "DOT Editor Formatting")
 
-9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor (and vice versa).
+9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor (and vice versa).
 
 	![](images/dot-user-guide/DOT_Editor_09_Outline_View.png "DOT Editor Outline View")
 
-10. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View : the `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or CamelCase search.
+10. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View. The `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or CamelCase search.
 
 	![](images/dot-user-guide/DOT_Editor_10_Quick_Outline_View.png "DOT Editor Quick Outline View")
 
@@ -84,7 +84,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_18_Preferences.png "DOT Editor Preferences")
 
-19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. e.g. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all \*.dot files in the Eclipse Workbench UI.
+19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all \*.dot files in the Eclipse Workbench UI.
 
 	![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
 
