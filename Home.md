@@ -50,6 +50,7 @@ Further Reading
 Further information about the history and current plans, as well as on technical details can be inferred from the following presentations/articles/posts:
 -   [itemis AG: Blog Articles about Eclipse GEF](https://blogs.itemis.com/topic/gef)
 -   [itemis AG: Getting started with GEF 5.0 - GEF Mindmap Tutorial](https://info.itemis.com/en/gef/tutorials/)
+-   [Camille Letavernier, Philip Langer (2019): Papyrus with GEF5.x, EclipseCon Europe, Ludwigsburg, 2019](https://www.eclipsecon.org/europe2019/sessions/evolution-papyrus-open-sysml-and-uml-tool), [Video at 27:46](https://youtu.be/TmjahlJo76c?t=1666)
 -   [Matthias Wienand, Tamas Miklossy (2018): Eclipse GEF DOT - Graphviz authoring environment in Eclipse, EclipseCon Europe, Ludwigsburg, 2018](https://www.eclipsecon.org/europe2018/sessions/eclipse-gef-dot-graphviz-authoring-environment-eclipse), [Video](https://www.youtube.com/watch?v=GnSVLNYfGlk)
 -   [Alexander Nyßen (2017): GEF 5.0.0 - From a User's Perspective, EclipseCon Europe, Ludwigsburg, 2017](https://de.slideshare.net/AlexanderNyssen/gef-500-from-a-users-perspective), [Video](https://www.youtube.com/watch?v=2enAXmY3FpM&list=PLy7t4z5SYNaSGuPFhGykvEalf5xyb9y5m&index=35)
 -   [Xavier Jacques (2017): A new aircraft fuselage configuration? Easy with GEF4!, EclipseCon France, Toulouse, 2017](https://www.youtube.com/watch?v=G3--A-CTP5c)
