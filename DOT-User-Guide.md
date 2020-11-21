@@ -2,11 +2,9 @@
 
 ### Introduction
 
-The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *DOT Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.gitlab.io/_pages/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ...etc., which can be configured on the *DOT Preference Page*.
+The [DOT](DOT) component provides the [Graphviz DOT](http://www.graphviz.org) authoring environment consisting of the *DOT Editor*, the *DOT Graph View*, the *DOT Preference Page* and the *Sync Graphviz Export* toggle button to the Eclipse UI. The *DOT Editor* can be used to edit [Graphviz *.dot files](https://graphviz.org/doc/info/lang.html), while the *DOT Graph View* allows to render them in Eclipse using [Zest](Zest). The *Sync Graphviz Export* feature uses the [Graphviz native executable](https://graphviz.gitlab.io/download/) to export the \*.dot files into different image formats such as \*.pdf, \*.png, \*.svg ...etc., which can be configured on the *DOT Preference Page*.
 
  The Graphviz DOT authoring environment provides a simple way to visualize \*.dot file outputs of any kind of program (e.g. to visualize and debug internal data structures, results, ...etc.) running in Eclipse. If a \*.dot file in the Eclipse workspace appears or updated, the *DOT Graph View* and the image export also show up/updated automatically.
-
-<small>Please note that the *DOT Editor* and the [Zest](Zest)-based rendering of the *DOT Graph View* are currently still limited to support only a subset of the DOT language (see [#454629](https://bugs.eclipse.org/bugs/show_bug.cgi?id=454629), [#321775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=321775), and [#441352](https://bugs.eclipse.org/bugs/show_bug.cgi?id=441352) for details).</small>
 
 ### DOT Editor
 
@@ -16,7 +14,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_01_Syntax_Highlighting.png "DOT Editor Syntax Highlighting")
 
-2. **Content Assistant - AutoCompletion:** the *DOT Editor* is able to provide suggestions on how to complete the statement/expression the user has just started to type. The content assistant can be invoked on any place in the opened dot file using the keyboard shortcut `CTRL + SPACE`. Depending on the current cursor position, only those language elements will be offered that make sense within the given context: graph attributes names within a graph context, edge attribute names within an edge context and all possible attribute values within a certain attribute context.
+2. **Content Assistant:** the *DOT Editor* is able to provide suggestions on how to complete the statement/expression the user has just started to type. The content assistant can be invoked on any place in the opened dot file using the keyboard shortcut `CTRL + SPACE`. Depending on the current cursor position, only those language elements will be offered that make sense within the given context: graph attributes names within a graph context, edge attribute names within an edge context and all possible attribute values within a certain attribute context.
 
 	![](images/dot-user-guide/DOT_Editor_02_Content_Assistant.png "DOT Editor Content Assistant")
 
@@ -28,81 +26,97 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 	![](images/dot-user-guide/DOT_Editor_04_AutoEditing.png "DOT Editor Auto Editing")
 
-5. **Hovering:** the *DOT Editor* is able to provide additional information while hovering over a certain element. When the user moves the mouse e.g. over a color value, a hover popup appears with the color preview, the color scheme, the color name and the color code information.
+5. **Bracket Matching:** the *DOT Editor* assist the user on identifying bracket pairs (parenthesis, square brackets, curly braces, ...) that belongs together. When the cursor is placed direct after an opening/closing bracket, the corresponding closing/opening pair is automatically highlighted in the editor.
 
-	![](images/dot-user-guide/DOT_Editor_05_Hovering.png "DOT Editor Hovering")
+	![](images/dot-user-guide/DOT_Editor_05_BracketMatching.png "DOT Editor Bracket Matching")
 
-6. **Error Checking - Background Validation:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of deprecated/invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
+6. **Code Mining**: the *DOT Editor* is able to represent additional labels/icons that are not part of the text itself. Before each DOT graph definition, the number of the contained nodes/edges are displayed. After each DOT color attribute, a rectangle filled with the corresponding color appears. These derived information are automatically updated white the user is editing the opened dot file.
 
-	![](images/dot-user-guide/DOT_Editor_06_Error_Checking.png "DOT Editor Error Checking")
+ ![](images/dot-user-guide/DOT_Editor_06_CodeMining.png "DOT Editor Code Mining")
 
-7. **Quickfixes:** the *DOT Editor* is – in certain cases – able to automatically fix the problems the user made while editing a dot file. In such cases, the editor offers so called quickfixes to the user. This functionality is available via the warning/error marker or using the keyboard shortcut `CTRL + 1` either in the editor or on the corresponding Problems View entry. Applying such a quickfix can for instance replace an invalid dot attribute value by a valid one.
+7. **Hovering:** the *DOT Editor* is able to provide additional information while hovering over a certain element. When the user moves the mouse e.g. over a color value, a hover popup appears with the color preview, the color scheme, the color name and the color code information.
 
-	![](images/dot-user-guide/DOT_Editor_07_Quickfixes.png "DOT Editor Quickfixes")
+	![](images/dot-user-guide/DOT_Editor_07_Hovering.png "DOT Editor Hovering")
 
-8. **Formatting:** the *DOT Editor* is able to format (aka pretty print) the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`. It automatically corrects the indentations, inserts/removes white spaces/line breaks without changing the underlying semantic model.
+8. **Error Checking:** the *DOT Editor* continuously validates the opened dot file while the user is editing, even if the file has not been saved yet. When the editor issues a warning/error, e.g. in case of deprecated/invalid language elements, it underlines the corresponding part in yellow/red that contains the warning/error. It also puts some warning/error markers with a meaningful message on the left and right side of the editor and populates the Problems View with all the recognized issues. With such a support the user can easily identify the parts of the dot file that need to be fixed.
 
-	![](images/dot-user-guide/DOT_Editor_08_Formatting.png "DOT Editor Formatting")
+	![](images/dot-user-guide/DOT_Editor_08_Error_Checking.png "DOT Editor Error Checking")
 
-9. **Outline View:** the *DOT Editor* provides a hierarchical overview of the main components of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor (and vice versa).
+9. **Quickfixes:** the *DOT Editor* is – in certain cases – able to automatically fix the problems the user made while editing a dot file. In such cases, the editor offers so called quickfixes to the user. This functionality is available via the warning/error marker or using the keyboard shortcut `CTRL + 1` either in the editor or on the corresponding Problems View entry. Applying such a quickfix can for instance replace an invalid dot attribute value by a valid one.
 
-	![](images/dot-user-guide/DOT_Editor_09_Outline_View.png "DOT Editor Outline View")
+	![](images/dot-user-guide/DOT_Editor_09_Quickfixes.png "DOT Editor Quickfixes")
 
-10. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View. The `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or CamelCase search.
+10. **Multi-Quickfixes:** the *DOT Editor* - in certain cases - provides Multi-Quickfixes for the recognized warnings/errors. E.g. the user can select all Invalid Edge Operator errors on the Problems view and invoke the Quick Fix dialog either via the context menu or the keyboard shortcut `CTRL + 1`. After clicking on the Finish button, all Invalid Edge Operator errors will be fixed at once with a single quickfix action.
 
-	![](images/dot-user-guide/DOT_Editor_10_Quick_Outline_View.png "DOT Editor Quick Outline View")
+	![](images/dot-user-guide/DOT_Editor_10_Multi-Quickfixes.png "DOT Editor Multi-Quickfixes")
 
-11. **Folding:** the *DOT Editor* supports collapsing certain parts of the currently opened dot file. This functionality is especially handy for large dot files to hide the unnecessary details, e.g. the attributes belonging to a certain edge. Hovering on a collapsed part still enables the user to take a look at the hidden part without explicitly expanding it.
+11. **Formatting:** the *DOT Editor* is able to format the content of an opened dot file. The formatter can be invoked either via the `Source -> Format` context menu of the editor or via the keyboard shortcut `CTRL + SHIFT + F`. It automatically corrects the indentations, inserts/removes white spaces/line breaks without changing the underlying semantic model.
 
-	![](images/dot-user-guide/DOT_Editor_11_Folding.png "DOT Editor Folding")
+	![](images/dot-user-guide/DOT_Editor_11_Formatting.png "DOT Editor Formatting")
 
-12. **Hyperlink Navigation:** the *DOT Editor* provides hyperlinking support on the dot language elements. It makes possible to navigate between references in a dot file. You can either `CTRL + click` or hit `F3` e.g. on a source/target node of an edge to directly jump to the corresponding node definition.
+12. **Outline View:** the *DOT Editor* provides a hierarchical overview of the currently opened dot file. By default, the Outline View represents the graph nodes and edges together with their attributes in the same order as defined in the dot file, but allows the user to sort the elements alphabetically. Moreover, it assist the user to quickly jump from an element in the Outline View to the corresponding element in the editor. When synchronizing the Outline View selection with the editor selection by switching the 'Link with Editor' mode on, a selection on an element in the Outline View automatically selects the corresponding text element in the editor (and vice versa).
 
-	![](images/dot-user-guide/DOT_Editor_12_Hyperlink_Navigation.png "DOT Editor Hyperlink Navigation")
+	![](images/dot-user-guide/DOT_Editor_12_Outline_View.png "DOT Editor Outline View")
 
-13. **Marking Occurrences:** the *DOT Editor* is able to highlight all occurrences of a certain element in the opened dot file. Once the user selects an element in the text editor via double click while the 'Toggle Mark Occurrences' button is enabled, all occurrences are highlighted with corresponding markers on the right side of the editor. This functionality is useful e.g. to highlight all the edges where a certain node is referred to.
+13. **Quick Outline View:** the *DOT Editor* also provides a Quick Outline View. The `CTRL + O` keyboard shortcut opens the Outline View in a popup window. The Quick Outline View also supports searching for elements using wildcard symbols such as \* or CamelCase search.
 
-	![](images/dot-user-guide/DOT_Editor_13_Marking_Occurrences.png "DOT Editor Marking Occurrences")
+	![](images/dot-user-guide/DOT_Editor_13_Quick_Outline_View.png "DOT Editor Quick Outline View")
 
-14. **Find References:** the *DOT Editor* is able to locate all references in the entire workspace where a certain element is referred to. Invoking the 'Find References' context menu on the selected element lists all the references in the Search View.
+14. **Folding:** the *DOT Editor* supports collapsing certain parts of the currently opened dot file. This functionality is especially handy for large dot files to hide the unnecessary details, e.g. the attributes belonging to a certain edge. Hovering on a collapsed part still enables the user to take a look at the hidden part without explicitly expanding it.
 
-	![](images/dot-user-guide/DOT_Editor_14_Find_References.png "DOT Editor Find References")
+	![](images/dot-user-guide/DOT_Editor_14_Folding.png "DOT Editor Folding")
 
-15. **Rename Refactoring:** the *DOT Editor* also provides rename refactoring support of the dot language elements. Invoking the 'Rename Element' context menu on a selected element or using the keyboard shortcut `ALT + SHIFT + R` triggers the in-place linked editing inclusive validation and preview. The performed action renames the selected element (e.g. a node) together with all the references (e.g. in edges) even across language/file boundaries. The 'Rename Element' action is even undoable via the `Edit -> Undo Rename Element` submenu or using the keyboard shortcut `CTRL + Z`.
+15. **Hyperlink Navigation:** the *DOT Editor* provides hyperlinking support on the dot language elements. It makes possible to navigate between references in a dot file. You can either `CTRL + click` or hit `F3` e.g. on a source/target node of an edge to directly jump to the corresponding node definition.
 
-	![](images/dot-user-guide/DOT_Editor_15_Rename_Refactoring.png "DOT Editor Rename Refactoring")
+	![](images/dot-user-guide/DOT_Editor_15_Hyperlink_Navigation.png "DOT Editor Hyperlink Navigation")
 
-16. **Adding/Toggling Comments:** the *DOT Editor* accepts single-line (starting with the // symbols) and multi-line (surrounded by the /\* \*/ symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
+16. **Marking Occurrences:** the *DOT Editor* is able to highlight all occurrences of a certain element in the opened dot file. Once the user selects an element in the text editor while the 'Toggle Mark Occurrences' button is enabled, all occurrences are highlighted with corresponding markers on the right side of the editor. This functionality is useful e.g. to highlight all the edges where a certain node is referred to.
 
-	![](images/dot-user-guide/DOT_Editor_16_Adding_Toggling_Comments.png "DOT Editor Adding/Toggling Comments")
+	![](images/dot-user-guide/DOT_Editor_16_Marking_Occurrences.png "DOT Editor Marking Occurrences")
 
-17. **TODO/FIXME/XXX statements:** the *DOT Editor* is able to recognize special tags (such as TODO, FIXME, XXX) in comments. It places corresponding marker symbols on the left and right side of the editor and populates the Tasks View with all the recognized tags. This functionality assists the user to mark places in a dot file that require more attention. The 'TODO' tag usually marks something for later work, later revision or later reconsideration. The 'FIXME' tag is usually placed near a piece of code that is bogus, broken and needs rework. The 'XXX' tag usually flags something that is bogus but works.
+17. **Find References:** the *DOT Editor* is able to locate all references where a certain element is referred to. Invoking the 'Find References' context menu on the selected element lists all the references in the Search View.
 
-	![](images/dot-user-guide/DOT_Editor_17_TODO_FIXME_XXX_statements.png "DOT Editor TODO/FIXME/XXX statements")
+	![](images/dot-user-guide/DOT_Editor_17_Find_References.png "DOT Editor Find References")
 
-18. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> Dot` preference pages. They enable to change the default syntax coloring styles, to define additional template proposals ...etc.
+18. **Rename Refactoring:** the *DOT Editor* also provides rename refactoring for the DOT language elements. Invoking the 'Rename Element' context menu on a selected element or using the keyboard shortcut `ALT + SHIFT + R` triggers the in-place linked editing inclusive validation and preview. The performed action renames the selected element (e.g. a node) together with all the references (e.g. in edges). The 'Rename Element' action is even undoable via the `Edit -> Undo Rename Element` submenu or using the keyboard shortcut `CTRL + Z`.
 
-	![](images/dot-user-guide/DOT_Editor_18_Preferences.png "DOT Editor Preferences")
+	![](images/dot-user-guide/DOT_Editor_18_Rename_Refactoring.png "DOT Editor Rename Refactoring")
 
-19. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Other` context menu, a \*.dot file can be opened with the 'Sample Ecore Model Editor', with the 'Sample Reflective Ecore Model Editor', ...etc. to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file. It is even possible to assign the selected editor as the default one for all \*.dot files in the Eclipse Workbench UI.
+19. **Adding / Toggling Comments:** the *DOT Editor* accepts single-line (starting with the `//` symbols) and multi-line (surrounded by the `/*` `*/` symbols) comments at any place in a dot file. The user can even use the toggle comment keyboard shortcut `CTRL + /` to comment/uncomment the current line/the currently selected lines in the editor.
 
-	![](images/dot-user-guide/DOT_Editor_19_Integration_with_other_editors.png "DOT Editor Integration with other editors")
+	![](images/dot-user-guide/DOT_Editor_19_Adding_Toggling_Comments.png "DOT Editor Adding/Toggling Comments")
 
-20. **Sync Graphviz Export:** the *DOT Editor* also provides a *Sync Graphviz Export* option via the toggle button in the toolbar, which - if enabled - automatically stores an image file (.pdf, .png, .svg ...etc.) into the directory containing the .dot file, and opens it with the associated external image viewer, if one is available.
+20. **TODO / FIXME / XXX Statements:** the *DOT Editor* is able to recognize special tags (such as TODO, FIXME, XXX) in comments. It places corresponding marker symbols on the left and right side of the editor and populates the Tasks View with all the recognized tags. This functionality assists the user to mark places in a dot file that require more attention. The 'TODO' tag usually marks something for later work, later revision or later reconsideration. The 'FIXME' tag is usually placed near a piece of code that is bogus, broken and needs rework. The 'XXX' tag usually flags something that is bogus but works.
 
-	![](images/dot-user-guide/DOT_Editor_20_Sync_Graphviz_Export.png "DOT Editor Sync Graphviz Export")
+	![](images/dot-user-guide/DOT_Editor_20_TODO_FIXME_XXX_Statements.png "DOT Editor TODO/FIXME/XXX Statements")
 
-	The export relies on executing the native Graphviz dot binary, which can be configured under the `Windows -> Preferences -> Dot -> Graphviz` preference page.
+21. **New Project Wizard / New File Wizard:** the *DOT Editor* comes with two wizards to assist the user on creating a new GEF DOT project / GEF DOT file. Not only empty projects / empty files, but also DOT examples can be created using the corresponding wizard configuration pages.
 
-	![](images/dot-user-guide/DOT_Editor_20_Graphviz_Preference_Page.png "DOT Editor Graphviz Preference Page")
+	![](images/dot-user-guide/DOT_Editor_21_New_Project_Wizard_New_File_Wizard.png "DOT Editor New Project Wizard / New File Wizard")
 
-21. **Visualizing the DOT Graph:** the *DOT Graph View* can be opened via the `Show In -> DOT Graph` context menu of the *DOT Editor* to visualize the contained DOT graph definition.
+22. **Preferences:** the *DOT Editor* can be customized via the `Window -> Preferences -> GEF DOT` preference pages. They enable to change the default syntax coloring styles, to define additional template proposals ...etc.
 
-	![](images/dot-user-guide/DOT_Editor_21_Show_in_DOT_Graph_View.png "DOT Editor Show in DOT Graph View")
+	![](images/dot-user-guide/DOT_Editor_22_Preferences.png "DOT Editor Preferences")
+
+23. **Integration with other editors:** the *DOT Editor* is registered as the default editor for the \*.dot files  and used when the user opens the dot file via double click. However, via the `Open With -> Sample Ecore Model Editor` context menu, a \*.dot file can be opened with the EMF tree editor to inspect the in-memory tree-structure representation (the Abstract Syntax Tree - AST) of the textual dot file.
+
+	![](images/dot-user-guide/DOT_Editor_23_Integration_with_other_editors.png "DOT Editor Integration with other editors")
+
+24. **Sync Graphviz Export:** the *DOT Editor* also provides a *Sync Graphviz Export* option via the toggle button on the toolbar, which - if enabled - automatically stores an image file (.pdf, .png, .svg ...etc.) into the directory containing the .dot file, and opens it with the associated external image viewer, if one is available.
+
+	![](images/dot-user-guide/DOT_Editor_24_Sync_Graphviz_Export.png "DOT Editor Sync Graphviz Export")
+
+	The export relies on executing the native Graphviz dot binary, which can be configured under the `Windows -> Preferences -> GEF DOT -> Graphviz` preference page.
+
+	![](images/dot-user-guide/DOT_Editor_24_Graphviz_Preference_Page.png "DOT Editor Graphviz Preference Page")
+
+25. **Visualizing the DOT Graph:** the *DOT Graph View* can be opened via the `Show In -> GEF DOT Graph` context menu of the *DOT Editor* to visualize the contained DOT graph definition.
+
+	![](images/dot-user-guide/DOT_Editor_25_Visualizing_the_DOT_Graph.png "DOT Editor Visualizing the DOT Graph")
 
 ### DOT Graph View
 
- The *DOT Graph View* (`Window -> Show View -> Other... -> Visualization -> DOT Graph`) is able to visualize DOT graphs either contained in \*.dot files, embedded in other files, or synched with the .dot file currently being edited in the active *DOT Editor*. E.g. loading the
+ The *DOT Graph View* (`Window -> Show View -> Other... -> GEF -> GEF DOT Graph`) is able to visualize DOT graphs either contained in \*.dot files, embedded in other files, or synched with the dot file currently being edited in the active *DOT Editor*. E.g. loading the
 
 ~~~dot
 /*
@@ -111,7 +125,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 digraph {
 	edge[dir=both]
 	1
-	2 [shape=diamond style=filled fillcolor="/greys3/2" fontcolor="blue"]
+	2 [shape=diamond fillcolor="/greys3/2" fontcolor="blue" style=filled]
 	3
 	4 [shape=circle xlabel="external node label" style="bold, dashed"]
 	5 [shape=box label="internal node label"]
