@@ -32,7 +32,7 @@ The DOT Editor is an [Xtext](https://www.eclipse.org/Xtext/)-based textual edito
 
 6. **Code Mining**: the *DOT Editor* is able to represent additional labels/icons that are not part of the text itself. Before each DOT graph definition, the number of the contained nodes/edges are displayed. After each DOT color attribute, a rectangle filled with the corresponding color appears. These derived information are automatically updated white the user is editing the opened dot file.
 
- ![](images/dot-user-guide/DOT_Editor_06_CodeMining.png "DOT Editor Code Mining")
+	![](images/dot-user-guide/DOT_Editor_06_CodeMining.png "DOT Editor Code Mining")
 
 7. **Hovering:** the *DOT Editor* is able to provide additional information while hovering over a certain element. When the user moves the mouse e.g. over a color value, a hover popup appears with the color preview, the color scheme, the color name and the color code information.
 
